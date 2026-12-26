@@ -3,7 +3,7 @@
 const Net = {
   VERSION: 4, MAX: 4, PREFIX: 'harcastle-cane-', LETTERS: 'ABCDEFGHJKLMNPQRSTUVWXYZ', on: false, host: false, code: '', id: '', peer: null, links: new Map(), open: true, hooks: {},
   lib() { if (window.Peer) return Promise.resolve(); if (!this.loading) this.loading = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js'; const bad = () => { this.loading = null; s.remove(); no(new Error('offline')); }; s.onerror = bad; const late = setTimeout(bad, 15000); s.onload = () => { clearTimeout(late); ok(); }; document.head.append(s); }); return this.loading; },
-  ice() { return { config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, ...RELAYS] }, debug: 0 }; },
+  ice() { return { config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }, ...RELAYS] }, debug: 0 }; },
   // Names come from other people: keep them short and plain.
   name(s) { return String(s || '').replace(/[^\p{L}\p{N} .'-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14) || 'Investigator'; },
   tidy(s) { return String(s || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5); },
@@ -32,7 +32,7 @@ const Net = {
   reach(name) {
     return new Promise(done => {
       const c = this.peer.connect(this.PREFIX + this.code, { reliable: true, serialization: 'json', metadata: { v: this.VERSION, name: this.name(name) } }); if (!c) return done('server'); let over = false;
-      const end = r => { if (over) return; over = true; clearTimeout(late); this.waiting = this.abort = null; if (r !== 'ok') c.close(); done(r); }, answered = () => !!(c.peerConnection && c.peerConnection.remoteDescription), late = setTimeout(() => end(answered() ? 'blocked' : 'asleep'), 12000);
+      const end = r => { if (over) return; over = true; clearTimeout(late); this.waiting = this.abort = null; if (r !== 'ok') c.close(); done(r); }, answered = () => !!(c.peerConnection && c.peerConnection.remoteDescription), late = setTimeout(() => end(answered() ? 'blocked' : 'asleep'), 16000);
       this.waiting = e => end(e.type); this.abort = () => end('stopped'); c.on('error', () => end('blocked')); c.on('close', () => end('blocked'));
       c.on('open', () => { if (over) return; const link = { id: c.peer, c, seen: performance.now(), count: 0, since: 0 }; this.links.set(link.id, link); c.on('data', d => { if (d && d.k === 'no') { this.refused = String(d.why); this.hostOld = !(+d.v > this.VERSION); return; } this.take(link, d); }); c.on('close', () => this.lost(link)); c.on('error', () => this.lost(link)); end('ok'); });
     });
