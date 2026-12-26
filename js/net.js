@@ -16,7 +16,7 @@ const Net = {
     this.on = this.host = this.open = true; this.peer.on('connection', c => this.arrive(c)); this.beat();
   },
   arrive(c) {
-    c.on('open', () => { const m = c.metadata || {}, no = m.v !== this.VERSION ? 'version' : !this.open ? 'late' : this.links.size >= this.MAX - 1 ? 'full' : ''; if (no) { c.send({ k: 'no', why: no }); setTimeout(() => c.close(), 700); return; }
+    c.on('open', () => { const m = c.metadata || {}, no = m.v !== this.VERSION ? 'version' : !this.open ? 'late' : this.links.size >= this.MAX - 1 ? 'full' : ''; if (no) { c.send({ k: 'no', why: no, v: this.VERSION }); if (no === 'version' && this.hooks.old) this.hooks.old(+m.v < this.VERSION); setTimeout(() => c.close(), 700); return; }
       const link = { id: c.peer, c, seen: performance.now(), count: 0, since: 0 }; const old = this.links.get(link.id); if (old) this.lost(old); this.links.set(link.id, link); c.on('data', d => this.take(link, d)); c.on('close', () => this.lost(link)); c.on('error', () => this.lost(link)); this.hooks.join(link.id, this.name(m.name)); });
   },
   // Joining can fail for a moment: the host's phone may be asleep, or in another app sending the code. So try a few times.
@@ -34,7 +34,7 @@ const Net = {
       const c = this.peer.connect(this.PREFIX + this.code, { reliable: true, serialization: 'json', metadata: { v: this.VERSION, name: this.name(name) } }); if (!c) return done('server'); let over = false;
       const end = r => { if (over) return; over = true; clearTimeout(late); this.waiting = this.abort = null; if (r !== 'ok') c.close(); done(r); }, answered = () => !!(c.peerConnection && c.peerConnection.remoteDescription), late = setTimeout(() => end(answered() ? 'blocked' : 'asleep'), 12000);
       this.waiting = e => end(e.type); this.abort = () => end('stopped'); c.on('error', () => end('blocked')); c.on('close', () => end('blocked'));
-      c.on('open', () => { if (over) return; const link = { id: c.peer, c, seen: performance.now(), count: 0, since: 0 }; this.links.set(link.id, link); c.on('data', d => { if (d && d.k === 'no') { this.refused = String(d.why); return; } this.take(link, d); }); c.on('close', () => this.lost(link)); c.on('error', () => this.lost(link)); end('ok'); });
+      c.on('open', () => { if (over) return; const link = { id: c.peer, c, seen: performance.now(), count: 0, since: 0 }; this.links.set(link.id, link); c.on('data', d => { if (d && d.k === 'no') { this.refused = String(d.why); this.hostOld = !(+d.v > this.VERSION); return; } this.take(link, d); }); c.on('close', () => this.lost(link)); c.on('error', () => this.lost(link)); end('ok'); });
     });
   },
   // Drop anything that is not a small plain message, and anyone who floods us.

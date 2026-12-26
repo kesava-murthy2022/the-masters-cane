@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Master's Cane</title>
+<meta name="version" content="2.1">
 <meta name="claude:search" content="A first-person 3D horror game for one player, or two to four friends with voice chat. Paranormal investigators set cameras and EMF readers in a ruined salt merchant's mansion, and at midnight the house turns back to 1874. The Master hunts by his cane: every tap sends a glowing ripple across the floor. Free three bound servants, gather evidence and escape before sunrise. Co-op haunted house, ghost, stealth, escape and mystery game for desktop and phone, in sea green, brass and pale blue.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap">
@@ -19,8 +20,8 @@ h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05;margin:0;text-
 #black,#flash,#veil{position:fixed;inset:0;pointer-events:none}#black{background:#020404;opacity:0;transition:opacity .15s}#flash{background:#eef8f6;opacity:0}
 #view.feed~#veil{display:none}#veil.slats{background:repeating-linear-gradient(#07100e 0 5vh,#12211d 5vh 5.6vh,transparent 5.6vh 9vh)}#veil.low{background:linear-gradient(#060b0a 0 24%,rgba(6,11,10,.3) 32%,transparent 40%)}
 
-#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;padding:24px max(7vw,20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(7vw,20px,env(safe-area-inset-left));background:linear-gradient(90deg,rgba(4,12,11,.9),rgba(4,12,11,.45) 48%,transparent 70%)}
-#title>*{max-width:430px;flex:none}#title h1{font-size:clamp(44px,7.4vw,84px);margin-bottom:16px;max-width:560px}#title label{max-width:430px}#title p{margin:0 0 18px;color:#d3dcd4}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;overflow-y:auto;padding:24px max(7vw,20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(7vw,20px,env(safe-area-inset-left));background:linear-gradient(90deg,rgba(4,12,11,.9),rgba(4,12,11,.45) 48%,transparent 70%)}
+#title>*{max-width:430px;flex:none}#title>:first-child{margin-top:auto}#title>:last-child{margin-bottom:auto}#title h1{font-size:clamp(44px,7.4vw,84px);margin-bottom:16px;max-width:560px}#title label{max-width:430px}#title p{margin:0 0 18px;color:#d3dcd4}
 #title fieldset{border:0;padding:0;margin:0 0 18px;display:grid;gap:4px}#title legend{padding:0;margin-bottom:4px;color:var(--dim)}#title label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}#title input{width:20px;height:20px;accent-color:var(--brass);flex:none}
 #title .small{font-size:15px;color:var(--dim);margin:16px 0 0}#start{font-size:20px;padding:14px 34px;align-self:flex-start;border-radius:26px}
 
@@ -51,7 +52,7 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 
 #end{position:fixed;inset:0;display:flex;overflow-y:auto;padding:24px max(6vw,20px)}#end>div{margin:auto auto auto 0;max-width:520px;padding:clamp(20px,3.5vw,36px);background:rgba(6,17,15,.88);border-radius:4px}#end.counted>div{margin:auto auto 0;max-width:680px}
 #end h2{font-size:clamp(40px,6vw,64px);margin-bottom:16px}#end p{margin:0 0 13px;font:18px/1.55 var(--hand)}#end .tally{font:16px/1.4 Cabin,sans-serif;color:var(--dim)}
-#title .row{margin-top:4px}#title .links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}#title .links button{box-shadow:none!important;padding:8px 2px;text-decoration:underline;text-underline-offset:4px;color:var(--dim)}#title #together{font-size:18px;padding:14px 24px;border-radius:26px}#title-note{color:#ffc27a!important}#title-note:empty{display:none}
+#title #version{font-size:15px;color:var(--brass);margin:-8px 0 14px}#title .row{margin-top:4px}#title .links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}#title .links button{box-shadow:none!important;padding:8px 2px;text-decoration:underline;text-underline-offset:4px;color:var(--dim)}#title #together{font-size:18px;padding:14px 24px;border-radius:26px}#title-note{color:#ffc27a!important}#title-note:empty{display:none}
 #bag{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;justify-items:start}#bag li{display:flex;align-items:center;gap:9px;padding:5px 13px 5px 7px;border-radius:8px;background:rgba(8,20,18,.82);box-shadow:inset 0 0 0 1.5px rgba(211,164,76,.6);color:var(--ink);font-size:16px;text-shadow:none;transform-origin:left center;animation:bag .9s ease-out}#bag:empty{display:none}#bag svg{width:34px;height:34px;flex:none}@keyframes bag{0%{transform:scale(1.35);box-shadow:inset 0 0 0 3px var(--brass)}}@media(prefers-reduced-motion:reduce){#bag li{animation:none}}.prize{display:flex;justify-content:center;margin:0 0 12px}.prize svg{width:150px;height:150px}#sheet .bag{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}#sheet .bag span{display:inline-flex;align-items:center;gap:8px}#sheet .bag svg{width:40px;height:40px}
 #l-mic{display:flex;align-items:center;gap:12px;margin:0 0 14px}#l-mic[hidden]{display:none}#l-mic div{flex:1;max-width:260px;height:12px;border-radius:6px;background:rgba(233,236,223,.18);overflow:hidden}#l-level{display:block;height:100%;background:#7fdc8a;transform:scaleX(0);transform-origin:left}#lobby-crew small{color:var(--dim);font-size:15px}
 #crew,#lobby-crew{list-style:none;margin:6px 0 0;padding:0}#crew li,#lobby-crew li{display:flex;align-items:center;gap:8px;color:var(--ink)}#crew i,#lobby-crew i{width:10px;height:10px;border-radius:50%;flex:none}#crew small{color:var(--dim);font-size:14px}#crew .on i,#lobby-crew .on i{box-shadow:0 0 0 4px rgba(233,236,223,.45)}
@@ -66,8 +67,8 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 #turn{position:fixed;inset:0;z-index:8;display:grid;place-content:center;justify-items:center;padding:28px;text-align:center;background:rgba(4,12,11,.95)}#turn[hidden]{display:none}#turn svg{width:170px;margin-bottom:18px}#turn h2{font-size:34px;margin:0 0 10px}#turn p{max-width:340px;margin:0}#turn .row{justify-content:center}
 #l-done{display:none}#lobby.typing{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:0;background:#060f0e}#lobby.typing .card{margin:0 auto}#lobby.typing h2,#lobby.typing #lobby-out>:not(.field):not(#lobby-form):not(#lobby-err):not(#l-done),#lobby.typing[data-box=l-name] #lobby-form,#lobby.typing[data-box=l-code] #lobby-out>.field{display:none}#lobby.typing[data-box=l-name] #lobby-out{display:flex;flex-wrap:wrap;gap:0 10px;align-items:end}#lobby.typing[data-box=l-name] .field{flex:1;margin:0}#lobby.typing[data-box=l-name] #lobby-out>#l-done{display:block;height:48px}#lobby.typing #lobby-form{margin:0}#lobby.typing #lobby-err{margin:6px 0 0;flex-basis:100%}
 #loading{position:fixed;inset:0;display:grid;place-content:center;padding:24px;text-align:center;background:var(--night);font:30px/1.3 var(--head)}
-@media(max-height:480px){#title{padding-top:14px;justify-content:flex-start}#title h1{font-size:38px;margin-bottom:8px}#title p{margin-bottom:8px}#title fieldset{grid-template-columns:auto auto;margin-bottom:8px}#title>*{max-width:600px}#pads button{height:50px}#end.counted p{font-size:16px}}
-@media(max-width:520px){#title{justify-content:flex-end;background:linear-gradient(transparent 5%,rgba(4,12,11,.92) 50%)}#powers{top:auto;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 156px)}#powers button{padding:8px 13px}}
+@media(max-height:480px){#title{padding-top:14px}#title h1{font-size:38px;margin-bottom:8px}#title p{margin-bottom:8px}#title fieldset{grid-template-columns:auto auto;margin-bottom:8px}#title>*{max-width:600px}#pads button{height:50px}#end.counted p{font-size:16px}}
+@media(max-width:520px){#title>:last-child{margin-bottom:0}#title{background:linear-gradient(transparent 5%,rgba(4,12,11,.92) 50%)}#powers{top:auto;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 156px)}#powers button{padding:8px 13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -98,6 +99,7 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 
 <main id="title" hidden>
   <h1>The Master's Cane</h1>
+  <p id="version" role="status"></p>
   <p>At midnight, the ghost of the Master comes home. Take 5 photos of him. Find the golden key. Get out before sunrise.</p>
   <p>Listen for his cane. When a gold ring comes to you, <b>stand still</b>.</p>
   <fieldset><legend>How do you want to play?</legend>
@@ -142,24 +144,25 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 <noscript>This game needs JavaScript.</noscript>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/config.js"></script>
-<script src="js/story.js"></script>
-<script src="js/kit.js"></script>
-<script src="js/house.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/people.js"></script>
-<script src="js/harcastle.js"></script>
-<script src="js/figures.js"></script>
-<script src="js/cast.js"></script>
-<script src="js/salted.js"></script>
-<script src="js/master.js"></script>
-<script src="js/clerk.js"></script>
-<script src="js/spirits.js"></script>
-<script src="js/net.js"></script>
-<script src="js/voice.js"></script>
+<script src="js/update.js?v=2.1"></script>
+<script src="js/config.js?v=2.1"></script>
+<script src="js/story.js?v=2.1"></script>
+<script src="js/kit.js?v=2.1"></script>
+<script src="js/house.js?v=2.1"></script>
+<script src="js/audio.js?v=2.1"></script>
+<script src="js/people.js?v=2.1"></script>
+<script src="js/harcastle.js?v=2.1"></script>
+<script src="js/figures.js?v=2.1"></script>
+<script src="js/cast.js?v=2.1"></script>
+<script src="js/salted.js?v=2.1"></script>
+<script src="js/master.js?v=2.1"></script>
+<script src="js/clerk.js?v=2.1"></script>
+<script src="js/spirits.js?v=2.1"></script>
+<script src="js/net.js?v=2.1"></script>
+<script src="js/voice.js?v=2.1"></script>
 <script>
 addEventListener('error', () => { const l = document.getElementById('loading'); if (!l.hidden) l.textContent = 'The game cannot start. Please try a different browser.'; });
 </script>
-<script src="js/game.js"></script>
+<script src="js/game.js?v=2.1"></script>
 </body>
 </html>
