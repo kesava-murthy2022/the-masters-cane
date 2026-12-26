@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Master's Cane</title>
-<meta name="version" content="2.4">
+<meta name="version" content="2.5">
 <meta name="claude:search" content="A first-person 3D horror game for one player, or two to four friends with voice chat. Paranormal investigators set cameras and EMF readers in a ruined salt merchant's mansion, and at midnight the house turns back to 1874. The Master hunts by his cane: every tap sends a glowing ripple across the floor. Free three bound servants, gather evidence and escape before sunrise. Co-op haunted house, ghost, stealth, escape and mystery game for desktop and phone, in sea green, brass and pale blue.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap">
@@ -66,7 +66,7 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 #film{position:fixed;inset:0;z-index:5}#film:before,#film:after{content:"";position:absolute;left:0;right:0;height:11vh;background:#000}#film:before{top:0}#film:after{bottom:0}#film-text{position:absolute;z-index:1;left:0;right:0;bottom:calc(11vh + 26px);max-width:min(860px,88vw);margin:0 auto;text-align:center;font:clamp(23px,3vw,34px)/1.3 var(--hand);text-shadow:0 1px 6px #000,0 0 18px #000,0 0 4px #000;transition:opacity .5s}#film-title{position:absolute;inset:0;display:grid;place-content:center;padding:20px;text-align:center;font-size:clamp(48px,9vw,120px);opacity:0}#film-skip{position:absolute;z-index:1;right:max(18px,env(safe-area-inset-right));bottom:max(calc(5.5vh - 22px),env(safe-area-inset-bottom));padding:8px 20px}
 #film #film-key,.touch #film #film-key{display:block;position:absolute;z-index:1;left:50%;top:50%;margin:0;transform:translate(-50%,-50%);min-width:64px;padding:15px 20px;text-align:center;font:700 28px/1 Cabin,sans-serif;border-radius:12px;box-shadow:0 6px 0 #8d9184,0 10px 26px #000}#film #film-key.down{transform:translate(-50%,calc(-50% + 6px));box-shadow:0 0 0 #8d9184,0 0 0 5px var(--brass)}#film #film-key[hidden]{display:none}#film-lens{position:absolute;inset:0;background:repeating-linear-gradient(rgba(0,0,0,.2) 0 1px,transparent 1px 4px),radial-gradient(ellipse at center,transparent 45%,rgba(0,8,4,.8))}
 #turn{position:fixed;inset:0;z-index:8;display:grid;place-content:center;justify-items:center;padding:28px;text-align:center;background:rgba(4,12,11,.95)}#turn[hidden]{display:none}#turn svg{width:170px;margin-bottom:18px}#turn h2{font-size:34px;margin:0 0 10px}#turn p{max-width:340px;margin:0}#turn .row{justify-content:center}
-#l-done{display:none}#lobby.typing{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:0;background:#060f0e}#lobby.typing .card{margin:0 auto}#lobby.typing h2,#lobby.typing #lobby-out>:not(.field):not(#lobby-form):not(#lobby-err):not(#l-done),#lobby.typing[data-box=l-name] #lobby-form,#lobby.typing[data-box=l-code] #lobby-out>.field{display:none}#lobby.typing[data-box=l-name] #lobby-out{display:flex;flex-wrap:wrap;gap:0 10px;align-items:end}#lobby.typing[data-box=l-name] .field{flex:1;margin:0}#lobby.typing[data-box=l-name] #lobby-out>#l-done{display:block;height:48px}#lobby.typing #lobby-form{margin:0}#lobby.typing #lobby-err{margin:6px 0 0;flex-basis:100%}
+#l-done{display:none}#l-want{margin:0 0 12px}#l-want input{flex:none}#lobby.typing{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:0;background:#060f0e}#lobby.typing .card{margin:0 auto}#lobby.typing h2,#lobby.typing #lobby-out>:not(.field):not(#lobby-form):not(#lobby-err):not(#l-done),#lobby.typing[data-box=l-name] #lobby-form,#lobby.typing[data-box=l-code] #lobby-out>.field{display:none}#lobby.typing[data-box=l-name] #lobby-out{display:flex;flex-wrap:wrap;gap:0 10px;align-items:end}#lobby.typing[data-box=l-name] .field{flex:1;margin:0}#lobby.typing[data-box=l-name] #lobby-out>#l-done{display:block;height:48px}#lobby.typing #lobby-form{margin:0}#lobby.typing #lobby-err{margin:6px 0 0;flex-basis:100%}
 #loading{position:fixed;inset:0;display:grid;place-content:center;padding:24px;text-align:center;background:var(--night);font:30px/1.3 var(--head)}
 @media(max-height:480px){#title{padding-top:14px}#title h1{font-size:38px;margin-bottom:8px}#title p{margin-bottom:8px}#title fieldset{grid-template-columns:auto auto;margin-bottom:8px}#title>*{max-width:600px}#pads button{height:50px}#end.counted p{font-size:16px}}
 @media(max-height:500px){.touch #signs{top:auto;bottom:14px}}@media(max-width:1100px) and (min-width:521px) and (min-height:501px){#signs{top:76px}}@media(max-width:520px){#signs{left:auto;right:16px;transform:none;flex-direction:column;align-items:flex-end}#title>:last-child{margin-bottom:0}#title{background:linear-gradient(transparent 5%,rgba(4,12,11,.92) 50%)}#powers{top:auto;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 156px)}#powers button{padding:8px 13px}}
@@ -122,6 +122,7 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
       <p>2 to 4 players. One person makes a room. The others type the code to join.</p>
       <label class="field" for="l-name">Your name<input id="l-name" maxlength="14" enterkeyhint="done" autocomplete="off" spellcheck="false"></label>
       <button id="l-done" type="button">Done</button>
+      <fieldset id="l-want"><label for="l-talk"><input type="checkbox" id="l-talk" data-opt="mic">Turn on voice chat. Press Allow when your browser asks for the microphone.</label></fieldset>
       <button id="l-create">Make a room</button>
       <form id="lobby-form"><label class="field" for="l-code">Or type a code to join<input id="l-code" maxlength="5" enterkeyhint="go" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Five letters"></label><button id="l-join" type="submit">Join</button></form>
       <p id="lobby-err" role="alert"></p>
@@ -146,25 +147,25 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 <noscript>This game needs JavaScript.</noscript>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/update.js?v=2.4"></script>
-<script src="js/config.js?v=2.4"></script>
-<script src="js/story.js?v=2.4"></script>
-<script src="js/kit.js?v=2.4"></script>
-<script src="js/house.js?v=2.4"></script>
-<script src="js/audio.js?v=2.4"></script>
-<script src="js/people.js?v=2.4"></script>
-<script src="js/harcastle.js?v=2.4"></script>
-<script src="js/figures.js?v=2.4"></script>
-<script src="js/cast.js?v=2.4"></script>
-<script src="js/salted.js?v=2.4"></script>
-<script src="js/master.js?v=2.4"></script>
-<script src="js/clerk.js?v=2.4"></script>
-<script src="js/spirits.js?v=2.4"></script>
-<script src="js/net.js?v=2.4"></script>
-<script src="js/voice.js?v=2.4"></script>
+<script src="js/update.js?v=2.5"></script>
+<script src="js/config.js?v=2.5"></script>
+<script src="js/story.js?v=2.5"></script>
+<script src="js/kit.js?v=2.5"></script>
+<script src="js/house.js?v=2.5"></script>
+<script src="js/audio.js?v=2.5"></script>
+<script src="js/people.js?v=2.5"></script>
+<script src="js/harcastle.js?v=2.5"></script>
+<script src="js/figures.js?v=2.5"></script>
+<script src="js/cast.js?v=2.5"></script>
+<script src="js/salted.js?v=2.5"></script>
+<script src="js/master.js?v=2.5"></script>
+<script src="js/clerk.js?v=2.5"></script>
+<script src="js/spirits.js?v=2.5"></script>
+<script src="js/net.js?v=2.5"></script>
+<script src="js/voice.js?v=2.5"></script>
 <script>
 addEventListener('error', () => { const l = document.getElementById('loading'); if (!l.hidden) l.textContent = 'The game cannot start. Please try a different browser.'; });
 </script>
-<script src="js/game.js?v=2.4"></script>
+<script src="js/game.js?v=2.5"></script>
 </body>
 </html>

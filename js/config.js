@@ -1,7 +1,11 @@
-// Optional relay servers, so co-op and voice also connect on strict mobile and office networks.
-// Everyone who opens the page can read this file. Use a free plan that stops at its limit, never one that charges.
-// Example: { urls: 'turn:relay.example.com:3478', username: 'name', credential: 'key' }
-const RELAYS = [];
+// The relay: a middle server that passes the game and the voice between players whose networks block each other.
+// Copy these three from your relay account. Everyone who opens the page can read this file, so use a free plan that stops at its limit.
+const RELAY = {
+  address: '',
+  username: '',
+  password: ''
+};
+const RELAYS = RELAY.address && RELAY.username && RELAY.password ? ['udp', 'tcp'].map(way => ({ urls: `turn:${RELAY.address.trim().replace(/^turns?:/, '').replace(/\?.*$/, '')}?transport=${way}`, username: RELAY.username.trim(), credential: RELAY.password.trim() })) : [];
 
 // Recordings to use in place of the generated sounds, as { name: ['sounds/file.m4a', ...] }.
 // Names: scream, whisper, breath, growl, creak, door, shut, step, heart, knock, slam, and two that play in the background:

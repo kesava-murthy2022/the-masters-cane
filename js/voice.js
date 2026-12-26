@@ -1,11 +1,11 @@
 // Voice between players. It goes straight from browser to browser, is never recorded, and is only on after you ask for it.
 const Voice = {
-  on: false, listen: false, muted: false, hold: false, talk: false, radio: false, level: 0, loud: 0, volume: 1, calls: new Map(), tried: new Map(), why: '', muffled: new Set(), stream: null,
+  on: false, listen: false, muted: false, hold: false, talk: false, radio: false, level: 0, loud: 0, volume: 1, calls: new Map(), tried: new Map(), fails: new Map(), why: '', muffled: new Set(), stream: null,
   async join(given) {
     Sound.start(); const c = Sound.ctx; if (!c || !Net.peer) return 'none'; this.listen = false; this.why = '';
     this.session('auto');
     try { this.stream = given || await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
-    catch (e) { this.why = e.name || 'none'; this.stream = c.createMediaStreamDestination().stream; this.listen = true; }
+    catch (e) { this.why = !navigator.mediaDevices ? 'NoBrowser' : e.name || 'none'; this.stream = c.createMediaStreamDestination().stream; this.listen = true; }
     if (!Net.on) { this.leave(); return 'none'; }
     this.session('play-and-record');
     if (c.state !== 'running') c.resume(); this.meter = c.createAnalyser(); this.meter.fftSize = 512; this.buf = new Float32Array(512); this.src = c.createMediaStreamSource(this.stream); this.src.connect(this.meter); this.on = true; this.gate(); return this.listen ? 'listen' : 'on';
@@ -17,11 +17,13 @@ const Voice = {
   // Two people with voice on: whoever has the lower id calls the other.
   sync(others) {
     const want = new Set(this.on ? others.filter(p => p.voice).map(p => p.peer) : []); for (const id of [...this.calls.keys()]) if (!want.has(id)) this.end(id);
+    // A call that does not connect, or drops and stays silent, is thrown away. Then we call again.
+    const now = performance.now(); for (const [id, v] of [...this.calls]) { if (this.linked(id)) { v.good = now; v.was = true; } else if (now - v.good > (v.was ? 7000 : 15000)) { this.fails.set(id, (this.fails.get(id) || 0) + 1); this.end(id); } if (v.was) this.fails.delete(id); }
     for (const id of want) if (!this.calls.has(id) && Net.id < id && Net.peer && performance.now() - (this.tried.get(id) || -9999) > 2500) { this.tried.set(id, performance.now()); this.take(Net.peer.call(id, this.stream)); } this.known = new Set(others.map(p => p.peer));
   },
   answer(call) { if (!this.on || !this.known || !this.known.has(call.peer)) return call.close(); this.end(call.peer); call.answer(this.stream); this.take(call); },
   take(call) {
-    if (!call) return; const id = call.peer, v = { call }; this.calls.set(id, v); const over = () => { if (this.calls.get(id) === v) this.end(id); }; call.on('close', over); call.on('error', over);
+    if (!call) return; const id = call.peer, v = { call, good: performance.now() }; this.calls.set(id, v); const over = () => { if (this.calls.get(id) === v) this.end(id); }; call.on('close', over); call.on('error', over);
     call.on('stream', s => { if (v.s || this.calls.get(id) !== v) return; v.s = s; v.el = new Audio(); v.el.autoplay = true; v.el.playsInline = true; v.el.srcObject = s; document.body.append(v.el); this.route(v); });
   },
   // Two ways to play a friend. Phones and Safari can go silent, or use the small ear speaker, when a game mixes a call itself, so there
@@ -41,7 +43,9 @@ const Voice = {
   session(type) { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) { /* only some phones have this */ } },
   swap() { this.direct = !this.direct; this.session('auto'); this.session('play-and-record'); for (const v of this.calls.values()) if (v.s) this.route(v); this.wake(); },
   end(id) { const v = this.calls.get(id); if (!v) return; this.calls.delete(id); try { v.call.close(); } catch (e) { /* already closed */ } for (const n of [v.src, v.low, v.high, v.gain, v.pan]) if (n) n.disconnect(); if (v.el) { v.el.srcObject = null; v.el.remove(); } },
-  linked(id) { const v = this.calls.get(id); return !!(v && v.s); },
+  // Linked means that sound can really arrive, not only that both sides said yes.
+  linked(id) { const v = this.calls.get(id), pc = v && v.call.peerConnection; return !!(v && v.s && pc && ['connected', 'completed'].includes(pc.iceConnectionState)); },
+  stuck(id) { return (this.fails.get(id) || 0) > 1; },
   silent(id) { const v = this.calls.get(id); return !!(v && v.blocked); },
   // How loud each friend is: near is loudest, but you can hear each other anywhere in the house. The walkie-talkie is loud everywhere.
   hear(id, { d = 0, wall = false, pan = 0, radio = false, everywhere = false }) {
