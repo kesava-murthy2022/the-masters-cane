@@ -5,14 +5,15 @@ const STORY = {
     <p>A rich man lived here. His name was Cornelius Harcastle. People called him the Master.</p>
     <p>One night in 1874, everyone in this house died. The Master, his wife, his daughter and three servants.</p>
     <p>People say he comes back at midnight. You can hear his cane. Tap. Tap. Tap.</p>
-    <p><b>Your job:</b> prove that the ghosts are real.</p>
-    <p>You have 3 cameras and 3 readers. Cameras show you the Master. Readers beep when he is near them. Put them in the rooms now, before midnight.</p>`,
+    <p><b>Your job:</b> take 5 photos of him, then get out.</p>
+    <p>Before midnight, put 5 cameras and 3 readers in the rooms.</p>
+    <p>After midnight, make a noise near a camera. Play the piano, or throw something. Then hide! He comes to the noise, and the camera takes his photo.</p>`,
 
   // The opening: what is written under each part.
   opening: { house: 'Harcastle House, 1874', man: 'A rich man lived here. People called him the Master.', cane: 'Everyone was afraid of his cane.', died: 'One night, everyone in the house died.', now: 'Now the house is empty and broken.', but: 'But every night, at midnight...', home: '...he comes home.' },
 
   // How to use the cameras and readers: what is written under each part.
-  howto: { light: 'A blue light shows where you can put a camera or a reader.', camera: 'Go close and press the button. Your camera is on.', reader: 'Do the same with a reader.', rooms: 'You have 3 cameras and 3 readers. Put them in different rooms.', clock: 'Then go to the tall clock. At midnight, he comes.', look: 'At night, open your cameras.', see: 'Now you can see where he is.', beep: 'A reader beeps and turns red when he is in that room.', hand: 'You also hold a reader. More lights mean something is near.', red: 'Red light? He may be very close. Stand still!' },
+  howto: { light: 'A blue light shows where you can put a camera or a reader.', camera: 'Go close and press the button. Your camera is on.', reader: 'Do the same with a reader.', rooms: 'You have 5 cameras and 3 readers. Put them in different rooms.', clock: 'Then go to the tall clock. At midnight, he comes.', look: 'At night, open your cameras.', see: 'Now you can see where he is.', noise: 'Make a noise near a camera. Then hide!', photo: 'He comes to the noise. The camera takes his photo. You need 5 photos.', beep: 'A reader beeps and turns red when he is in that room.', hand: 'You also hold a reader. More lights mean something is near.', red: 'Red light? He may be very close. Stand still!' },
 
   clues: {
     reading: { name: 'Reader log', lead: 'The reader jumps each time his cane hits the floor.', html: `<h3>Reader log</h3><p>For hours, nothing.</p><p>Then a jump. Then another. Then another.</p><p>One jump for each tap of his cane.</p>` },
@@ -29,27 +30,30 @@ const STORY = {
 
   // Small pictures of the things you carry.
   items: {
+    key: { name: 'The golden key', pic: '<g fill="none" stroke="#8a5f1c" stroke-width="8"><circle cx="18" cy="32" r="10"/><path d="M28 32h29M48 32v11M56 32v9"/></g><g fill="none" stroke="#ecc05c" stroke-width="5"><circle cx="18" cy="32" r="10"/><path d="M28 32h29M48 32v11M56 32v9"/></g>' },
     bangle: { name: "Kaveri's bangle", pic: '<ellipse cx="32" cy="34" rx="22" ry="19" fill="none" stroke="#8a5f1c" stroke-width="10"/><ellipse cx="32" cy="33" rx="22" ry="19" fill="none" stroke="#e0ae4c" stroke-width="7"/><ellipse cx="32" cy="31.500" rx="22" ry="19" fill="none" stroke="#ffe3a0" stroke-width="1.500"/><g fill="#b3262e" stroke="#8a5f1c"><circle cx="32" cy="52" r="4"/><circle cx="17" cy="47" r="3"/><circle cx="47" cy="47" r="3"/></g>' },
     whistle: { name: "Selvam's whistle", pic: '<path d="M6 25h32a15 15 0 1 1-14 20l-3-7H6z" fill="#b9874a" stroke="#5e3d1a" stroke-width="2.500" stroke-linejoin="round"/><path d="M22 25h9l-4 9h-5z" fill="#2b1a0b"/><circle cx="38" cy="40" r="6" fill="#7a5226" stroke="#5e3d1a" stroke-width="2"/><path d="M52 34q8-4 7-16" fill="none" stroke="#d8cba8" stroke-width="2.500" stroke-linecap="round"/><path d="M9 28.500h11" stroke="#e2b87c" stroke-width="2" stroke-linecap="round"/>' },
     book: { name: "Anthony's cook book", pic: '<path d="M12 10h36a4 4 0 0 1 4 4v40H16a5 5 0 0 1-5-5V11z" fill="#7d2b2b" stroke="#3f1212" stroke-width="2.500" stroke-linejoin="round"/><path d="M16 47h35v7H16a3.500 3.500 0 0 1 0-7z" fill="#e8dcba" stroke="#3f1212" stroke-width="1.500"/><path d="M18 11v35" stroke="#5a1b1b" stroke-width="2"/><path d="M26 32a7 7 0 1 1 4-12 7 7 0 0 1 11 5 5 5 0 0 1-2 7v6H27z" fill="#e8dcba"/><path d="M27 35h12" stroke="#7d2b2b" stroke-width="1.500"/>' }
   },
 
+  // Where the main door was: the wall, before and after you have the key.
+  keyhole: `<h3>A golden keyhole</h3><p>The main door is gone. There is only a wall, and one old golden keyhole.</p><p>You need the key. Ask the ghosts of the servants for help.</p>`,
+  gotKey: `<p><b>You got the golden key!</b> Go down to the great hall. Put it in the golden keyhole.</p>`,
+
   servants: {
-    kaveri: { name: 'Kaveri', job: 'maid', item: 'bangle', gift: 'her bangle', bound: `<h3>Kaveri</h3><p>She holds a cloth and does not move. There is a pale mark on her wrist. She used to wear a bangle there.</p><p class="hand">He locked my bangle in his strongbox. I cannot leave without it.</p>`, freed: `<h3>Kaveri is free</h3><p>She puts on her bangle and smiles.</p><p class="hand">I have all his keys. I will open every locked door for you.</p>` },
-    anthony: { name: 'Anthony', job: 'cook', item: 'book', gift: 'his cook book', bound: `<h3>Anthony</h3><p>He moves his spoon, but there is no pot. He is trying to remember something.</p><p class="hand">My mother wrote a cook book for me. He locked it in the drawer under the bells.</p>`, freed: `<h3>Anthony is free</h3><p>He opens the book and laughs.</p><p class="hand">Do you want the Master to go away? Tell me. I will drop all my pans, and he will come to the kitchen.</p>` },
-    selvam: { name: 'Selvam', job: 'lamp boy', item: 'whistle', gift: 'his whistle', bound: `<h3>Selvam</h3><p>He is about twelve years old. He holds a long pole for lighting the lamps. He stands very still.</p><p class="hand">I must stand here. I am not allowed to sit.</p>`, freed: `<h3>Selvam is free</h3><p>He blows his whistle softly. Then he sits down at last.</p><p class="hand">I light all the lamps here. I can turn them off too. The Master cannot see well in the dark.</p>` }
+    kaveri: { name: 'Kaveri', job: 'maid', item: 'bangle', gift: 'her bangle', bound: `<h3>Kaveri</h3><p>She holds a cloth and does not move. There is a pale mark on her wrist. She used to wear a bangle there.</p><p class="hand">He locked my bangle in his strongbox. I cannot leave without it.</p>`, ask: `<h3>Kaveri can help</h3><p class="hand">The door is gone? The Master hid it. I know where the key is.</p><p class="hand">But I am not free from his spell. My gold bangle is gone. He locked it in the strongbox in the counting room.</p><p class="hand">Bring me my bangle. Then I will give you the key.</p>`, freed: `<h3>Kaveri is free</h3><p>She puts on her bangle and smiles.</p><p class="hand">I can open the study and the chapel for you too.</p>` },
+    anthony: { name: 'Anthony', job: 'cook', item: 'book', gift: 'his cook book', bound: `<h3>Anthony</h3><p>He moves his spoon, but there is no pot. He is trying to remember something.</p><p class="hand">My mother wrote a cook book for me. He locked it in the drawer under the bells.</p>`, ask: `<h3>Anthony can help</h3><p class="hand">The door is gone? The Master hid it. I know where the key is.</p><p class="hand">But I am not free from his spell. My cook book is gone. He locked it in the drawer under the kitchen bells. The menu on the dining table tells you which bells to ring.</p><p class="hand">Bring me my book. Then I will give you the key.</p>`, freed: `<h3>Anthony is free</h3><p>He opens the book and laughs.</p><p class="hand">Do you want the Master to go away? Tell me. I will drop all my pans, and he will come to the kitchen.</p>` },
+    selvam: { name: 'Selvam', job: 'lamp boy', item: 'whistle', gift: 'his whistle', bound: `<h3>Selvam</h3><p>He is about twelve years old. He holds a long pole for lighting the lamps. He stands very still.</p><p class="hand">I must stand here. I am not allowed to sit.</p>`, ask: `<h3>Selvam can help</h3><p class="hand">The door is gone? The Master hid it. I know where the key is.</p><p class="hand">But I am not free from his spell. My whistle is gone. It is in the dolls' house in the nursery. Put my doll in the room where I am standing now.</p><p class="hand">Bring me my whistle. Then I will give you the key.</p>`, freed: `<h3>Selvam is free</h3><p>He blows his whistle softly. Then he sits down at last.</p><p class="hand">I light all the lamps here. I can turn them off too. The Master cannot see well in the dark.</p>` }
   },
 
   looks: {
-    piano: `<h3>The piano</h3><p>The keys move, but nobody is playing.</p><p>You put your hand on them. The music does not stop.</p>`,
     mirror: `<h3>The mirror</h3><p>The mirror shows the old, broken room.</p><p>It does not show you.</p>`,
     altar: `<h3>The altar</h3><p>There are six old candles, one for each person who died.</p><p>There is also one new candle. Is it for you?</p>`
   },
 
   endings: {
     broken: { title: 'You broke the cane', html: `<p>The cane is broken. The Master has lost his power.</p><p>Everyone is free. Kaveri has her bangle. Anthony has his book. Selvam blows his whistle very loudly. Adela and Elsie go last. Nobody looks back.</p><p>The house is empty now. You have proof of everything.</p>` },
-    escaped: { title: 'You escaped', html: `<p>You run to the road. You are safe, and you have good proof. People will believe you.</p><p>But the servants are still in the house. Tomorrow at midnight, the Master will come back and count them again.</p><p>Could you have saved them?</p>` },
-    disbelieved: { title: 'Nobody believes you', html: `<p>You are out, and you are alive. You tell people what you saw.</p><p>They ask for proof. You do not have enough. They do not believe you.</p>`, freed: `<p>But the servants are free. You know what you did.</p>` },
+    escaped: { title: 'You escaped', html: `<p>You turn the golden key. The door comes back, and you run to the road. You are safe.</p><p>You have five photos of the Master. People will believe you.</p>`, some: names => `<p>${names} can rest now. But the others are still in the house. Could you have saved them all?</p>`, all: `<p>All three servants are free. But the Master still has his cane. Tomorrow at midnight, he will come back.</p>` },
     counted: { title: 'He counted you', html: `<p>The sun comes up. The lamps go out.</p><p>People come to look for you. They find your cameras. They find an old photo from 1874.</p><p>The empty place in the photo is not empty now. You are in it.</p>` }
   }
 };

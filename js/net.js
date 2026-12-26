@@ -1,7 +1,7 @@
 // Rooms for two to four players. One player hosts: their game runs the night, and everyone else sends what they do.
 // PeerJS introduces the players to each other, then the browsers talk directly. Nothing is stored anywhere.
 const Net = {
-  VERSION: 1, MAX: 4, PREFIX: 'harcastle-cane-', LETTERS: 'ABCDEFGHJKLMNPQRSTUVWXYZ', on: false, host: false, code: '', id: '', peer: null, links: new Map(), open: true, hooks: {},
+  VERSION: 2, MAX: 4, PREFIX: 'harcastle-cane-', LETTERS: 'ABCDEFGHJKLMNPQRSTUVWXYZ', on: false, host: false, code: '', id: '', peer: null, links: new Map(), open: true, hooks: {},
   lib() { if (window.Peer) return Promise.resolve(); if (!this.loading) this.loading = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js'; s.onload = ok; s.onerror = () => { this.loading = null; s.remove(); no(new Error('offline')); }; document.head.append(s); }); return this.loading; },
   ice() { return { config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, ...RELAYS] }, debug: 0 }; },
   // Names come from other people: keep them short and plain.

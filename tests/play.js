@@ -29,8 +29,16 @@ window.T = {
     return T.fail(`could not aim at ${o.id} (${spots.length} spots, focus ${G.focus && G.focus.id})`);
   },
   fail(s) { T.log.push(s); return false; },
-  equip(cams = ['hall', 'dining', 'landing'], readers = ['kitchen', 'counting', 'bedroom']) { for (const r of cams) T.use('camera-' + r); for (const r of readers) T.use('reader-' + r); },
+  equip(cams = ['hall', 'dining', 'drawing', 'landing', 'nursery'], readers = ['kitchen', 'counting', 'bedroom']) { for (const r of cams) T.use('camera-' + r); for (const r of readers) T.use('reader-' + r); },
   toNight() { T.use('clock'); if (GAME.state === 'panel') GAME.midnight(); T.tick(13 * 30); return GAME.S.phase; },
+  // Make each noise, hide in the nearest place, and let the Master really walk to it. Reports how long each photo took.
+  photos(ids = Object.keys(GAME.LURES)) {
+    const G = GAME, out = []; for (const id of ids) { const n = G.S.shots.length, q = G.LURES[id]; if (!T.use(id)) return out + ' could not use ' + id; const h = G.things.filter(o => o.id === 'hide' && Math.abs(o.z - q.z) < 10).sort((a, b) => Math.hypot(a.x - q.x, a.z - q.z) - Math.hypot(b.x - q.x, b.z - q.z))[0], ok = T.use('hide', h); T.frozen = false; let i = 0; for (; i < 2700 && G.S.shots.length === n && G.state === 'play'; i++) T.tick(); out.push(`${id}: hid ${ok}, photo ${G.S.shots.length > n} after ${(i / 30).toFixed(0)}s, ${G.state}`); for (let k = 0; k < 240; k++) T.tick(); T.frozen = true; if (G.state === 'caught') T.tick(120); T.clearPanel(); } return out.join('\n');
+  },
+  // Walk to the main door, watch it vanish, then help one servant and leave with the key.
+  escape(id = 'selvam') {
+    const G = GAME, S = G.S, how = { kaveri: ['strongbox', () => G.number(S.code)], selvam: ['dolls', () => G.put(G.spirits.post.selvam.room)], anthony: ['bells', () => T.ring()] }[id], out = []; T.go(15, 15.4); T.tick(5); out.push('gone ' + S.gone + ', keyhole ' + G.keyhole.visible); out.push(G.objective().text); T.use(id); T.clearPanel(); out.push('asked ' + S.asked + ': ' + G.objective().text); T.use(how[0]); how[1](); T.clearPanel(); out.push('items ' + Object.keys(S.items).filter(k => S.items[k]) + ': ' + G.objective().text); T.use(id); T.clearPanel(); out.push('key ' + !!S.items.key + ': ' + G.objective().text); return out.join('\n');
+  },
   // Free all three in the order the notebook gives.
   solve(stop = 99) {
     const G = GAME, S = G.S, steps = [['ledger'], ['strongbox', () => G.number(S.code)], ['kaveri'], ['letter'], ['dolls', () => G.put(G.spirits.post.selvam.room)], ['selvam'], ['menu'], ['bells', () => T.ring()], ['anthony'], ['bond'], ...S.picks.map(q => [q])];

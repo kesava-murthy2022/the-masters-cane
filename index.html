@@ -53,6 +53,7 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 #end h2{font-size:clamp(40px,6vw,64px);margin-bottom:16px}#end p{margin:0 0 13px;font:18px/1.55 var(--hand)}#end .tally{font:16px/1.4 Cabin,sans-serif;color:var(--dim)}
 #title .row{margin-top:4px}#title .links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}#title .links button{box-shadow:none!important;padding:8px 2px;text-decoration:underline;text-underline-offset:4px;color:var(--dim)}#title #together{font-size:18px;padding:14px 24px;border-radius:26px}#title-note{color:#ffc27a!important}#title-note:empty{display:none}
 #bag{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;justify-items:start}#bag li{display:flex;align-items:center;gap:9px;padding:5px 13px 5px 7px;border-radius:8px;background:rgba(8,20,18,.82);box-shadow:inset 0 0 0 1.5px rgba(211,164,76,.6);color:var(--ink);font-size:16px;text-shadow:none;transform-origin:left center;animation:bag .9s ease-out}#bag:empty{display:none}#bag svg{width:34px;height:34px;flex:none}@keyframes bag{0%{transform:scale(1.35);box-shadow:inset 0 0 0 3px var(--brass)}}@media(prefers-reduced-motion:reduce){#bag li{animation:none}}.prize{display:flex;justify-content:center;margin:0 0 12px}.prize svg{width:150px;height:150px}#sheet .bag{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}#sheet .bag span{display:inline-flex;align-items:center;gap:8px}#sheet .bag svg{width:40px;height:40px}
+#l-mic{display:flex;align-items:center;gap:12px;margin:0 0 14px}#l-mic[hidden]{display:none}#l-mic div{flex:1;max-width:260px;height:12px;border-radius:6px;background:rgba(233,236,223,.18);overflow:hidden}#l-level{display:block;height:100%;background:#7fdc8a;transform:scaleX(0);transform-origin:left}#lobby-crew small{color:var(--dim);font-size:15px}
 #crew,#lobby-crew{list-style:none;margin:6px 0 0;padding:0}#crew li,#lobby-crew li{display:flex;align-items:center;gap:8px;color:var(--ink)}#crew i,#lobby-crew i{width:10px;height:10px;border-radius:50%;flex:none}#crew small{color:var(--dim);font-size:14px}#crew .on i,#lobby-crew .on i{box-shadow:0 0 0 4px rgba(233,236,223,.45)}
 #powers{flex-wrap:wrap;justify-content:flex-end;max-width:min(560px,62vw)}#powers [aria-pressed=true]{background:var(--ink);color:#12201c}#b-radio{touch-action:none}
 #quick{position:absolute;right:max(16px,env(safe-area-inset-right));top:120px;display:grid;gap:6px;pointer-events:auto}#quick button{text-align:left;background:rgba(8,20,18,.9);color:var(--ink);border-radius:8px}
@@ -74,7 +75,7 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 
 <section id="hud" hidden>
   <div id="where"><span id="clock"></span><span id="count"></span><br><span id="freed"></span><ul id="bag" aria-label="You are carrying"></ul><ul id="crew"></ul></div>
-  <div id="powers"><button id="b-feed" hidden><kbd>F</kbd>Cameras</button><button id="b-pans" hidden><kbd>1</kbd>Pans</button><button id="b-dark" hidden><kbd>2</kbd>Dark</button><button id="b-say" hidden><kbd>Q</kbd>Say</button><button id="b-voice" hidden><kbd>M</kbd><span>Join voice</span></button><button id="b-radio" hidden aria-pressed="false"><kbd>V</kbd>Walkie</button></div>
+  <div id="powers"><button id="b-feed" hidden><kbd>F</kbd>Cameras</button><button id="b-pans" hidden><kbd>1</kbd>Pans</button><button id="b-dark" hidden><kbd>2</kbd>Dark</button><button id="b-say" hidden><kbd>Q</kbd>Say</button><button id="b-voice" hidden><kbd>M</kbd><span>Turn on voice</span></button><button id="b-radio" hidden aria-pressed="false"><kbd>V</kbd>Walkie</button></div>
   <div id="quick" hidden></div>
   <div id="dot"></div>
   <button id="prompt" hidden><kbd>E</kbd><span id="prompt-text"></span></button>
@@ -93,7 +94,7 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 
 <main id="title" hidden>
   <h1>The Master's Cane</h1>
-  <p>At midnight, the ghost of the Master comes home. Find proof. Free his servants. Get out before sunrise.</p>
+  <p>At midnight, the ghost of the Master comes home. Take 5 photos of him. Find the golden key. Get out before sunrise.</p>
   <p>Listen for his cane. When a gold ring comes to you, <b>stand still</b>.</p>
   <fieldset><legend>How do you want to play?</legend>
     <label for="m-hunted"><input type="radio" name="mode" id="m-hunted" value="hunted"><span><b>Normal.</b> You have 15 minutes.</span></label>
@@ -127,7 +128,8 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
         <label for="n-rule"><input type="checkbox" id="n-rule" data-opt="rule">Add a surprise</label>
         <label for="n-ears"><input type="checkbox" id="n-ears" data-opt="ears">The Master can hear your voices</label>
       </fieldset>
-      <div class="row"><button id="l-start">Go inside</button><button id="l-voice" class="quiet">Join voice</button><button id="l-leave" class="quiet">Leave room</button></div>
+      <div id="l-mic" hidden><span>Your microphone</span><div><i id="l-level"></i></div></div>
+      <div class="row"><button id="l-start">Go inside</button><button id="l-voice">Turn on voice chat</button><button id="l-leave" class="quiet">Leave room</button></div>
     </div>
   </div>
 </section>

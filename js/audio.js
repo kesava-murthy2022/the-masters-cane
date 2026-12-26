@@ -91,6 +91,9 @@ const Sound = {
   pen(v = .4, pan = 0) { for (let i = 0; i < 5; i++) this.burst(3300 + Math.random() * 1500, 5, .05 + Math.random() * .05, v * (.35 + Math.random() * .3), pan, i * .075 + Math.random() * .03); },
   hiss(v = .3, d = .5) { this.air(3200, .5, [[.02, v], [d * .5, v * .5, 1.4], [d, 0, .7]]); },
   snap() { this.burst(2100, 2, .08, 1); this.burst(800, 1, .2, .8); this.slam(.5); },
+  // The things you use to call him: a slow tune, and something breaking.
+  pluck(i, box, v, pan) { const [b, n] = this.TUNE[i % this.TUNE.length]; if (b === null || !this.ctx || v < .004) return; const to = this.to(pan), f = (box ? 784 : 262) * Math.pow(2, n / 12); this.tone(box ? 'sine' : 'triangle', f, f * .998, box ? .9 : 1.2, v, to); this.tone('sine', f * (box ? 3 : 2), f * (box ? 3 : 2), .3, v * .25, to); if (!box) this.tone('triangle', 131 * Math.pow(2, b / 12), 131 * Math.pow(2, b / 12), 1.2, v * .7, to); },
+  smash(v, pan) { this.burst(420, 1, .15, v, pan); for (let i = 0; i < 12; i++) this.burst(2600 + Math.random() * 4600, 12, .22, v * (.7 - i * .04), pan, .01 + i * .035 * Math.random()); },
   shatter() { this.snap(); for (let i = 0; i < 22; i++) this.burst(2500 + Math.random() * 5000, 14, .25, .3 * Math.random() + .08, Math.random() * 2 - 1, .05 + i * .05 * Math.random()); [294, 370, 440, 587].forEach((f, i) => this.tone('sine', f, f, 5, .07, null, .5 + i * .2)); },
   free() { [392, 494, 587, 784].forEach((f, i) => this.tone('sine', f, f, 2.2, .08, null, i * .16)); this.air(2600, 1, [[.6, .08, 1.4], [2, 0, 1.8]]); },
 
