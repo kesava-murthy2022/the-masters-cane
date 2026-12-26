@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Master's Cane</title>
+<meta name="claude:search" content="A first-person 3D horror game for one player, or two to four friends with voice chat. Paranormal investigators set cameras and EMF readers in a ruined salt merchant's mansion, and at midnight the house turns back to 1874. The Master hunts by his cane: every tap sends a glowing ripple across the floor. Free three bound servants, gather evidence and escape before sunrise. Co-op haunted house, ghost, stealth, escape and mystery game for desktop and phone, in sea green, brass and pale blue.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#e9ecdf;--dim:#a9b8b2;--sea:#1f5a4e;--ring:#8fdcf0;--brass:#d3a44c;--night:#081110;--paper:#e4dcc2;--press:#1c2622;--head:"Libre Caslon Display",Georgia,serif;--hand:"Libre Caslon Text",Georgia,serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--night);color:var(--ink);font:17px/1.5 Cabin,system-ui,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}#view.feed{filter:grayscale(.85) sepia(.35) hue-rotate(95deg) contrast(1.15) brightness(1.25)}#view.sepia{filter:grayscale(1) sepia(.75) contrast(1.1) brightness(1.15)}
+button{font:500 17px/1.2 Cabin,system-ui,sans-serif;min-height:44px;padding:10px 20px;border:0;border-radius:22px;background:var(--brass);color:#17130a;cursor:pointer;touch-action:manipulation}
+button:hover{background:#e6bb67}button:focus-visible,input:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.quiet{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.quiet:hover{background:rgba(120,160,150,.22)}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+#shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(2,6,6,.66))}
+#black,#flash,#veil{position:fixed;inset:0;pointer-events:none}#black{background:#020404;opacity:0;transition:opacity .15s}#flash{background:#eef8f6;opacity:0}
+#veil.slats{background:repeating-linear-gradient(#07100e 0 5vh,#12211d 5vh 5.6vh,transparent 5.6vh 9vh)}#veil.low{background:linear-gradient(#060b0a 0 24%,rgba(6,11,10,.3) 32%,transparent 40%)}
+
+#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;padding:24px max(7vw,20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(7vw,20px,env(safe-area-inset-left));background:linear-gradient(90deg,rgba(4,12,11,.9),rgba(4,12,11,.45) 48%,transparent 70%)}
+#title>*{max-width:430px;flex:none}#title h1{font-size:clamp(44px,7.4vw,84px);margin-bottom:16px;max-width:560px}#title label{max-width:430px}#title p{margin:0 0 18px;color:#d3dcd4}
+#title fieldset{border:0;padding:0;margin:0 0 18px;display:grid;gap:4px}#title legend{padding:0;margin-bottom:4px;color:var(--dim)}#title label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}#title input{width:20px;height:20px;accent-color:var(--brass);flex:none}
+#title .small{font-size:15px;color:var(--dim);margin:16px 0 0}#start{font-size:20px;padding:14px 34px;align-self:flex-start;border-radius:26px}
+
+#hud{position:fixed;inset:0;pointer-events:none}#where{position:absolute;left:max(18px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));text-shadow:0 1px 5px #000;font-size:15px;line-height:1.4;color:var(--dim)}
+#clock{display:block;font:34px/1 var(--head);color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:6px}#clock.late{color:#ff9d6b}#freed{color:var(--brass)}
+#powers{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;gap:8px;pointer-events:auto}
+#powers button{position:relative;overflow:hidden;background:rgba(8,20,18,.78);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(200,220,210,.4);padding:8px 14px}#powers button:after{content:"";position:absolute;inset:0;background:rgba(143,220,240,.28);transform:scaleX(var(--wait,0));transform-origin:left}
+kbd{font:700 14px Cabin,sans-serif;background:var(--ink);color:#12201c;border-radius:4px;padding:2px 7px;margin-right:8px}
+#dot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:rgba(233,236,223,.7)}
+#prompt{position:absolute;left:50%;top:60%;transform:translateX(-50%);pointer-events:auto;background:rgba(8,20,18,.84);color:var(--ink);max-width:88vw}
+#toast{position:absolute;left:50%;bottom:max(12vh,86px);transform:translateX(-50%);width:max-content;max-width:min(580px,88vw);text-align:center;font:20px/1.35 var(--hand);text-shadow:0 1px 6px #000,0 0 14px #000,0 0 3px #000;opacity:0;transition:opacity .35s}#toast.on{opacity:1}
+#breathe{position:absolute;left:50%;bottom:34px;width:150px;height:4px;margin-left:-75px;background:rgba(233,236,223,.2);transition:opacity .4s}#breath{height:100%;background:var(--ink);transform-origin:left}
+#pads{display:none}.touch #pads{display:grid;grid-template-columns:72px 72px;gap:10px;position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));pointer-events:auto}
+#pads button{height:62px;padding:0;background:rgba(8,20,18,.72);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(200,220,210,.45);font-size:16px;border-radius:18px}#pads [aria-pressed=true]{background:var(--ink);color:#12201c}#pads #b-use{background:var(--brass);color:#17130a}#pads #b-use:disabled{background:rgba(8,20,18,.45);color:#7f908a}
+.touch kbd{display:none}.touch #toast{bottom:auto;top:max(200px,25vh)}@media (max-height:500px){.touch #toast{top:16px;max-width:44vw}}.touch #breathe{bottom:auto;top:100px}.watching #pads,.watching #dot,.watching #prompt,.watching #powers{display:none!important}
+#stick{position:absolute;left:0;top:0;width:120px;height:120px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(200,220,210,.35);opacity:0}#stick.on{opacity:1}#knob{position:absolute;inset:35px;border-radius:50%;background:rgba(233,236,223,.5)}
+#feed{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(rgba(0,0,0,.2) 0 1px,transparent 1px 4px),radial-gradient(ellipse at center,transparent 45%,rgba(0,8,4,.8));display:flex;flex-direction:column;justify-content:flex-end;padding:20px max(18px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom))}
+#feed p{margin:0 auto 12px;font-size:20px;text-shadow:0 1px 5px #000}#feed p::first-letter{text-transform:uppercase}#feed .row{justify-content:center;pointer-events:auto;margin:0}#feed button{background:rgba(8,20,18,.8);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(200,220,210,.5)}
+
+#panel{position:fixed;inset:0;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:rgba(2,8,7,.62)}
+#sheet{width:min(540px,100%);max-height:100%;overflow-y:auto;padding:clamp(20px,4vw,36px);background:var(--paper);color:var(--press);border-radius:4px;box-shadow:0 18px 50px #000}
+#panel.dark #sheet{background:#0d1b19;color:var(--ink)}#panel.dark p{font:19px/1.55 var(--hand)}#sheet h3{font-size:34px;margin-bottom:14px}#sheet p{margin:0 0 13px}#sheet .hand{font:italic 18px/1.5 var(--hand)}
+#sheet ul{list-style:none;margin:0 0 14px;padding:0}#sheet li{padding:7px 0;border-top:1px solid rgba(28,60,50,.3)}#sheet li span{display:block}.link{background:none!important;color:#1b5c4e;padding:0;min-height:36px;font-weight:700;text-decoration:underline;text-underline-offset:3px;border-radius:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#sheet fieldset{border:0;border-top:1px solid rgba(28,60,50,.3);margin:0;padding:10px 0 0}#sheet legend{float:left;width:100%;font-weight:700;margin-bottom:4px}#sheet label{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;min-height:44px;clear:both}#sheet .check{display:flex;gap:10px}#sheet input{accent-color:#1f6a5a;width:100%;height:28px}#sheet .check input{width:22px;flex:none}
+#pad{display:grid;grid-template-columns:repeat(3,64px);gap:10px;justify-content:center}#pad button{height:64px;padding:0;font:26px/1 var(--head);border-radius:50%}#places{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}#places button::first-letter{text-transform:uppercase}
+
+#end{position:fixed;inset:0;display:flex;overflow-y:auto;padding:24px max(6vw,20px)}#end>div{margin:auto auto auto 0;max-width:520px;padding:clamp(20px,3.5vw,36px);background:rgba(6,17,15,.88);border-radius:4px}#end.counted>div{margin:auto auto 0;max-width:680px}
+#end h2{font-size:clamp(40px,6vw,64px);margin-bottom:16px}#end p{margin:0 0 13px;font:18px/1.55 var(--hand)}#end .tally{font:16px/1.4 Cabin,sans-serif;color:var(--dim)}
+#title .row{margin-top:4px}#watch{align-self:flex-start;margin-top:10px;box-shadow:none!important;padding:8px 2px;text-decoration:underline;text-underline-offset:4px;color:var(--dim)}#title #together{font-size:18px;padding:14px 24px;border-radius:26px}#title-note{color:#ffc27a!important}#title-note:empty{display:none}
+#crew,#lobby-crew{list-style:none;margin:6px 0 0;padding:0}#crew li,#lobby-crew li{display:flex;align-items:center;gap:8px;color:var(--ink)}#crew i,#lobby-crew i{width:10px;height:10px;border-radius:50%;flex:none}#crew small{color:var(--dim);font-size:14px}#crew .on i,#lobby-crew .on i{box-shadow:0 0 0 4px rgba(233,236,223,.45)}
+#powers{flex-wrap:wrap;justify-content:flex-end;max-width:min(560px,62vw)}#powers [aria-pressed=true]{background:var(--ink);color:#12201c}#b-radio{touch-action:none}
+#quick{position:absolute;right:max(16px,env(safe-area-inset-right));top:120px;display:grid;gap:6px;pointer-events:auto}#quick button{text-align:left;background:rgba(8,20,18,.9);color:var(--ink);border-radius:8px}
+#lobby{position:fixed;inset:0;display:flex;overflow-y:auto;padding:24px max(6vw,16px) max(24px,env(safe-area-inset-bottom));background:linear-gradient(90deg,rgba(4,12,11,.88),rgba(4,12,11,.35) 70%)}.card{margin:auto auto auto 0;width:min(470px,100%)}
+.card h2{font-size:clamp(38px,5.4vw,58px);margin-bottom:14px}.card p{margin:0 0 14px}.card .small{font-size:15px;color:var(--dim);margin-top:16px}.field{display:grid;gap:5px;margin-bottom:12px}.field input{font:20px Cabin,sans-serif;height:48px;padding:0 14px;border:0;border-radius:6px;background:var(--ink);color:#12201c;width:100%}#l-code{text-transform:uppercase}#l-code::placeholder{text-transform:none}
+#lobby-form{display:flex;gap:10px;align-items:end;margin-top:22px}#lobby-form .field{flex:1;margin:0}#lobby-form button{height:48px}#lobby-err{color:#ffc27a;min-height:26px;margin-top:10px}.code{display:flex;align-items:center;gap:18px;flex-wrap:wrap}#lobby-code{font:clamp(48px,9vw,76px)/1 var(--head);letter-spacing:.06em;user-select:text;-webkit-user-select:text}#lobby-crew{font-size:20px;margin-bottom:14px;display:grid;gap:6px}
+.card fieldset{border:0;padding:0;margin:0}.card legend{padding:0;color:var(--dim)}.card fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.card fieldset input{width:20px;height:20px;accent-color:var(--brass)}.modes{display:flex;flex-wrap:wrap;gap:0 20px}
+#film{position:fixed;inset:0;z-index:5}#film:before,#film:after{content:"";position:absolute;left:0;right:0;height:11vh;background:#000}#film:before{top:0}#film:after{bottom:0}#film-text{position:absolute;z-index:1;left:0;right:0;bottom:calc(11vh + 26px);max-width:min(860px,88vw);margin:0 auto;text-align:center;font:clamp(23px,3vw,34px)/1.3 var(--hand);text-shadow:0 1px 6px #000,0 0 18px #000,0 0 4px #000;transition:opacity .5s}#film-title{position:absolute;inset:0;display:grid;place-content:center;padding:20px;text-align:center;font-size:clamp(48px,9vw,120px);opacity:0}#film-skip{position:absolute;z-index:1;right:max(18px,env(safe-area-inset-right));bottom:max(calc(5.5vh - 22px),env(safe-area-inset-bottom));padding:8px 20px}
+#loading{position:fixed;inset:0;display:grid;place-content:center;padding:24px;text-align:center;background:var(--night);font:30px/1.3 var(--head)}
+@media(max-height:480px){#title{padding-top:14px;justify-content:flex-start}#title h1{font-size:38px;margin-bottom:8px}#title p{margin-bottom:8px}#title fieldset{grid-template-columns:auto auto;margin-bottom:8px}#title>*{max-width:600px}#pads button{height:50px}#end.counted p{font-size:16px}}
+@media(max-width:520px){#title{justify-content:flex-end;background:linear-gradient(transparent 5%,rgba(4,12,11,.92) 50%)}#powers{top:auto;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 156px)}#powers button{padding:8px 13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Harcastle House, seen through your eyes"></canvas>
+<div id="shade"></div><div id="veil"></div>
+
+<section id="hud" hidden>
+  <div id="where"><span id="clock"></span><span id="count"></span><br><span id="freed"></span><ul id="crew"></ul></div>
+  <div id="powers"><button id="b-feed" hidden><kbd>F</kbd>Cameras</button><button id="b-pans" hidden><kbd>1</kbd>Pans</button><button id="b-dark" hidden><kbd>2</kbd>Dark</button><button id="b-say" hidden><kbd>Q</kbd>Say</button><button id="b-voice" hidden><kbd>M</kbd><span>Join voice</span></button><button id="b-radio" hidden aria-pressed="false"><kbd>V</kbd>Walkie</button></div>
+  <div id="quick" hidden></div>
+  <div id="dot"></div>
+  <button id="prompt" hidden><kbd>E</kbd><span id="prompt-text"></span></button>
+  <div id="toast" role="status"></div>
+  <div id="breathe" style="opacity:0"><div id="breath"></div></div>
+  <div id="stick"><div id="knob"></div></div>
+  <div id="pads"><button id="b-note">Notes</button><button id="b-run" aria-pressed="false">Run</button><button id="b-crouch" aria-pressed="false">Crouch</button><button id="b-use" disabled>Use</button></div>
+</section>
+<section id="feed" hidden><p id="feed-name"></p><div class="row"><button id="f-prev">Previous</button><button id="f-next">Next</button><button id="f-close">Put it away</button></div></section>
+<div id="flash"></div><div id="black"></div>
+
+<section id="panel" hidden role="dialog" aria-modal="true" aria-label="Reading"><div id="sheet"></div></section>
+<section id="end" hidden><div><div id="end-body"></div><div class="row"><button id="again">Play again</button><button id="home" class="quiet">Title screen</button></div></div></section>
+
+<section id="film" hidden aria-label="Opening"><h2 id="film-title" aria-hidden="true">The Master's Cane</h2><p id="film-text" role="status"></p><button id="film-skip" class="quiet">Skip</button></section>
+
+<main id="title" hidden>
+  <h1>The Master's Cane</h1>
+  <p>At midnight, the ghost of the Master comes home. Find proof. Free his servants. Get out before sunrise.</p>
+  <p>Listen for his cane. When a gold ring comes to you, <b>stand still</b>.</p>
+  <fieldset><legend>How do you want to play?</legend>
+    <label for="m-hunted"><input type="radio" name="mode" id="m-hunted" value="hunted"><span><b>Normal.</b> You have 15 minutes.</span></label>
+    <label for="m-explore"><input type="radio" name="mode" id="m-explore" value="explore"><span><b>Easy.</b> The Master is slow. You have more time.</span></label>
+    <label for="m-merciless"><input type="radio" name="mode" id="m-merciless" value="merciless"><span><b>Hard.</b> The Master is fast and hears more.</span></label>
+  </fieldset>
+  <label for="t-rule"><input type="checkbox" id="t-rule" data-opt="rule"><span>Add a surprise</span></label>
+  <div class="row"><button id="start">Play alone</button><button id="together" class="quiet">Play with friends</button></div>
+  <button id="watch" class="quiet">Watch the opening</button>
+  <p id="title-note" role="status"></p>
+  <p class="small">For 1 to 4 players. Use headphones. This game has sudden scares, screams and flashing lights. You can change this in the notebook.</p>
+</main>
+<section id="lobby" hidden>
+  <div class="card">
+    <h2>Play with friends</h2>
+    <div id="lobby-out">
+      <p>2 to 4 players. One person makes a room. The others type the code to join.</p>
+      <label class="field" for="l-name">Your name<input id="l-name" maxlength="14" autocomplete="off" spellcheck="false"></label>
+      <button id="l-create">Make a room</button>
+      <form id="lobby-form"><label class="field" for="l-code">Or type a code to join<input id="l-code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Five letters"></label><button id="l-join" type="submit">Join</button></form>
+      <p id="lobby-err" role="alert"></p>
+      <p class="small">Only play with people you know. Your devices connect to each other, so they can see each other's internet address. We never record your voice.</p>
+      <button id="l-back" class="quiet">Back</button>
+    </div>
+    <div id="lobby-in" hidden>
+      <p class="code"><span id="lobby-code"></span><button id="l-link" class="quiet">Copy link</button></p>
+      <ul id="lobby-crew"></ul>
+      <p id="lobby-note" role="status"></p>
+      <fieldset id="lobby-set"><legend>Tonight</legend>
+        <div class="modes"><label for="n-hunted"><input type="radio" name="mode2" id="n-hunted" value="hunted">Normal</label><label for="n-explore"><input type="radio" name="mode2" id="n-explore" value="explore">Easy</label><label for="n-merciless"><input type="radio" name="mode2" id="n-merciless" value="merciless">Hard</label></div>
+        <label for="n-rule"><input type="checkbox" id="n-rule" data-opt="rule">Add a surprise</label>
+        <label for="n-ears"><input type="checkbox" id="n-ears" data-opt="ears">The Master can hear your voices</label>
+      </fieldset>
+      <div class="row"><button id="l-start">Go inside</button><button id="l-voice" class="quiet">Join voice</button><button id="l-leave" class="quiet">Leave room</button></div>
+    </div>
+  </div>
+</section>
+<div id="loading">Opening the house</div>
+<noscript>This game needs JavaScript.</noscript>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/story.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/house.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/people.js"></script>
+<script src="js/harcastle.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/master.js"></script>
+<script src="js/clerk.js"></script>
+<script src="js/spirits.js"></script>
+<script src="js/net.js"></script>
+<script src="js/voice.js"></script>
+<script>
+addEventListener('error', () => { const l = document.getElementById('loading'); if (!l.hidden) l.textContent = 'The game cannot start. Please try a different browser.'; });
+</script>
+<script src="js/game.js"></script>
+</body>
+</html>
