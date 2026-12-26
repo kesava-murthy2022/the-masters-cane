@@ -2,7 +2,7 @@
 
 A first-person horror investigation for one player, or two to four friends with voice chat. It runs in a web browser.
 
-**The night:** set 5 cameras and 3 readers. Make a noise in five rooms, hide, and let the cameras photograph the Master. The main door then vanishes and leaves a golden keyhole. Give one servant back what was taken, get the golden key, and leave. Free all three to break the cane.
+**The night:** set 5 cameras and 3 readers. Make a noise in five rooms, hide, and let the cameras photograph the Master. The main door then vanishes and leaves a golden keyhole. Give one servant back what was taken, get the golden key, and leave. Free all three to break the cane. The whole team shares five lives.
 
 - **Play locally:** run `python3 -m http.server 8317` in this folder and open `http://localhost:8317`.
 - **Host it:** any static web host works. It must use HTTPS, or browsers will not allow the microphone.

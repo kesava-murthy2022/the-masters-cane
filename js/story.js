@@ -7,7 +7,8 @@ const STORY = {
     <p>People say he comes back at midnight. You can hear his cane. Tap. Tap. Tap.</p>
     <p><b>Your job:</b> take 5 photos of him, then get out.</p>
     <p>Before midnight, put 5 cameras and 3 readers in the rooms.</p>
-    <p>After midnight, make a noise near a camera. Play the piano, or throw something. Then hide! He comes to the noise, and the camera takes his photo.</p>`,
+    <p>After midnight, make a noise near a camera. Play the piano, or throw something. Then hide! He comes to the noise, and the camera takes his photo.</p>
+    <p><b>You have 5 lives.</b> With friends, you all share the same 5. Each time he catches someone, you lose one.</p>`,
 
   // The opening: what is written under each part.
   opening: { house: 'Harcastle House, 1874', man: 'A rich man lived here. People called him the Master.', cane: 'Everyone was afraid of his cane.', died: 'One night, everyone in the house died.', now: 'Now the house is empty and broken.', but: 'But every night, at midnight...', home: '...he comes home.' },
@@ -54,6 +55,6 @@ const STORY = {
   endings: {
     broken: { title: 'You broke the cane', html: `<p>The cane is broken. The Master has lost his power.</p><p>Everyone is free. Kaveri has her bangle. Anthony has his book. Selvam blows his whistle very loudly. Adela and Elsie go last. Nobody looks back.</p><p>The house is empty now. You have proof of everything.</p>` },
     escaped: { title: 'You escaped', html: `<p>You turn the golden key. The door comes back, and you run to the road. You are safe.</p><p>You have five photos of the Master. People will believe you.</p>`, some: names => `<p>${names} can rest now. But the others are still in the house. Could you have saved them all?</p>`, all: `<p>All three servants are free. But the Master still has his cane. Tomorrow at midnight, he will come back.</p>` },
-    counted: { title: 'He counted you', html: `<p>The sun comes up. The lamps go out.</p><p>People come to look for you. They find your cameras. They find an old photo from 1874.</p><p>The empty place in the photo is not empty now. You are in it.</p>` }
+    counted: { title: 'He counted you', lives: team => `<p><b>${team ? 'Your team has' : 'You have'} no lives left.</b> The Master caught you 5 times.</p>`, html: `<p>The sun comes up. The lamps go out.</p><p>People come to look for you. They find your cameras. They find an old photo from 1874.</p><p>The empty place in the photo is not empty now. You are in it.</p>` }
   }
 };

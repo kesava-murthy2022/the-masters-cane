@@ -25,7 +25,7 @@ h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05;margin:0;text-
 #title .small{font-size:15px;color:var(--dim);margin:16px 0 0}#start{font-size:20px;padding:14px 34px;align-self:flex-start;border-radius:26px}
 
 #hud{position:fixed;inset:0;pointer-events:none}#where{position:absolute;left:max(18px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));text-shadow:0 1px 5px #000;font-size:15px;line-height:1.4;color:var(--dim)}
-#clock{display:block;font:34px/1 var(--head);color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:6px}#clock.late{color:#ff9d6b}#freed{color:var(--brass)}
+#clock{display:block;font:34px/1 var(--head);color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:6px}#clock.late{color:#ff9d6b}#freed{color:var(--brass)}#lives{display:block;font-size:22px;line-height:1.1;margin-bottom:5px;letter-spacing:3px}#lives b{font-weight:400;color:#ff6b5e}#lives i{font-style:normal;color:rgba(233,236,223,.25)}
 #powers{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;gap:8px;pointer-events:auto}
 #powers button{position:relative;overflow:hidden;background:rgba(8,20,18,.78);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(200,220,210,.4);padding:8px 14px}#powers button:after{content:"";position:absolute;inset:0;background:rgba(143,220,240,.28);transform:scaleX(var(--wait,0));transform-origin:left}
 kbd{font:700 14px Cabin,sans-serif;background:var(--ink);color:#12201c;border-radius:4px;padding:2px 7px;margin-right:8px}
@@ -76,7 +76,7 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 <div id="shade"></div><div id="veil"></div>
 
 <section id="hud" hidden>
-  <div id="where"><span id="clock"></span><span id="count"></span><br><span id="freed"></span><ul id="bag" aria-label="You are carrying"></ul><ul id="crew"></ul></div>
+  <div id="where"><span id="clock"></span><span id="lives" role="img"></span><span id="count"></span><br><span id="freed"></span><ul id="bag" aria-label="You are carrying"></ul><ul id="crew"></ul></div>
   <div id="powers"><button id="b-feed" hidden><kbd>F</kbd>Cameras</button><button id="b-pans" hidden><kbd>1</kbd>Pans</button><button id="b-dark" hidden><kbd>2</kbd>Dark</button><button id="b-say" hidden><kbd>Q</kbd>Say</button><button id="b-voice" hidden><kbd>M</kbd><span>Turn on voice</span></button><button id="b-radio" hidden aria-pressed="false"><kbd>V</kbd>Walkie</button></div>
   <div id="quick" hidden></div>
   <div id="dot"></div>
