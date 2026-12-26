@@ -11,6 +11,9 @@ const STORY = {
   // The opening: what is written under each part.
   opening: { house: 'Harcastle House, 1874', man: 'A rich man lived here. People called him the Master.', cane: 'Everyone was afraid of his cane.', died: 'One night, everyone in the house died.', now: 'Now the house is empty and broken.', but: 'But every night, at midnight...', home: '...he comes home.' },
 
+  // How to use the cameras and readers: what is written under each part.
+  howto: { light: 'A blue light shows where you can put a camera or a reader.', camera: 'Go close and press the button. Your camera is on.', reader: 'Do the same with a reader.', rooms: 'You have 3 cameras and 3 readers. Put them in different rooms.', clock: 'Then go to the tall clock. At midnight, he comes.', look: 'At night, open your cameras.', see: 'Now you can see where he is.', beep: 'A reader beeps and turns red when he is in that room.', hand: 'You also hold a reader. More lights mean something is near.', red: 'Red light? He may be very close. Stand still!' },
+
   clues: {
     reading: { name: 'Reader log', lead: 'The reader jumps each time his cane hits the floor.', html: `<h3>Reader log</h3><p>For hours, nothing.</p><p>Then a jump. Then another. Then another.</p><p>One jump for each tap of his cane.</p>` },
     master: { name: 'Photo of the Master', lead: 'He died in 1874. He is in your photo tonight.', html: `<h3>Photo of the Master</h3><p>A tall man in a long coat. His face is grey. His eyes are all white.</p><p>You can see the door through his body.</p>` },
@@ -22,6 +25,13 @@ const STORY = {
     doctor: { name: "The doctor's letter", lead: 'The Master asked for a lot of sleeping medicine. The doctor said no.', html: `<h3>The doctor's letter</h3><p class="hand">Sir, I will not give you this medicine. You asked for enough to make the whole house sleep and never wake up.</p><p class="hand">Your wife came to see me on Tuesday. She was afraid. She asked me: "Can a promise still hold people after they die?"</p><p>Signed, Dr Imrie.</p>` },
     invoice: { name: 'A bill for salt', lead: 'He bought forty bags of salt. Salt stops dead things from rotting.', html: `<h3>A bill for salt</h3><p class="hand">Forty bags of salt. Take them to the back door. 7 December 1874.</p><p>Someone in the kitchen has written on it:</p><p class="hand">Forty bags? For six people? Salt keeps meat fresh. What does he want to keep?</p>` },
     register: { name: 'The chapel book', lead: 'He wrote down their deaths one day before they died.', html: `<h3>The chapel book</h3><p>It says six people died on <b>9 December 1874</b>. The Master, his family and his servants.</p><p>But the Master wrote this page on <b>8 December</b>. That is one day before.</p><p>He planned it.</p><p class="hand">Now nobody can ever leave me.</p>` }
+  },
+
+  // Small pictures of the things you carry.
+  items: {
+    bangle: { name: "Kaveri's bangle", pic: '<ellipse cx="32" cy="34" rx="22" ry="19" fill="none" stroke="#8a5f1c" stroke-width="10"/><ellipse cx="32" cy="33" rx="22" ry="19" fill="none" stroke="#e0ae4c" stroke-width="7"/><ellipse cx="32" cy="31.500" rx="22" ry="19" fill="none" stroke="#ffe3a0" stroke-width="1.500"/><g fill="#b3262e" stroke="#8a5f1c"><circle cx="32" cy="52" r="4"/><circle cx="17" cy="47" r="3"/><circle cx="47" cy="47" r="3"/></g>' },
+    whistle: { name: "Selvam's whistle", pic: '<path d="M6 25h32a15 15 0 1 1-14 20l-3-7H6z" fill="#b9874a" stroke="#5e3d1a" stroke-width="2.500" stroke-linejoin="round"/><path d="M22 25h9l-4 9h-5z" fill="#2b1a0b"/><circle cx="38" cy="40" r="6" fill="#7a5226" stroke="#5e3d1a" stroke-width="2"/><path d="M52 34q8-4 7-16" fill="none" stroke="#d8cba8" stroke-width="2.500" stroke-linecap="round"/><path d="M9 28.500h11" stroke="#e2b87c" stroke-width="2" stroke-linecap="round"/>' },
+    book: { name: "Anthony's cook book", pic: '<path d="M12 10h36a4 4 0 0 1 4 4v40H16a5 5 0 0 1-5-5V11z" fill="#7d2b2b" stroke="#3f1212" stroke-width="2.500" stroke-linejoin="round"/><path d="M16 47h35v7H16a3.500 3.500 0 0 1 0-7z" fill="#e8dcba" stroke="#3f1212" stroke-width="1.500"/><path d="M18 11v35" stroke="#5a1b1b" stroke-width="2"/><path d="M26 32a7 7 0 1 1 4-12 7 7 0 0 1 11 5 5 5 0 0 1-2 7v6H27z" fill="#e8dcba"/><path d="M27 35h12" stroke="#7d2b2b" stroke-width="1.500"/>' }
   },
 
   servants: {
