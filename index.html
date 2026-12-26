@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Master's Cane</title>
-<meta name="version" content="2.3">
+<meta name="version" content="2.4">
 <meta name="claude:search" content="A first-person 3D horror game for one player, or two to four friends with voice chat. Paranormal investigators set cameras and EMF readers in a ruined salt merchant's mansion, and at midnight the house turns back to 1874. The Master hunts by his cane: every tap sends a glowing ripple across the floor. Free three bound servants, gather evidence and escape before sunrise. Co-op haunted house, ghost, stealth, escape and mystery game for desktop and phone, in sea green, brass and pale blue.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap">
@@ -26,9 +26,10 @@ h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05;margin:0;text-
 #title .small{font-size:15px;color:var(--dim);margin:16px 0 0}#start{font-size:20px;padding:14px 34px;align-self:flex-start;border-radius:26px}
 
 #hud{position:fixed;inset:0;pointer-events:none}#where{position:absolute;left:max(18px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));text-shadow:0 1px 5px #000;font-size:15px;line-height:1.4;color:var(--dim)}
-#clock{display:block;font:34px/1 var(--head);color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:6px}#clock.late{color:#ff9d6b}#freed{color:var(--brass)}#lives{display:block;font-size:22px;line-height:1.1;margin-bottom:5px;letter-spacing:3px}#lives b{font-weight:400;color:#ff6b5e}#lives i{font-style:normal;color:rgba(233,236,223,.25)}
+#clock{display:block;font:34px/1 var(--head);color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:6px}#clock.late{color:#ff9d6b}#count{display:flex;align-items:center;gap:7px;font-size:21px;color:var(--ink)}#count svg{width:24px;height:24px;color:var(--brass)}#count svg+svg,#count svg:nth-of-type(2){margin-left:9px}
+#signs{position:absolute;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);list-style:none;margin:0;padding:0;display:flex;gap:10px;justify-content:center}#signs li{display:flex;align-items:center;gap:10px;padding:7px 18px 7px 12px;border-radius:12px;background:rgba(8,20,18,.88);font:600 21px/1.15 Cabin,sans-serif;white-space:nowrap;animation:sign .5s ease-out 2}#signs li::first-letter{text-transform:uppercase}#signs svg{width:42px;height:42px;flex:none}#signs .master{color:#ff6b5e;box-shadow:inset 0 0 0 2.5px #ff6b5e}#signs .ghost{color:#f2cf57;box-shadow:inset 0 0 0 2.5px #f2cf57}.far{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@keyframes sign{50%{transform:scale(1.14)}}@media(prefers-reduced-motion:reduce){#signs li{animation:none}}#lives{display:block;font-size:22px;line-height:1.1;margin-bottom:5px;letter-spacing:3px}#lives b{font-weight:400;color:#ff6b5e}#lives i{font-style:normal;color:rgba(233,236,223,.25)}
 #powers{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;gap:8px;pointer-events:auto}
-#powers button{position:relative;overflow:hidden;background:rgba(8,20,18,.78);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(200,220,210,.4);padding:8px 14px}#powers button:after{content:"";position:absolute;inset:0;background:rgba(143,220,240,.28);transform:scaleX(var(--wait,0));transform-origin:left}
+body:not(.touch) #powers button:not(:hover):not([aria-pressed=true]){opacity:.62}#powers button{position:relative;overflow:hidden;background:rgba(8,20,18,.78);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(200,220,210,.4);padding:8px 14px}#powers button:after{content:"";position:absolute;inset:0;background:rgba(143,220,240,.28);transform:scaleX(var(--wait,0));transform-origin:left}
 kbd{font:700 14px Cabin,sans-serif;background:var(--ink);color:#12201c;border-radius:4px;padding:2px 7px;margin-right:8px}
 #dot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:rgba(233,236,223,.7)}
 #prompt{position:absolute;left:50%;top:60%;transform:translateX(-50%);pointer-events:auto;background:rgba(8,20,18,.84);color:var(--ink);max-width:88vw}
@@ -36,7 +37,7 @@ kbd{font:700 14px Cabin,sans-serif;background:var(--ink);color:#12201c;border-ra
 #breathe{position:absolute;left:50%;bottom:34px;width:150px;height:4px;margin-left:-75px;background:rgba(233,236,223,.2);transition:opacity .4s}#breath{height:100%;background:var(--ink);transform-origin:left}
 #pads{display:none}.touch #pads{display:grid;grid-template-columns:72px 72px;gap:10px;position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));pointer-events:auto}
 #pads button{height:62px;padding:0;background:rgba(8,20,18,.72);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(200,220,210,.45);font-size:16px;border-radius:18px}#pads [aria-pressed=true]{background:var(--ink);color:#12201c}#pads #b-use{background:var(--brass);color:#17130a}#pads #b-use:disabled{background:rgba(8,20,18,.45);color:#7f908a}
-.touch kbd{display:none}.touch #toast{bottom:auto;top:max(200px,25vh)}@media (max-height:500px){.touch #toast{top:16px;max-width:44vw}}.touch #breathe{bottom:auto;top:100px}.watching #pads,.watching #dot,.watching #prompt,.watching #powers{display:none!important}
+.touch kbd{display:none}.touch #toast{bottom:auto;top:max(200px,25vh)}@media (max-height:500px){.touch #toast{top:68px;max-width:50vw;font-size:18px}}.touch #breathe{bottom:auto;top:100px}.watching #pads,.watching #dot,.watching #prompt,.watching #powers{display:none!important}
 body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 #stick{position:absolute;left:0;top:0;width:120px;height:120px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(200,220,210,.35);opacity:0}#stick.on{opacity:1}#knob{position:absolute;inset:35px;border-radius:50%;background:rgba(233,236,223,.5)}
 #feed{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(rgba(0,0,0,.2) 0 1px,transparent 1px 4px),radial-gradient(ellipse at center,transparent 45%,rgba(0,8,4,.8));display:flex;flex-direction:column;justify-content:flex-end;padding:20px max(18px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom))}
@@ -68,7 +69,7 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 #l-done{display:none}#lobby.typing{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:0;background:#060f0e}#lobby.typing .card{margin:0 auto}#lobby.typing h2,#lobby.typing #lobby-out>:not(.field):not(#lobby-form):not(#lobby-err):not(#l-done),#lobby.typing[data-box=l-name] #lobby-form,#lobby.typing[data-box=l-code] #lobby-out>.field{display:none}#lobby.typing[data-box=l-name] #lobby-out{display:flex;flex-wrap:wrap;gap:0 10px;align-items:end}#lobby.typing[data-box=l-name] .field{flex:1;margin:0}#lobby.typing[data-box=l-name] #lobby-out>#l-done{display:block;height:48px}#lobby.typing #lobby-form{margin:0}#lobby.typing #lobby-err{margin:6px 0 0;flex-basis:100%}
 #loading{position:fixed;inset:0;display:grid;place-content:center;padding:24px;text-align:center;background:var(--night);font:30px/1.3 var(--head)}
 @media(max-height:480px){#title{padding-top:14px}#title h1{font-size:38px;margin-bottom:8px}#title p{margin-bottom:8px}#title fieldset{grid-template-columns:auto auto;margin-bottom:8px}#title>*{max-width:600px}#pads button{height:50px}#end.counted p{font-size:16px}}
-@media(max-width:520px){#title>:last-child{margin-bottom:0}#title{background:linear-gradient(transparent 5%,rgba(4,12,11,.92) 50%)}#powers{top:auto;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 156px)}#powers button{padding:8px 13px}}
+@media(max-height:500px){.touch #signs{top:auto;bottom:14px}}@media(max-width:1100px) and (min-width:521px) and (min-height:501px){#signs{top:76px}}@media(max-width:520px){#signs{left:auto;right:16px;transform:none;flex-direction:column;align-items:flex-end}#title>:last-child{margin-bottom:0}#title{background:linear-gradient(transparent 5%,rgba(4,12,11,.92) 50%)}#powers{top:auto;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 156px)}#powers button{padding:8px 13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -77,8 +78,9 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 <div id="shade"></div><div id="veil"></div>
 
 <section id="hud" hidden>
-  <div id="where"><span id="clock"></span><span id="lives" role="img"></span><span id="count"></span><br><span id="freed"></span><ul id="bag" aria-label="You are carrying"></ul><ul id="crew"></ul></div>
+  <div id="where"><span id="clock"></span><span id="lives" role="img"></span><span id="count" role="img"></span><ul id="bag" aria-label="You are carrying"></ul><ul id="crew"></ul></div>
   <div id="powers"><button id="b-feed" hidden><kbd>F</kbd>Cameras</button><button id="b-pans" hidden><kbd>1</kbd>Pans</button><button id="b-dark" hidden><kbd>2</kbd>Dark</button><button id="b-say" hidden><kbd>Q</kbd>Say</button><button id="b-voice" hidden><kbd>M</kbd><span>Turn on voice</span></button><button id="b-radio" hidden aria-pressed="false"><kbd>V</kbd>Walkie</button></div>
+  <ul id="signs" role="status" aria-label="Your readers"></ul>
   <div id="quick" hidden></div>
   <div id="dot"></div>
   <button id="prompt" hidden><kbd>E</kbd><span id="prompt-text"></span></button>
@@ -100,7 +102,7 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 <main id="title" hidden>
   <h1>The Master's Cane</h1>
   <p id="version" role="status"></p>
-  <p>At midnight, the ghost of the Master comes home. Take 5 photos of him. Find the golden key. Get out before sunrise.</p>
+  <p>At midnight, the ghost of the Master comes home. Six ghosts live here. Take a photo of each one. Find the golden key. Get out before sunrise.</p>
   <p>Listen for his cane. When a gold ring comes to you, <b>stand still</b>.</p>
   <fieldset><legend>How do you want to play?</legend>
     <label for="m-hunted"><input type="radio" name="mode" id="m-hunted" value="hunted"><span><b>Normal.</b> You have 15 minutes.</span></label>
@@ -144,25 +146,25 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 <noscript>This game needs JavaScript.</noscript>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/update.js?v=2.3"></script>
-<script src="js/config.js?v=2.3"></script>
-<script src="js/story.js?v=2.3"></script>
-<script src="js/kit.js?v=2.3"></script>
-<script src="js/house.js?v=2.3"></script>
-<script src="js/audio.js?v=2.3"></script>
-<script src="js/people.js?v=2.3"></script>
-<script src="js/harcastle.js?v=2.3"></script>
-<script src="js/figures.js?v=2.3"></script>
-<script src="js/cast.js?v=2.3"></script>
-<script src="js/salted.js?v=2.3"></script>
-<script src="js/master.js?v=2.3"></script>
-<script src="js/clerk.js?v=2.3"></script>
-<script src="js/spirits.js?v=2.3"></script>
-<script src="js/net.js?v=2.3"></script>
-<script src="js/voice.js?v=2.3"></script>
+<script src="js/update.js?v=2.4"></script>
+<script src="js/config.js?v=2.4"></script>
+<script src="js/story.js?v=2.4"></script>
+<script src="js/kit.js?v=2.4"></script>
+<script src="js/house.js?v=2.4"></script>
+<script src="js/audio.js?v=2.4"></script>
+<script src="js/people.js?v=2.4"></script>
+<script src="js/harcastle.js?v=2.4"></script>
+<script src="js/figures.js?v=2.4"></script>
+<script src="js/cast.js?v=2.4"></script>
+<script src="js/salted.js?v=2.4"></script>
+<script src="js/master.js?v=2.4"></script>
+<script src="js/clerk.js?v=2.4"></script>
+<script src="js/spirits.js?v=2.4"></script>
+<script src="js/net.js?v=2.4"></script>
+<script src="js/voice.js?v=2.4"></script>
 <script>
 addEventListener('error', () => { const l = document.getElementById('loading'); if (!l.hidden) l.textContent = 'The game cannot start. Please try a different browser.'; });
 </script>
-<script src="js/game.js?v=2.3"></script>
+<script src="js/game.js?v=2.4"></script>
 </body>
 </html>

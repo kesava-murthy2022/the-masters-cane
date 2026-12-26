@@ -31,9 +31,11 @@ window.T = {
   fail(s) { T.log.push(s); return false; },
   equip(cams = ['hall', 'dining', 'drawing', 'landing', 'nursery'], readers = ['kitchen', 'counting', 'bedroom']) { for (const r of cams) T.use('camera-' + r); for (const r of readers) T.use('reader-' + r); },
   toNight() { T.use('clock'); if (GAME.state === 'panel') GAME.midnight(); T.tick(13 * 30); return GAME.S.phase; },
-  // Make each noise, hide in the nearest place, and let the Master really walk to it. Reports how long each photo took.
-  photos(ids = Object.keys(GAME.LURES)) {
-    const G = GAME, out = []; for (const id of ids) { const n = G.S.shots.length, q = G.LURES[id]; if (G.S.shots.includes(q.room)) { out.push(id + ': he walked past the camera'); continue; } if (!T.use(id)) return out + ' could not use ' + id; const h = G.things.filter(o => o.id === 'hide' && Math.abs(o.z - q.z) < 10).sort((a, b) => Math.hypot(a.x - q.x, a.z - q.z) - Math.hypot(b.x - q.x, b.z - q.z))[0], ok = T.use('hide', h); T.frozen = false; let i = 0; for (; i < 2700 && G.S.shots.length === n && G.state === 'play'; i++) T.tick(); out.push(`${id}: hid ${ok}, photo ${G.S.shots.length > n} after ${(i / 30).toFixed(0)}s, ${G.state}`); for (let k = 0; k < 240; k++) T.tick(); T.frozen = true; if (G.state === 'caught') T.tick(120); T.clearPanel(); } return out.join('\n');
+  // Take every photo that is still needed: walk to each ghost and use the camera, then call the Master with a noise and hide.
+  photos() {
+    const G = GAME, out = []; for (const id of G.PEOPLE.slice(1)) { if (G.full() || G.S.shots.includes(id)) { out.push(`${id}: ${G.S.where[id]}`); continue; } const ok = T.use('photo-' + id); T.tick(3); out.push(`${id}: by hand ${ok}, ${G.S.shots.includes(id)}`); }
+    if (!G.full() && !G.S.shots.includes('master')) { const id = Object.keys(G.LURES).find(k => G.S.cams.some(c => c.room === G.LURES[k].room)), q = G.LURES[id]; if (!T.use(id)) return out + ' could not use ' + id; const h = G.things.filter(o => o.id === 'hide' && Math.abs(o.z - q.z) < 10).sort((a, b) => Math.hypot(a.x - q.x, a.z - q.z) - Math.hypot(b.x - q.x, b.z - q.z))[0], ok = T.use('hide', h); T.frozen = false; let i = 0; for (; i < 2700 && !G.S.shots.includes('master') && G.state === 'play'; i++) T.tick(); out.push(`master: ${id}, hid ${ok}, photo ${G.S.shots.includes('master')} after ${(i / 30).toFixed(0)}s, ${G.state}`); T.frozen = true; if (G.state === 'caught') T.tick(120); T.clearPanel(); }
+    return out.join('\n');
   },
   // Walk to the main door, watch it vanish, then help one servant and leave with the key.
   escape(id = 'selvam') {

@@ -5,16 +5,17 @@ const STORY = {
     <p>A rich man lived here. His name was Cornelius Harcastle. People called him the Master.</p>
     <p>One night in 1874, everyone in this house died. The Master, his wife, his daughter and three servants.</p>
     <p>People say he comes back at midnight. You can hear his cane. Tap. Tap. Tap.</p>
-    <p><b>Your job:</b> take 5 photos of him, then get out.</p>
-    <p>Before midnight, put 5 cameras and 3 readers in the rooms.</p>
-    <p>After midnight, make a noise near a camera. Play the piano, or throw something. Then hide! He comes to the noise, and the camera takes his photo.</p>
+    <p><b>Your job:</b> six ghosts are in this house. Take a photo of each one, then get out.</p>
+    <p>Before midnight, put 5 cameras and 3 readers in the rooms. A camera takes a photo of any ghost in its room, by itself. A reader tells you if a ghost is in its room.</p>
+    <p>No camera in that room? Find the ghost, go close, and use the camera you carry. The ghosts change rooms every game.</p>
+    <p>For the Master, make a noise near a camera. Then hide! He comes to the noise, and the camera takes his photo.</p>
     <p><b>You have 5 lives.</b> With friends, you all share the same 5. Each time he catches someone, you lose one.</p>`,
 
   // The opening: what is written under each part.
   opening: { house: 'Harcastle House, 1874', man: 'A rich man lived here. People called him the Master.', cane: 'Everyone was afraid of his cane.', died: 'One night, everyone in the house died.', now: 'Now the house is empty and broken.', but: 'But every night, at midnight...', home: '...he comes home.' },
 
   // How to use the cameras and readers: what is written under each part.
-  howto: { light: 'A blue light shows where you can put a camera or a reader.', camera: 'Go close and press the button. Your camera is on.', reader: 'Do the same with a reader.', rooms: 'You have 5 cameras and 3 readers. Put them in different rooms.', clock: 'Then go to the tall clock. At midnight, he comes.', look: 'At night, open your cameras.', see: 'Now you can see where he is.', noise: 'Make a noise near a camera. Then hide!', photo: 'He comes to the noise. The camera takes his photo. You need 5 photos.', beep: 'A reader beeps and turns red when he is in that room.', hand: 'You also hold a reader. More lights mean something is near.', red: 'Red light? He may be very close. Stand still!' },
+  howto: { light: 'A blue light shows where you can put a camera or a reader.', camera: 'Go close and press the button. Your camera is on.', reader: 'Do the same with a reader.', rooms: 'You have 5 cameras and 3 readers. Put them in different rooms.', clock: 'Then go to the tall clock. At midnight, he comes.', look: 'At night, open your cameras.', see: 'Now you can see where he is.', noise: 'Make a noise near a camera. Then hide!', photo: 'He comes to the noise. The camera takes his photo.', beep: 'A reader turns red when he is in that room. Yellow means another ghost is there.', hand: 'You also hold a reader. More lights mean a ghost is near. Go close and use your camera.', red: 'Red light? He may be very close. Stand still!' },
 
   clues: {
     reading: { name: 'Reader log', lead: 'The reader jumps each time his cane hits the floor.', html: `<h3>Reader log</h3><p>For hours, nothing.</p><p>Then a jump. Then another. Then another.</p><p>One jump for each tap of his cane.</p>` },
@@ -54,7 +55,7 @@ const STORY = {
 
   endings: {
     broken: { title: 'You broke the cane', html: `<p>The cane is broken. The Master has lost his power.</p><p>Everyone is free. Kaveri has her bangle. Anthony has his book. Selvam blows his whistle very loudly. Adela and Elsie go last. Nobody looks back.</p><p>The house is empty now. You have proof of everything.</p>` },
-    escaped: { title: 'You escaped', html: `<p>You turn the golden key. The door comes back, and you run to the road. You are safe.</p><p>You have five photos of the Master. People will believe you.</p>`, some: names => `<p>${names} can rest now. But the others are still in the house. Could you have saved them all?</p>`, all: `<p>All three servants are free. But the Master still has his cane. Tomorrow at midnight, he will come back.</p>` },
+    escaped: { title: 'You escaped', html: `<p>You turn the golden key. The door comes back, and you run to the road. You are safe.</p><p>You have photos of the ghosts. People will believe you.</p>`, some: names => `<p>${names} can rest now. But the others are still in the house. Could you have saved them all?</p>`, all: `<p>All three servants are free. But the Master still has his cane. Tomorrow at midnight, he will come back.</p>` },
     counted: { title: 'He counted you', lives: team => `<p><b>${team ? 'Your team has' : 'You have'} no lives left.</b> The Master caught you 5 times.</p>`, html: `<p>The sun comes up. The lamps go out.</p><p>People come to look for you. They find your cameras. They find an old photo from 1874.</p><p>The empty place in the photo is not empty now. You are in it.</p>` }
   }
 };
