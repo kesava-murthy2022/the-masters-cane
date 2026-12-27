@@ -54,7 +54,7 @@ class World {
     this.doors = DOORS.map(d => ({ ...d, open: false, swing: 0 }));
     for (const d of this.doors) {
       const a = d.axis === 'x';
-      d.box = { x0: d.x - (a ? .08 : DOOR_W / 2), x1: d.x + (a ? .08 : DOOR_W / 2), z0: d.z - (a ? DOOR_W / 2 : .08), z1: d.z + (a ? DOOR_W / 2 : .08), h: H, door: d };
+      const half = doorW(d) / 2; d.box = { x0: d.x - (a ? .08 : half), x1: d.x + (a ? .08 : half), z0: d.z - (a ? half : .08), z1: d.z + (a ? half : .08), h: H, door: d };
     }
     for (const r of ROOMS) for (const s of roomWalls(r)) for (const [a, b] of s.runs) {
       const t = .1;
@@ -164,11 +164,11 @@ class World {
 function roomWalls(r) {
   const out = [];
   for (const [axis, at, dir, a, b] of [['z', r.z0, 1, r.x0, r.x1], ['z', r.z1, -1, r.x0, r.x1], ['x', r.x0, 1, r.z0, r.z1], ['x', r.x1, -1, r.z0, r.z1]]) {
-    const gaps = DOORS.filter(d => d.axis === axis && (axis === 'x' ? d.x : d.z) === at).map(d => axis === 'x' ? d.z : d.x).filter(c => c > a && c < b).sort((p, q) => p - q);
+    const doors = DOORS.filter(d => d.axis === axis && (axis === 'x' ? d.x : d.z) === at).map(d => [axis === 'x' ? d.z : d.x, d]).filter(([c]) => c > a && c < b).sort((p, q) => p[0] - q[0]), gaps = doors.map(q => q[0]);
     const runs = []; let from = a;
-    for (const c of gaps) { runs.push([from, c - DOOR_W / 2]); from = c + DOOR_W / 2; }
+    for (const [c, d] of doors) { runs.push([from, c - doorW(d) / 2]); from = c + doorW(d) / 2; }
     runs.push([from, b]);
-    out.push({ axis, at, dir, runs, gaps });
+    out.push({ axis, at, dir, runs, gaps, doors: doors.map(q => q[1]) });
   }
   return out;
 }

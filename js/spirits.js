@@ -1,4 +1,4 @@
-// The people he keeps. The family helps. The servants are bound: they call out when they see you walk, until you free them.
+// The people he keeps. The family helps. The servants are bound to the house, but they do not help him find you.
 // Everyone has a few rooms that suit them, and a few places in each room. Each night picks one place, so no two nights are the same.
 const HAUNTS = {
   kaveri: { arms: 'hold', sewing: [[5.6, 24.7], [4.4, 28.2], [8.4, 25]], landing: [[12.2, 35.4], [17.2, 35.2]], pantry: [[26.2, 8.3], [23.6, 9.4]], bedroom: [[22.4, 32], [25, 35.4]] },
@@ -37,9 +37,7 @@ class Spirits {
       const p = this.post[id], m = this.m[id], free = S().freed.includes(id), d = isUp(p.z) === isUp(P.z) ? Math.hypot(P.x - p.x, P.z - p.z) : 99; if (d > 14) continue; let a = Math.atan2(P.x - p.x, P.z - p.z) - p.yaw; a = Math.atan2(Math.sin(a), Math.cos(a));
       const calling = this.call > 11 && this.who === id; posePerson(m, dt, calling ? 'point' : p.arms || 'rest', d < 6 ? a : 0, t + p.x); if (calling) m.root.rotation.y += (p.yaw + a - m.root.rotation.y) * dt * 5; else m.root.rotation.y += (p.yaw - m.root.rotation.y) * dt * 2;
       if (d < nd) { nd = d; near = [p, free ? 0xffb060 : 0x9fc7a0]; }
-      if (free || S().phase !== 'night' || !this.g.alone()) continue;
-      if (here && roomAt(p.x, p.z) === here && !S().seen.bound) { S().seen.bound = true; toast('The servants must obey him. Crouch when you are near them, or they will shout.', 6); }
-      if (d < 5.5 && !P.hidden && P.moving > 0 && !P.crouch && this.call <= 0 && world.clear(p.x, p.z, P.x, P.z, 1.5, null, true)) { if ((this.watch += dt) > .7) { this.watch = 0; this.call = 3; this.g.tattle(id); } }
+      // The servants are neutral. They watch you, but they never call him.
     }
     // His wife and daughter wait in their places until someone takes their photo. After that they come and go, and show the way.
     for (const id of KIN) {

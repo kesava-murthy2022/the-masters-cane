@@ -25,7 +25,7 @@ const roomAt = (x, z) => ROOMS.find(r => x >= r.x0 && x < r.x1 && z >= r.z0 && z
 const FACE = { s: 0, e: Math.PI / 2, n: Math.PI, w: -Math.PI / 2 };
 
 const DOORS = [
-  { id: 'front',            axis: 'z', x: 15,   z: 18, lock: 'front' },
+  { id: 'front',            axis: 'z', x: 15,   z: 18, lock: 'front', w: 2.4, h: 2.55 },
   { id: 'garden',           axis: 'z', x: 21.7, z: 18, lock: 'garden' },
   { id: 'hall-counting',    axis: 'x', x: 10, z: 8.85 },
   { id: 'hall-drawing',     axis: 'x', x: 10, z: 16 },
@@ -44,6 +44,8 @@ const DOORS = [
   { id: 'study-bedroom',    axis: 'x', x: 20, z: 27, lock: 'kaveri' },
   { id: 'nursery-sewing',   axis: 'z', x: 5,  z: 30 }
 ];
+// The main door is a wide double door. Every other door is the normal size.
+const doorW = d => d.w || DOOR_W, doorH = d => d.h || DOOR_H;
 
 const WINDOWS = [['n', 15], ['n', 26], ['w', 7], ['w', 12.4], ['s', 2], ['s', 24], ['e', 5.9], ['n', 15, 1], ['w', 6.2, 1], ['w', 15.6, 1], ['s', 5, 1], ['s', 15, 1], ['s', 26, 1], ['e', 8.6, 1]];
 function winAt(side, c, up = 0) { const [x, z, ry, px, pz] = { n: [c, .12, 0, c, 1.9], s: [c, 17.88, Math.PI, c, 16.2], w: [.12, c, Math.PI / 2, 1.9, c], e: [27.88, c, -Math.PI / 2, 26.1, c] }[side]; return { x, z: z + up * UP, ry, px, pz: pz + up * UP }; }
@@ -168,13 +170,13 @@ function buildHouse(scene, world) {
     };
     for (const s of roomWalls(r)) {
       for (const [a, b] of s.runs) B.add(r.id, mat, ...piece(s, a, b, 0, H));
-      for (const c of s.gaps) {
-        B.add(r.id, mat, ...piece(s, c - DOOR_W / 2, c + DOOR_W / 2, DOOR_H, H)); const o = s.at + s.dir * .07, X = s.axis === 'x';
+      s.gaps.forEach((c, i) => {
+        const dr = s.doors[i], W = doorW(dr), Hd = doorH(dr); B.add(r.id, mat, ...piece(s, c - W / 2, c + W / 2, Hd, H)); if (dr.id === 'front') return; const o = s.at + s.dir * .07, X = s.axis === 'x';
         for (const m of [-1, 1]) B.add(r.id, DARK, X ? bx(.16, DOOR_H + .1, .1) : bx(.1, DOOR_H + .1, .16), X ? at(o, DOOR_H / 2 + .05, c + m * .68) : at(c + m * .68, DOOR_H / 2 + .05, o));
         B.add(r.id, DARK, X ? bx(.18, .14, DOOR_W + .34) : bx(DOOR_W + .34, .14, .18), X ? at(o, DOOR_H + .07, c) : at(c, DOOR_H + .07, o)); B.add(r.id, MID, X ? bx(.2, .05, DOOR_W + .5) : bx(DOOR_W + .5, .05, .2), X ? at(o, DOOR_H + .16, c) : at(c, DOOR_H + .16, o));
-      }
+      });
       // After midnight the front door is simply not there.
-      if (r.id === 'hall' && s.axis === 'z' && s.at === 18) { const [g, m] = piece(s, 14.15, 15.85, 0, DOOR_H + .22); g.applyMatrix4(m); g.translate(0, 0, -.09); refs.patch = new THREE.Mesh(g, mat); refs.patch.receiveShadow = true; scene.add(refs.patch); }
+      if (r.id === 'hall' && s.axis === 'z' && s.at === 18) { const fd = DOORS[0], [g, m] = piece(s, fd.x - doorW(fd) / 2 - .15, fd.x + doorW(fd) / 2 + .15, 0, doorH(fd) + .22); g.applyMatrix4(m); g.translate(0, 0, -.09); refs.patch = new THREE.Mesh(g, mat); refs.patch.receiveShadow = true; scene.add(refs.patch); }
     }
     // Fallen plaster and leaves, only in the ruin.
     for (let i = 0; i < 26; i++) { const k = R(), s = .02 + R() * .09, side = R(); const x = side < .5 ? r.x0 + .3 + R() * (w - .6) : (R() < .5 ? r.x0 + .3 + R() * .5 : r.x1 - .3 - R() * .5), z = side < .5 ? (R() < .5 ? r.z0 + .3 + R() * .6 : r.z1 - .3 - R() * .6) : r.z0 + .3 + R() * (d - .6); if (r.id === 'landing' && x < 11.5 && z > 29.5 && z < 34.5) continue; B.add(r.id, k < .7 ? flat('#8b8373', 'old') : flat('#4a3a24', 'old'), k < .7 ? bx(s * 1.6, s, s) : bx(s, .006, s * .7), at(x, k < .7 ? s / 2 : .006, z, R() * 6, k < .7 ? R() * .5 : 0)); }
@@ -238,7 +240,7 @@ function buildHouse(scene, world) {
   prop(27.86, 5.2 - .0, bx(.05, .62, 1.3), DARK, 1.72); for (let i = 0; i < 5; i++) { prop(27.76, 4.72 + i * .24, cyl(.02, .055, .08, 12), brass, 1.76); prop(27.8, 4.72 + i * .24, new THREE.TorusGeometry(.04, .006, 5, 12), brass, 1.86, Math.PI / 2); prop(27.825, 4.72 + i * .24, bx(.01, .07, .18), flat('#d8ccab'), 1.55); }
   prop(8.9, 3.45, cyl(.02, .06, .4, 8), brass, 1); prop(8.9, 3.45, bx(.5, .015, .02), brass, 1.2, 0, 0, .12); for (const m of [-1, 1]) prop(8.9 + m * .24, 3.45, cyl(.09, .06, .02, 16), brass, 1.05 + m * .03);
   for (const [x, z, y] of [[12.6, 8.35, .82], [19.65, 31.1, .8], [13, 37.6, .8], [12.4, .38, .92]]) { prop(x, z, cyl(.08, .05, .22, 14), flat('#3a6d7a'), y + .11); for (let i = 0; i < 11; i++) { const a = i * 2.4, r = .03 + i * .008; prop(x + Math.cos(a) * r, z + Math.sin(a) * r, new THREE.SphereGeometry(.035, 8, 6), flat(['#d98a2b', '#c94f3a', '#efe2c4'][i % 3], 'new'), y + .3 + (i % 4) * .035); } }
-  for (const [x0, x1, z] of [[11.6, 19.6, 17.86], [11.6, 19.6, 28.14]]) for (let i = 0; i <= 40; i++) { const k = i / 40, x = x0 + (x1 - x0) * k; prop(x, z, new THREE.SphereGeometry(.045, 7, 5), flat(i % 2 ? '#d98a2b' : '#e2b03c', 'new'), 2.86 - Math.abs(Math.sin(k * Math.PI * 4)) * .22); }
+  for (const [x0, x1, z] of [[11.6, 19.6, 17.86], [11.6, 19.6, 28.14]]) for (let i = 0; i <= 40; i++) { const k = i / 40, x = x0 + (x1 - x0) * k; if (z < 18 && Math.abs(x - 15) < 1.9) continue; prop(x, z, new THREE.SphereGeometry(.045, 7, 5), flat(i % 2 ? '#d98a2b' : '#e2b03c', 'new'), 2.86 - Math.abs(Math.sin(k * Math.PI * 4)) * .22); }
   B.flush(); refs.meshes = B.meshes; refs.flames = B.meshes.filter(o => o.mesh.material === flame); for (const o of refs.flames) { o.mesh.castShadow = false; o.mesh.visible = false; o.flame = true; }
   for (const o of B.meshes) { if (o.mesh.material === under || o.mesh.material === edge) o.mesh.castShadow = o.mesh.receiveShadow = false; const d = o.mesh.material.defines; if (d && (d.ONLY_NEW || d.ONLY_OLD)) o.mesh.castShadow = false; }
 
@@ -247,11 +249,24 @@ function buildHouse(scene, world) {
   const hand = (l, w) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, l).translate(0, l * .42, 0), new THREE.MeshBasicMaterial({ color: 0x120a06 })); m.position.z = .01; clock.add(m); return m; }; refs.hour = hand(.13, .024); refs.minute = hand(.19, .015);
 
   for (const d of world.doors) {
-    const g = new THREE.Group(), leaf = new THREE.Group(), out = d.id === 'front' || d.id === 'garden', dm = out ? wood('#2f6157') : MID, put = (q, m, x, y, z) => { const o = new THREE.Mesh(q, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; leaf.add(o); };
-    put(bx(DOOR_W - .04, DOOR_H - .02, .06), dm, DOOR_W / 2, DOOR_H / 2, 0); for (const y of [.42, 1.16, 1.9]) for (const x of [.36, .94]) put(bx(.44, .56, .09), DARK, x, y, 0); for (let i = 0; i < 6; i++) put(new THREE.SphereGeometry(.018, 8, 6).scale(1, 1, 3), brass, DOOR_W / 2, .3 + i * .34, 0);
-    put(new THREE.TorusGeometry(.05, .01, 6, 16), brass, DOOR_W - .14, 1, .06); put(new THREE.TorusGeometry(.05, .01, 6, 16), brass, DOOR_W - .14, 1, -.06); if (d.lock) put(bx(.12, .2, .1), brass, DOOR_W - .13, 1.2, 0);
-    fuse(leaf); leaf.children.forEach(o => { o.castShadow = o.receiveShadow = true; }); const w = toWorld(d.x, d.z); g.position.set(w.x, w.y, w.z); if (d.axis === 'x') g.rotation.y = Math.PI / 2; leaf.position.x = -DOOR_W / 2; g.add(leaf); scene.add(g); d.leaf = leaf;
+    const g = new THREE.Group(), front = d.id === 'front', out = front || d.id === 'garden', dm = front ? wood('#6e1f2c') : out ? wood('#2f6157') : MID, W = doorW(d), Hd = doorH(d), lw = front ? W / 2 : W, sy = Hd / DOOR_H;
+    // One leaf, hinged at its own x = 0. The main door has two, the second one mirrored.
+    const wing = () => { const leaf = new THREE.Group(), put = (q, m, x, y, z) => { const o = new THREE.Mesh(q, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; leaf.add(o); };
+      put(bx(lw - .04, Hd - .02, .06), dm, lw / 2, Hd / 2, 0); for (const y of [.42, 1.16, 1.9]) for (const x of [.36, .94]) put(bx(.44 * lw / DOOR_W, .56 * sy, .09), DARK, x * lw / DOOR_W, y * sy, 0); for (let i = 0; i < 6; i++) put(new THREE.SphereGeometry(.018, 8, 6).scale(1, 1, 3), brass, lw / 2, (.3 + i * .34) * sy, 0);
+      if (front) for (let i = 0; i < 5; i++) for (const x of [.1, lw - .1]) put(new THREE.SphereGeometry(.022, 8, 6), brass, x, .25 + i * (Hd - .5) / 4, .04);
+      put(new THREE.TorusGeometry(.05, .01, 6, 16), brass, lw - .14, 1, .06); put(new THREE.TorusGeometry(.05, .01, 6, 16), brass, lw - .14, 1, -.06); if (d.lock && !front) put(bx(.12, .2, .1), brass, lw - .13, 1.2, 0);
+      fuse(leaf); leaf.children.forEach(o => { o.castShadow = o.receiveShadow = true; }); return leaf; };
+    const w = toWorld(d.x, d.z); g.position.set(w.x, w.y, w.z); if (d.axis === 'x') g.rotation.y = Math.PI / 2; const leaf = wing(); leaf.position.x = -W / 2; g.add(leaf); d.leaf = leaf;
+    if (front) { const two = wing(), m = new THREE.Group(); m.scale.x = -1; m.position.x = W / 2; m.add(two); g.add(m); d.leaf2 = two; }
+    scene.add(g);
   }
+  // A tall gold and red doorway round the main door, so it looks like the way out.
+  { const d = DOORS[0], W = doorW(d), Hd = doorH(d), g = refs.portal = new THREE.Group(), gilt = look(new THREE.MeshStandardMaterial({ color: lin('#6a5226'), metalness: .55, roughness: .35 }), { color2: lin('#e0ab3e') }), red = wood('#6e1f2c'), put = (q, m, x, y, z) => { const o = new THREE.Mesh(q, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
+    for (const m of [-1, 1]) { const x = m * (W / 2 + .19); put(bx(.3, Hd + .1, .16), red, x, (Hd + .1) / 2, -.08); put(bx(.38, .14, .22), gilt, x, .07, -.1); put(bx(.38, .12, .22), gilt, x, Hd + .08, -.1); for (const y of [.6, 1.3, 2]) put(bx(.18, .06, .04), gilt, x, y * Hd / 2.3, -.17); }
+    put(bx(W + .9, .2, .24), red, 0, Hd + .24, -.12); put(bx(W + 1, .05, .28), gilt, 0, Hd + .36, -.13); put(bx(W + .9, .04, .26), gilt, 0, Hd + .13, -.13);
+    const fan = put(new THREE.CircleGeometry(.42, 24, 0, Math.PI), new THREE.MeshBasicMaterial({ color: lin('#d99a3e'), toneMapped: false }), 0, Hd + .39, -.115); fan.rotation.y = Math.PI; fan.castShadow = false;
+    put(new THREE.TorusGeometry(.44, .035, 8, 24, Math.PI), gilt, 0, Hd + .39, -.13); for (let i = 1; i < 6; i++) { const a = i * Math.PI / 6, o = put(bx(.02, .42, .02), gilt, Math.cos(a) * .21, Hd + .39 + Math.sin(a) * .21, -.125); o.rotation.z = a - Math.PI / 2; }
+    const w = toWorld(d.x, d.z); g.position.set(w.x, w.y, w.z); scene.add(g); }
   const dawn = refs.dawn = new THREE.Mesh(new THREE.PlaneGeometry(40, 22), new THREE.MeshBasicMaterial({ map: TEX.dawn(), color: 0x10181c, fog: false })); dawn.position.set(18, 1.2, 25); dawn.rotation.y = Math.PI; scene.add(dawn);
   return refs;
 }
