@@ -5,7 +5,7 @@ const STORY = {
     <p>A rich man lived here. His name was Cornelius Harcastle. People called him the Master.</p>
     <p>One night in 1874, everyone in this house died. The Master, his wife, his daughter and three servants.</p>
     <p>People say he comes back at midnight. You can hear his cane. Tap. Tap. Tap.</p>
-    <p><b>Your job:</b> six ghosts are in this house. Take a photo of each one, then get out.</p>
+    <p><b>Your job:</b> six ghosts are in this house. Take photos of five of them, then get out.</p>
     <p>Before midnight, put 5 cameras and 3 readers in the rooms. A camera takes a photo of any ghost in its room, by itself. A reader tells you if a ghost is in its room.</p>
     <p>No camera in that room? Find the ghost, go close, and use the camera you carry. The ghosts change rooms every game.</p>
     <p>For the Master, make a noise near a camera. Then hide! He comes to the noise, and the camera takes his photo.</p>
