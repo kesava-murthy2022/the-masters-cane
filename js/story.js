@@ -11,6 +11,9 @@ const STORY = {
     <p>For the Master, make a noise near a camera. Then hide! He comes to the noise, and the camera takes his photo.</p>
     <p><b>You have 5 lives.</b> With friends, you all share the same 5. Each time he catches someone, you lose one.</p>`,
 
+  // The arrival in the mountains, before you go in.
+  arrive: { high: 'High in the mountains, there is an old house.', gone: 'People went in. They never came back.', you: 'Tonight, you go in.' },
+
   // The opening: what is written under each part.
   opening: { house: 'Monte Mansion, 1874', man: 'A rich man lived here. People called him the Master.', cane: 'Everyone was afraid of his cane.', died: 'One night, everyone in the house died.', now: 'Now the house is empty and broken.', but: 'But every night, at midnight...', home: '...he comes home.' },
 
