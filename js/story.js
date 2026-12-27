@@ -1,7 +1,7 @@
 // All the words, in short and simple English. Every name, place and event here is invented.
 const STORY = {
-  title: "The Master's Cane",
-  intro: `<h3>Harcastle House, 11:40 at night</h3>
+  title: "Monte Mansion",
+  intro: `<h3>Monte Mansion, 11:40 at night</h3>
     <p>A rich man lived here. His name was Cornelius Harcastle. People called him the Master.</p>
     <p>One night in 1874, everyone in this house died. The Master, his wife, his daughter and three servants.</p>
     <p>People say he comes back at midnight. You can hear his cane. Tap. Tap. Tap.</p>
@@ -12,7 +12,7 @@ const STORY = {
     <p><b>You have 5 lives.</b> With friends, you all share the same 5. Each time he catches someone, you lose one.</p>`,
 
   // The opening: what is written under each part.
-  opening: { house: 'Harcastle House, 1874', man: 'A rich man lived here. People called him the Master.', cane: 'Everyone was afraid of his cane.', died: 'One night, everyone in the house died.', now: 'Now the house is empty and broken.', but: 'But every night, at midnight...', home: '...he comes home.' },
+  opening: { house: 'Monte Mansion, 1874', man: 'A rich man lived here. People called him the Master.', cane: 'Everyone was afraid of his cane.', died: 'One night, everyone in the house died.', now: 'Now the house is empty and broken.', but: 'But every night, at midnight...', home: '...he comes home.' },
 
   // How to use the cameras and readers: what is written under each part.
   howto: { light: 'A gold light shows where you can put a camera or a reader.', camera: 'Go close and press the button. Your camera is on.', reader: 'Do the same with a reader.', rooms: 'You have 5 cameras and 3 readers. One in each room.', clock: 'Then go to the tall clock. At midnight, he comes.', look: 'At night, open your cameras.', see: 'Now you can see where he is.', noise: 'Make a noise near a camera. Then hide!', photo: 'He comes to the noise. The camera takes his photo.', beep: 'A reader turns red when he is in that room. Yellow means another ghost is there.', hand: 'You also hold a reader. More lights mean a ghost is near. Go close and use your camera.', red: 'Red light? He may be very close. Stand still!' },

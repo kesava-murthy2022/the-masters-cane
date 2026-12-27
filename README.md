@@ -1,4 +1,4 @@
-# The Master's Cane
+# Monte Mansion
 
 A first-person horror investigation for one player, or two to four friends with voice chat. It runs in a web browser.
 

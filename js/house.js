@@ -1,4 +1,4 @@
-// Harcastle House: the layout, and how it looks as a ruin and as it was in 1874. Units are metres.
+// Monte Mansion: the layout, and how it looks as a ruin and as it was in 1874. Units are metres.
 // x runs east, z runs south. Upstairs is laid out 20 m further south on the same flat plan (z + 20) so that
 // collision, sight and paths stay simple; toWorld() puts everything where it is seen.
 const H = 3.4, DOOR_W = 1.3, DOOR_H = 2.3, UP = 20, FLOOR_Y = 3.7, STAIR = { x0: 10.1, x1: 11.3, top: 9.7, foot: 14.3 };

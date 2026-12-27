@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The Master's Cane</title>
-<meta name="version" content="2.8">
+<title>Monte Mansion</title>
+<meta name="version" content="2.9">
 <meta name="claude:search" content="A first-person 3D horror game for one player, or two to four friends with voice chat. Paranormal investigators set cameras and EMF readers in a ruined salt merchant's mansion, and at midnight the house turns back to 1874. The Master hunts by his cane: every tap sends a glowing ripple across the floor. Free three bound servants, gather evidence and escape before sunrise. Co-op haunted house, ghost, stealth, escape and mystery game for desktop and phone, in sea green, brass and pale blue.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap">
@@ -74,7 +74,7 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 </style>
 </head>
 <body>
-<canvas id="view" aria-label="Harcastle House, seen through your eyes"></canvas>
+<canvas id="view" aria-label="Monte Mansion, seen through your eyes"></canvas>
 <div id="shade"></div><div id="veil"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><filter id="soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation=".7"/></filter></defs><path fill="#030605" fill-rule="evenodd" filter="url(#soft)" d="M-400-400H500V500H-400Z M38 50A17 17 0 1 1 62 50L67 86H33Z"/></svg></div>
 
 <section id="hud" hidden>
@@ -95,12 +95,12 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 <section id="panel" hidden role="dialog" aria-modal="true" aria-label="Reading"><div id="sheet"></div></section>
 <section id="end" hidden><div><div id="end-body"></div><div class="row"><button id="again">Play again</button><button id="home" class="quiet">Title screen</button></div></div></section>
 
-<section id="film" hidden aria-label="Short film"><h2 id="film-title" aria-hidden="true">The Master's Cane</h2><p id="film-text" role="status"></p><div id="film-lens" hidden></div><kbd id="film-key" hidden></kbd><button id="film-skip" class="quiet">Skip</button></section>
+<section id="film" hidden aria-label="Short film"><h2 id="film-title" aria-hidden="true">Monte Mansion</h2><p id="film-text" role="status"></p><div id="film-lens" hidden></div><kbd id="film-key" hidden></kbd><button id="film-skip" class="quiet">Skip</button></section>
 
 <section id="turn" hidden role="dialog" aria-labelledby="turn-text"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="8" width="34" height="62" rx="6" fill="none" stroke="#7f908a" stroke-width="3"/><path d="M50 24q18-14 28 6m-10-1 10 2 3-10" fill="none" stroke="#d3a44c" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><rect x="50" y="42" width="62" height="34" rx="6" fill="none" stroke="#e9ecdf" stroke-width="3.500"/></svg><h2 id="turn-text"></h2><p id="turn-more"></p><div class="row"><button id="turn-full">Full screen</button><button id="turn-stay" class="quiet">Play like this</button></div></section>
 
 <main id="title" hidden>
-  <h1>The Master's Cane</h1>
+  <h1>Monte Mansion</h1>
   <p id="version" role="status"></p>
   <p>At midnight, the ghost of the Master comes home. Six ghosts live here. Take a photo of each one. Find the golden key. Get out before sunrise.</p>
   <p>Listen for his cane. When a gold ring comes to you, <b>stand still</b>.</p>
@@ -147,25 +147,25 @@ body:not(.touch) .watching #toast{bottom:max(12vh,150px)}
 <noscript>This game needs JavaScript.</noscript>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/update.js?v=2.8"></script>
-<script src="js/config.js?v=2.8"></script>
-<script src="js/story.js?v=2.8"></script>
-<script src="js/kit.js?v=2.8"></script>
-<script src="js/house.js?v=2.8"></script>
-<script src="js/audio.js?v=2.8"></script>
-<script src="js/people.js?v=2.8"></script>
-<script src="js/harcastle.js?v=2.8"></script>
-<script src="js/figures.js?v=2.8"></script>
-<script src="js/cast.js?v=2.8"></script>
-<script src="js/salted.js?v=2.8"></script>
-<script src="js/master.js?v=2.8"></script>
-<script src="js/clerk.js?v=2.8"></script>
-<script src="js/spirits.js?v=2.8"></script>
-<script src="js/net.js?v=2.8"></script>
-<script src="js/voice.js?v=2.8"></script>
+<script src="js/update.js?v=2.9"></script>
+<script src="js/config.js?v=2.9"></script>
+<script src="js/story.js?v=2.9"></script>
+<script src="js/kit.js?v=2.9"></script>
+<script src="js/house.js?v=2.9"></script>
+<script src="js/audio.js?v=2.9"></script>
+<script src="js/people.js?v=2.9"></script>
+<script src="js/harcastle.js?v=2.9"></script>
+<script src="js/figures.js?v=2.9"></script>
+<script src="js/cast.js?v=2.9"></script>
+<script src="js/salted.js?v=2.9"></script>
+<script src="js/master.js?v=2.9"></script>
+<script src="js/clerk.js?v=2.9"></script>
+<script src="js/spirits.js?v=2.9"></script>
+<script src="js/net.js?v=2.9"></script>
+<script src="js/voice.js?v=2.9"></script>
 <script>
 addEventListener('error', () => { const l = document.getElementById('loading'); if (!l.hidden) l.textContent = 'The game cannot start. Please try a different browser.'; });
 </script>
-<script src="js/game.js?v=2.8"></script>
+<script src="js/game.js?v=2.9"></script>
 </body>
 </html>
