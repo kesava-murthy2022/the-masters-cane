@@ -47,7 +47,9 @@ const DOORS = [
 // The main door is a wide double door. Every other door is the normal size.
 const doorW = d => d.w || DOOR_W, doorH = d => d.h || DOOR_H;
 
-const WINDOWS = [['n', 15], ['n', 26], ['w', 7], ['w', 12.4], ['s', 2], ['s', 24], ['e', 5.9], ['n', 15, 1], ['w', 6.2, 1], ['w', 15.6, 1], ['s', 5, 1], ['s', 15, 1], ['s', 26, 1], ['e', 8.6, 1]];
+const WINDOWS = [['n', 15], ['n', 26], ['w', 7], ['w', 12.4], ['s', 2], ['s', 24], ['e', 5.9], ['n', 15, 1], ['w', 5.6, 1], ['w', 15.6, 1], ['s', 5, 1], ['s', 26, 1], ['e', 8.6, 1]];
+// Two doors to the closed wings of the house, nailed shut: [x, z, the way they face].
+const BOARDED = [[.1, 28.3, 'e'], [27.9, 37, 'w']];
 function winAt(side, c, up = 0) { const [x, z, ry, px, pz] = { n: [c, .12, 0, c, 1.9], s: [c, 17.88, Math.PI, c, 16.2], w: [.12, c, Math.PI / 2, 1.9, c], e: [27.88, c, -Math.PI / 2, 26.1, c] }[side]; return { x, z: z + up * UP, ry, px, pz: pz + up * UP }; }
 
 // f = the way it faces. w/d are its own width and depth, before turning.
@@ -73,14 +75,14 @@ const FURNITURE = [
   { t: 'altar', x: 27.4, z: 14.6, w: 2.2, d: .7, h: 1, f: 'w' }, { t: 'pew', x: 23.9, z: 12.8, w: 1.9, d: .55, h: .95, f: 'e' }, { t: 'pew', x: 25.4, z: 12.8, w: 1.9, d: .55, h: .95, f: 'e' }, { t: 'pew', x: 23.9, z: 16, w: 1.7, d: .55, h: .95, f: 'e' },
   { t: 'table', x: 27.55, z: 12, w: .9, d: .5, h: .85, f: 'w' }, { t: 'wardrobe', x: 26, z: 17.5, w: 1.3, d: .66, h: 2.2, f: 'n', hide: 'Hide in the vestry cupboard' },
 
-  { t: 'wardrobe', x: 17.8, z: 28.5, w: 1.3, d: .66, h: 2.2, f: 's', hide: 'Hide in the linen cupboard' }, { t: 'sofa', x: 19.3, z: 36.6, w: 1.9, d: .9, h: .95, f: 'w', c: '#7a2a2c' }, { t: 'table', x: 13, z: 37.6, w: 1.1, d: .5, h: .8, f: 'n' }, { t: 'table', x: 19.65, z: 30.8, w: 1.2, d: .46, h: .8, f: 'w' },
+  { t: 'wardrobe', x: 17.8, z: 28.5, w: 1.3, d: .66, h: 2.2, f: 's', hide: 'Hide in the linen cupboard' }, { t: 'sofa', x: 19.3, z: 36.6, w: 1.9, d: .9, h: .95, f: 'w', c: '#7a2a2c' }, { t: 'table', x: 11.2, z: 37.6, w: 1.1, d: .5, h: .8, f: 'n' }, { t: 'table', x: 19.65, z: 30.8, w: 1.2, d: .46, h: .8, f: 'w' },
 
-  { t: 'poster', x: 26.7, z: 31.6, w: 1.9, d: 2.3, h: .68, f: 'w', c: '#6e1f2c', hide: "Hide under the Master's bed" }, { t: 'wardrobe', x: 24, z: 26.5, w: 1.5, d: .7, h: 2.3, f: 's', hide: 'Hide in the wardrobe' }, { t: 'vanity', x: 27.6, z: 35.6, w: 1.3, d: .5, h: .78, f: 'w' }, { t: 'sofa', x: 23, z: 37.35, w: 2, d: .9, h: .95, f: 'n', c: '#3b4a68' },
+  { t: 'poster', x: 26.7, z: 31.6, w: 1.9, d: 2.3, h: .68, f: 'w', c: '#6e1f2c', hide: "Hide under the Master's bed" }, { t: 'wardrobe', x: 24, z: 26.5, w: 1.5, d: .7, h: 2.3, f: 's', hide: 'Hide in the wardrobe' }, { t: 'vanity', x: 27.6, z: 35.2, w: 1.3, d: .5, h: .78, f: 'w' }, { t: 'sofa', x: 23, z: 37.35, w: 2, d: .9, h: .95, f: 'n', c: '#3b4a68' },
 
   { t: 'bed', x: 1.15, z: 32.6, w: 1.1, d: 1.9, h: .55, f: 'e', c: '#c98a92', hide: "Hide under Elsie's bed" }, { t: 'dolls', x: 7.6, z: 30.5, w: 1.3, d: .6, h: 1.3, f: 's' }, { t: 'horse', x: 2.6, z: 37, w: .9, d: .5, h: .95, f: 'n' }, { t: 'chest', x: 7.4, z: 37.6, w: 1, d: .55, h: .52, f: 'n' },
   { t: 'wardrobe', x: 9.5, z: 33, w: 1.3, d: .66, h: 2.1, f: 'w', hide: 'Hide in the toy cupboard' }, { t: 'table', x: 4.4, z: 34, w: 1, d: .7, h: .55, f: 's' },
 
-  { t: 'table', x: 3.4, z: 26.2, w: 1.7, d: .8, h: .76, f: 's' }, { t: 'linen', x: 1.9, z: 28.4, w: 2, d: .16, h: 2.1, f: 's' }, { t: 'linen', x: 7.4, z: 27, w: 1.8, d: .16, h: 2.1, f: 's' }, { t: 'wardrobe', x: 1.5, z: 23.5, w: 1.3, d: .66, h: 2.1, f: 's', hide: 'Hide behind the dresses' }, { t: 'shelf', x: 7, z: 23.3, w: 2, d: .38, h: 1.7, f: 's' },
+  { t: 'table', x: 3.4, z: 26.2, w: 1.7, d: .8, h: .76, f: 's' }, { t: 'linen', x: 3.6, z: 28.4, w: 2, d: .16, h: 2.1, f: 's' }, { t: 'linen', x: 7.4, z: 27, w: 1.8, d: .16, h: 2.1, f: 's' }, { t: 'wardrobe', x: 1.5, z: 23.5, w: 1.3, d: .66, h: 2.1, f: 's', hide: 'Hide behind the dresses' }, { t: 'shelf', x: 7, z: 23.3, w: 2, d: .38, h: 1.7, f: 's' },
 
   { t: 'desk', x: 15, z: 22.8, w: 2, d: .9, h: .78, f: 'n', hide: 'Hide under his desk' }, { t: 'books', x: 12, z: 20.32, w: 2, d: .38, h: 2.4, f: 's' }, { t: 'books', x: 18, z: 20.32, w: 2, d: .38, h: 2.4, f: 's' }, { t: 'wardrobe', x: 19.5, z: 23.2, w: 1.3, d: .66, h: 2.2, f: 'w', hide: 'Hide in the gun cupboard' }, { t: 'sofa', x: 10.7, z: 22.2, w: 1.8, d: .9, h: .95, f: 'e', c: '#5a3a26' }, { t: 'books', x: 17.9, z: 27.7, w: 1.8, d: .36, h: 2.2, f: 'n' }
 ];
@@ -89,7 +91,7 @@ const PATROL = [[15, 13], [12.2, 16.2], [18, 9.6], [18.6, 13.2], [12.2, 6.4], [1
 
 // Lamps: wall brackets as [x, z, facing], chandeliers as [x, z].
 const LAMPS = [[15, 13], [19.9, 12.3, 'w'], [11.7, 8.1, 's'], [12.6, 17.9, 'n'], [13.6, 3.7], [16.4, 3.7], [10.1, 2.2, 'e'], [19.9, 6, 'w'], [9.9, 6.9, 'w'], [.1, 6, 'e'], [4.8, 3.1, 's'], [5, 14.2], [9.9, 14.4, 'w'], [.1, 16.4, 'e'], [27.9, 4, 'w'], [20.1, 2, 'e'], [26, 6.9, 'n'], [20.1, 9.8, 'e'], [24.2, 10.9, 'n'], [27.9, 13, 'w'], [27.9, 16.2, 'w'], [20.1, 12.6, 'e'],
-  [15, 33], [19.9, 32, 'w'], [12.6, 28.1, 's'], [27.9, 33.2, 'w'], [27.9, 30, 'w'], [20.1, 31, 'e'], [.1, 34.2, 'e'], [9.9, 34.6, 'w'], [2.4, 30.1, 's'], [.1, 25, 'e'], [9.9, 26.7, 'w'], [10.1, 23.6, 'e'], [19.9, 25.2, 'w'], [13.5, 20.1, 's']];
+  [15, 33], [19.9, 32, 'w'], [12.6, 28.1, 's'], [27.9, 33.2, 'w'], [27.9, 30, 'w'], [20.1, 31, 'e'], [.1, 34.2, 'e'], [9.9, 34.6, 'w'], [2.4, 30.1, 's'], [.1, 23.9, 'e'], [9.9, 26.7, 'w'], [10.1, 23.6, 'e'], [19.9, 25.2, 'w'], [13.5, 20.1, 's']];
 LAMPS.forEach((l, i) => { const [x, z, f] = l; LAMPS[i] = { x, z, f, room: roomAt(f === 'w' ? x - .1 : x, f === 'n' ? z - .1 : z).id, px: f ? x + Math.sin(FACE[f]) * .32 : x, pz: f ? z + Math.cos(FACE[f]) * .32 : z, y: f ? 1.98 : 2.55 }; });
 
 // One place for a camera and one for a reader in every room.
@@ -136,6 +138,16 @@ const TEX = {
     const q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#1b2f45'); q.addColorStop(.55, '#4a7186'); q.addColorStop(.56, '#17313f'); q.addColorStop(1, '#0e2029'); g.fillStyle = q; g.fillRect(0, 0, w, h);
     g.fillStyle = '#e6eee2'; g.beginPath(); g.arc(96, 96, 20, 0, 7); g.fill(); for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(220,235,225,${.5 - i * .015})`; g.fillRect(96 - 6 - i * 1.2 + (r() - .5) * 14, 220 + i * 6, 12 + i * 2.4, 2); }
     g.fillStyle = '#12100e'; for (const x of [0, 122, 244]) g.fillRect(x, 0, 12, h); for (const y of [0, 186, 372]) g.fillRect(0, y, w, 12);
+  }),
+  // The view from the landing: the balcony rail, the mountains and the moon. It spans all three front windows.
+  balcony: () => canvasTex(1024, 512, (g, w, h, r) => {
+    const X = m => (m + 3) / 6 * w, Y = m => (3.4 - m) / 3.2 * h, q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#0d1826'); q.addColorStop(.55, '#2c4a5e'); q.addColorStop(1, '#162836'); g.fillStyle = q; g.fillRect(0, 0, w, h);
+    const glow = g.createRadialGradient(X(.55), Y(2.75), 4, X(.55), Y(2.75), 150); glow.addColorStop(0, 'rgba(225,238,232,.55)'); glow.addColorStop(1, 'rgba(225,238,232,0)'); g.fillStyle = glow; g.fillRect(0, 0, w, h); g.fillStyle = '#e8efe6'; g.beginPath(); g.arc(X(.55), Y(2.75), 22, 0, 7); g.fill();
+    for (let i = 0; i < 14; i++) { g.fillStyle = 'rgba(30,44,58,.35)'; g.beginPath(); g.ellipse(r() * w, Y(2.2 + r() * 1.1), 60 + r() * 120, 8 + r() * 12, 0, 0, 7); g.fill(); }
+    for (const [base, rise, col] of [[1.45, .55, '#1a2a36'], [1.25, .4, '#101b23']]) { g.fillStyle = col; g.beginPath(); g.moveTo(0, h); let y = base; for (let x = 0; x <= w; x += 16) { y = Math.max(base - .1, Math.min(base + rise, y + (r() - .48) * .12)); g.lineTo(x, Y(y)); } g.lineTo(w, h); g.fill(); }
+    g.fillStyle = '#080e12'; g.fillRect(0, Y(.95), w, h); for (let x = 0; x < w; x += 7) { const t = .9 + r() * .25; g.beginPath(); g.moveTo(x - 6, Y(.92)); g.lineTo(x, Y(t)); g.lineTo(x + 6, Y(.92)); g.fill(); }
+    g.strokeStyle = 'rgba(170,196,210,.16)'; g.lineWidth = 1; for (let i = 0; i < 160; i++) { const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 4, y + 22); g.stroke(); }
+    g.fillStyle = '#04070a'; g.fillRect(0, Y(.22), w, h); g.fillRect(0, Y(1.02), w, 9); g.fillRect(0, Y(.32), w, 6); for (let m = -3; m <= 3; m += .19) g.fillRect(X(m) - 2, Y(1.02), 4, Y(.22) - Y(1.02));
   }),
   blob: () => canvasTex(64, 64, (g, w, h) => { const d = g.createImageData(w, h), f = v => { const q = Math.min(1, (1 - Math.abs(v * 2 / 63 - 1)) * 2.4); return q * q * (3 - 2 * q); }; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) d.data[(j * w + i) * 4 + 3] = 255 * f(i) * f(j); g.putImageData(d, 0, 0); }),
   edge: () => { const t = canvasTex(4, 64, (g, w, h) => { const q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, 'rgba(0,0,0,1)'); q.addColorStop(.35, 'rgba(0,0,0,.4)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, w, h); }); t.wrapT = THREE.ClampToEdgeWrapping; return t; },
@@ -191,6 +203,21 @@ function buildHouse(scene, world) {
     for (const m of [-1, 1]) { const s = wood('#2f6157'); for (let i = 0; i < 14; i++) loc(bx(.5, .1, .02), s, m * .9, .98 + i * .135, .1, 0, .5); for (const q of [-.27, .27]) loc(bx(.05, 1.92, .05), s, m * .9 + q, 1.85, .09); }
     B.add(id, pool, new THREE.PlaneGeometry(1.7, 2.6), at(px, .02, pz, ry, -Math.PI / 2));
   }
+  // The great window over the porch, with a thin window on each side: the same three you see from the drive.
+  { const m0 = at(15, 0, 37.88, Math.PI), sky = refs.sky = new THREE.MeshBasicMaterial({ map: TEX.balcony(), color: lin('#8ea6ab') }), put = (g, m, x, y, z) => B.add('landing', m, g, new THREE.Matrix4().multiplyMatrices(m0, at(x, y, z)));
+    const arch = (cx, y0, w, h, grow, mapped) => { const s = new THREE.Shape(), r = w / 2 + grow, b = y0 - grow, top = y0 + h - w / 2; s.moveTo(cx - r, b); s.lineTo(cx + r, b); s.lineTo(cx + r, top); s.absarc(cx, top, r, 0, Math.PI); s.lineTo(cx - r, b); const g = new THREE.ShapeGeometry(s, 16); if (mapped) { const p = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, (p.getX(i) + 3) / 6, (p.getY(i) - .2) / 3.2); } return g; };
+    for (const [cx, y0, w, h] of [[0, .3, 2.2, 2.95], [-2.5, .75, .7, 2.3], [2.5, .75, .7, 2.3]]) {
+      put(arch(cx, y0, w, h, .12, false), DARK, 0, 0, 0); put(arch(cx, y0, w, h, 0, true), sky, 0, 0, .012);
+      put(bx(.05, h - .04, .04), DARK, cx, y0 + (h - .04) / 2, .03); for (const k of w > 1 ? [.34, .62] : [.5]) put(bx(w, .045, .04), DARK, cx, y0 + h * k, .03); put(bx(w + .36, .08, .2), MID, cx, y0 - .1, .09);
+    }
+    B.add('landing', pool, new THREE.PlaneGeometry(2.6, 3.2), at(15, .02, 36.3, Math.PI, -Math.PI / 2)); }
+  // The doors to the closed wings: an old door, a frame, and planks nailed across.
+  for (const [x, z, f] of BOARDED) {
+    const m0 = at(x, 0, z, FACE[f]), id = roomAt(x + Math.sin(FACE[f]) * .5, z + Math.cos(FACE[f]) * .5).id, plank = wood('#6a5642'), put = (g, m, lx, ly, lz, rz = 0) => B.add(id, m, g, new THREE.Matrix4().multiplyMatrices(m0, at(lx, ly, lz, 0, 0, rz)));
+    put(bx(DOOR_W, DOOR_H, .05), MID, 0, DOOR_H / 2, .03); for (const y of [.42, 1.16, 1.9]) for (const lx of [-.29, .29]) put(bx(.44, .56, .03), DARK, lx, y, .065);
+    for (const m of [-1, 1]) put(bx(.16, DOOR_H + .1, .1), DARK, m * .73, DOOR_H / 2 + .05, .05); put(bx(DOOR_W + .34, .14, .12), DARK, 0, DOOR_H + .07, .06); put(bx(DOOR_W + .5, .05, .16), MID, 0, DOOR_H + .16, .08); put(new THREE.SphereGeometry(.045, 10, 8), brass, .5, 1, .1);
+    for (const [y, a] of [[.42, .1], [1, -.16], [1.55, .07], [2.05, -.09]]) { put(bx(DOOR_W + .55, .19, .045), plank, 0, y, .13, a); for (const m of [-1, 1]) for (const d of [-.05, .05]) put(new THREE.SphereGeometry(.018, 6, 4), iron, m * .7 * Math.cos(a) - d * Math.sin(a), y + m * .7 * Math.sin(a) + d * Math.cos(a), .155); }
+  }
   const rug = (x, z, w, d, a, b) => B.add(roomAt(x, z).id, look(new THREE.MeshStandardMaterial({ map: TEX.rug(a, b, true), roughness: 1 }), { map2: TEX.rug(a, b), floor: true }), new THREE.PlaneGeometry(w, d), at(x, .012, z, 0, -Math.PI / 2));
   rug(15, 13, 3.2, 6.6, '#7a1f26', '#d8ae58'); rug(15, 3.7, 5.6, 3.2, '#244a42', '#c9a050'); rug(3, 14.4, 3.6, 3, '#6b2430', '#d3b06a'); rug(4, 6.6, 3.2, 2.6, '#27395a', '#b99a5a'); rug(23.4, 31.6, 3, 4, '#5e1c34', '#cfa45a'); rug(4.4, 34, 3, 2.6, '#c08a8f', '#f0e0bd'); rug(15, 23, 4, 3, '#2d4429', '#b58f4c'); rug(15, 35.4, 5, 1.7, '#7a1f26', '#d8ae58'); rug(24.4, 14.5, 5.4, 1.3, '#6e1c22', '#cfa45a');
 
@@ -240,7 +267,7 @@ function buildHouse(scene, world) {
   // The bell board in the kitchen, the weighing scales, and flowers for the guests.
   prop(27.86, 5.2 - .0, bx(.05, .62, 1.3), DARK, 1.72); for (let i = 0; i < 5; i++) { prop(27.76, 4.72 + i * .24, cyl(.02, .055, .08, 12), brass, 1.76); prop(27.8, 4.72 + i * .24, new THREE.TorusGeometry(.04, .006, 5, 12), brass, 1.86, Math.PI / 2); prop(27.825, 4.72 + i * .24, bx(.01, .07, .18), flat('#d8ccab'), 1.55); }
   prop(8.9, 3.45, cyl(.02, .06, .4, 8), brass, 1); prop(8.9, 3.45, bx(.5, .015, .02), brass, 1.2, 0, 0, .12); for (const m of [-1, 1]) prop(8.9 + m * .24, 3.45, cyl(.09, .06, .02, 16), brass, 1.05 + m * .03);
-  for (const [x, z, y] of [[12.6, 8.35, .82], [19.65, 31.1, .8], [13, 37.6, .8], [12.4, .38, .92]]) { prop(x, z, cyl(.08, .05, .22, 14), flat('#3a6d7a'), y + .11); for (let i = 0; i < 11; i++) { const a = i * 2.4, r = .03 + i * .008; prop(x + Math.cos(a) * r, z + Math.sin(a) * r, new THREE.SphereGeometry(.035, 8, 6), flat(['#d98a2b', '#c94f3a', '#efe2c4'][i % 3], 'new'), y + .3 + (i % 4) * .035); } }
+  for (const [x, z, y] of [[12.6, 8.35, .82], [19.65, 31.1, .8], [11.2, 37.6, .8], [12.4, .38, .92]]) { prop(x, z, cyl(.08, .05, .22, 14), flat('#3a6d7a'), y + .11); for (let i = 0; i < 11; i++) { const a = i * 2.4, r = .03 + i * .008; prop(x + Math.cos(a) * r, z + Math.sin(a) * r, new THREE.SphereGeometry(.035, 8, 6), flat(['#d98a2b', '#c94f3a', '#efe2c4'][i % 3], 'new'), y + .3 + (i % 4) * .035); } }
   for (const [x0, x1, z] of [[11.6, 19.6, 17.86], [11.6, 19.6, 28.14]]) for (let i = 0; i <= 40; i++) { const k = i / 40, x = x0 + (x1 - x0) * k; if (z < 18 && Math.abs(x - 15) < 1.9) continue; prop(x, z, new THREE.SphereGeometry(.045, 7, 5), flat(i % 2 ? '#d98a2b' : '#e2b03c', 'new'), 2.86 - Math.abs(Math.sin(k * Math.PI * 4)) * .22); }
   B.flush(); refs.meshes = B.meshes; refs.flames = B.meshes.filter(o => o.mesh.material === flame); for (const o of refs.flames) { o.mesh.castShadow = false; o.mesh.visible = false; o.flame = true; }
   for (const o of B.meshes) { if (o.mesh.material === under || o.mesh.material === edge) o.mesh.castShadow = o.mesh.receiveShadow = false; const d = o.mesh.material.defines; if (d && (d.ONLY_NEW || d.ONLY_OLD)) o.mesh.castShadow = false; }
