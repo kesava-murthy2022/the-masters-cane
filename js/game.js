@@ -127,12 +127,15 @@
   }
 
   /* ---------- the five noises that call him, and the keyhole ---------- */
-  // Two make music and three get thrown. Each is in a room with a place for a camera. sx, sz is where he comes to; to is where it lands.
+  // Things that make a noise. He comes to look, so you can send him away. Near a camera, they also get his photo.
+  // sx, sz is where he comes to; to is where a dropped thing lands.
   const LURES = {
     piano: { room: 'drawing', x: 7.6, y: 1, z: 10.8, sx: 7.6, sz: 11.7, verb: 'Play the piano', music: true },
     musicbox: { room: 'nursery', x: 4.75, y: .56, z: 34.2, sx: 5.2, sz: 35, verb: 'Open the music box', music: true, box: true },
     bowl: { room: 'hall', x: 12.95, y: .83, z: 8.45, sx: 13.2, sz: 9.8, verb: 'Throw the brass bowl', to: [13.7, 9.9] },
-    plate: { room: 'dining', x: 17.3, y: .94, z: .45, sx: 17.2, sz: 1.6, verb: 'Throw a plate', to: [17.9, 1.5] },
+    plate: { room: 'dining', x: 16.46, y: .82, z: 3.32, sx: 17.6, sz: 1.9, verb: 'Drop a plate', to: [17.7, 2.3] },
+    horse: { room: 'nursery', x: 2.6, y: .75, z: 37, sx: 3.6, sz: 35.4, verb: 'Rock the horse', rock: true },
+    player: { room: 'kitchen', x: 27.6, y: .9, z: 1.9, sx: 26.4, sz: 2.4, verb: 'Play the music player', music: true, box: true, slow: true },
     vase: { room: 'landing', x: 12.65, y: .81, z: 37.55, sx: 12.8, sz: 36.4, verb: 'Throw the vase', to: [13.6, 36.2] }
   };
   // No camera in the chapel or study (locked before midnight), or the sewing room (the hanging cloths block the view).
@@ -158,9 +161,9 @@
   clueAt('doctor', 3, .8, 26.2, leaf(3, .768, 26.2, .3), "Read the doctor's letter");
   clueAt('invoice', 25.6, 1.3, 10.2, leaf(25.6, 1.305, 10.2, .3), 'Read the bill');
   { const gold = new THREE.MeshStandardMaterial({ color: lin('#d8a53c'), roughness: .35, metalness: .55, emissive: lin('#5a3a0c'), emissiveIntensity: .6 }), china = new THREE.MeshStandardMaterial({ color: lin('#e8e6dc'), roughness: .3 }), blue = new THREE.MeshStandardMaterial({ color: lin('#3f6f9a'), roughness: .3 }), wood = new THREE.MeshStandardMaterial({ color: lin('#6b3a1e'), roughness: .5 }), lathe = (pts, m) => new THREE.Mesh(new THREE.LatheGeometry(pts.map(q => new THREE.Vector2(...q)), 24), m); china.side = blue.side = gold.side = THREE.DoubleSide;
-    const made = { bowl: () => lathe([[.001, 0], [.06, .005], [.1, .04], [.125, .09], [.13, .095]], gold), plate: () => lathe([[.001, 0], [.07, .004], [.125, .022], [.13, .026]], china), vase: () => lathe([[.001, 0], [.05, 0], [.085, .08], [.08, .15], [.035, .22], [.05, .26]], blue), musicbox: () => { const g = new THREE.Group(), a = new THREE.Mesh(bx(.2, .09, .14), wood), lid = new THREE.Mesh(bx(.2, .012, .14), wood), d = lathe([[.001, 0], [.035, 0], [.006, .06], [.012, .1], [.001, .125]], gold); a.position.y = .045; lid.position.set(0, .15, -.09); lid.rotation.x = -1.25; d.position.y = .09; g.add(a, lid, d); g.doll = d; return g; } };
+    const made = { bowl: () => lathe([[.001, 0], [.06, .005], [.1, .04], [.125, .09], [.13, .095]], gold), plate: () => lathe([[.001, 0], [.07, .004], [.125, .022], [.13, .026]], china), vase: () => lathe([[.001, 0], [.05, 0], [.085, .08], [.08, .15], [.035, .22], [.05, .26]], blue), player: () => { const g = new THREE.Group(), a = new THREE.Mesh(bx(.32, .16, .32), wood), d = new THREE.Mesh(cyl(.13, .13, .012, 24), new THREE.MeshStandardMaterial({ color: 0x0c0c0c, roughness: .3 })), h = lathe([[.012, 0], [.03, .14], [.07, .25], [.15, .33]], gold); a.position.y = .08; d.position.y = .168; h.position.set(-.08, .2, 0); h.rotation.z = .75; g.add(a, d, h); g.doll = d; return g; }, musicbox: () => { const g = new THREE.Group(), a = new THREE.Mesh(bx(.2, .09, .14), wood), lid = new THREE.Mesh(bx(.2, .012, .14), wood), d = lathe([[.001, 0], [.035, 0], [.006, .06], [.012, .1], [.001, .125]], gold); a.position.y = .045; lid.position.set(0, .15, -.09); lid.rotation.x = -1.25; d.position.y = .09; g.add(a, lid, d); g.doll = d; return g; } };
     for (const id in LURES) { const q = LURES[id], mesh = made[id] && made[id](); if (mesh) mesh.position.set(q.x, q.y, q.z);
-      const ready = () => night() && !full() && !S.shots.includes('master') && !S.lure; q.mesh = mesh; q.thing = thing({ id, x: q.x, y: q.y + (q.music ? .05 : .12), z: q.z, mesh, glint: ready, label: () => ready() ? q.verb : null, use() { act('lure', { id }); } }); if (mesh) q.home = mesh.position.clone();
+      const ready = () => night() && !S.lure && !(S.hold > 0) && !S.cane, wanted = () => ready() && !full() && !S.shots.includes('master'); q.mesh = mesh; q.thing = thing({ id, x: q.x, y: q.y + (q.music ? .05 : .12), z: q.z, mesh, glint: wanted, label: () => ready() ? q.verb : null, use() { act('lure', { id }); } }); if (mesh) q.home = mesh.position.clone();
       if (q.to) { const w = toWorld(...q.to), g = q.bits = new THREE.Group(); if (id === 'bowl') { const b = made.bowl(); b.rotation.x = 2.7; b.position.y = .1; g.add(b); } else for (let i = 0; i < 9; i++) { const c = new THREE.Mesh(new THREE.CircleGeometry(.03 + (i % 3) * .015, 3 + i % 2), id === 'vase' ? blue : china); c.rotation.set(-Math.PI / 2 + Math.sin(i * 3) * .3, 0, i * 1.7); c.position.set(Math.sin(i * 2.4) * (.08 + i * .035), .015, Math.cos(i * 2.4) * (.08 + i * .03)); g.add(c); } g.position.set(w.x, w.y, w.z); g.visible = false; scene.add(g); } }
   }
   // All that is left of the main door: an old golden keyhole on the bare wall.
@@ -175,9 +178,10 @@
   const doorway = () => { refs.patch.visible = keyhole.visible = S.phase === 'night' && S.gone; };
   // Every frame: something in the air, a tune playing, or broken pieces on the floor.
   function lureNow(dt) {
+    if (refs.rock) { const on = S.lure && LURES[S.lure.id].rock; refs.rock.rotation.z = on ? Math.sin(t * 4.4) * .2 : refs.rock.rotation.z * (1 - Math.min(1, dt * 3)); if (on && (S.rockT = (S.rockT || 0) - dt) <= 0) { S.rockT = .72; Sound.creak(Math.max(.05, .45 / (1 + gap(2.6, 37, P.x, P.z) * .15))); } }
     for (const id in LURES) { const q = LURES[id]; if (!q.mesh) continue; if (q.box) { if (S.lure && S.lure.id === id) q.mesh.doll.rotation.y += dt * 2; continue; } const f = S.fly && S.fly.id === id ? S.fly : null; q.mesh.visible = !!f || !S.broke[id]; q.bits.visible = !!S.broke[id] && !f;
       if (f) { f.t += dt; const k = Math.min(1, f.t / .5), w = toWorld(...q.to); q.mesh.position.set(q.home.x + (w.x - q.home.x) * k, q.home.y + (w.y - q.home.y) * k + Math.sin(k * Math.PI) * .7, q.home.z + (w.z - q.home.z) * k); q.mesh.rotation.x = k * 5; if (k >= 1) { const d = gap(q.x, q.z, P.x, P.z), v = Math.max(.12, .9 / (1 + d * .12)); S.fly = null; S.broke[id] = true; if (id === 'bowl') Sound.pans(v * .7, panTo(q.x, q.z)); else Sound.smash(v, panTo(q.x, q.z)); } } else { q.mesh.position.copy(q.home); q.mesh.rotation.x = 0; } }
-    const q = S.lure && LURES[S.lure.id]; if (!q || !q.music) return; if ((S.noteT = (S.noteT || 0) - dt) <= 0) { S.noteT = q.box ? .34 : .42; const d = gap(q.x, q.z, P.x, P.z); Sound.pluck(S.noteI = (S.noteI || 0) + 1, q.box, Math.max(.05, .42 / (1 + d * .13)), panTo(q.x, q.z)); }
+    const q = S.lure && LURES[S.lure.id]; if (!q || !q.music) return; if ((S.noteT = (S.noteT || 0) - dt) <= 0) { S.noteT = q.slow ? .52 : q.box ? .34 : .42; const d = gap(q.x, q.z, P.x, P.z); Sound.pluck(S.noteI = (S.noteI || 0) + 1, q.box, Math.max(.05, .42 / (1 + d * .13)), panTo(q.x, q.z)); }
   }
   // Six ghosts, one photo of each. On Easy, any five are enough.
   const need = () => S.mode === 'explore' ? 5 : 6, full = () => S.shots.length >= need(), NAME = { master: 'the Master', kaveri: 'Kaveri', anthony: 'Anthony', selvam: 'Selvam', adela: 'Adela', elsie: 'Elsie' }, JOB = { master: 'the Master', kaveri: 'Kaveri, the maid', anthony: 'Anthony, the cook', selvam: 'Selvam, the lamp boy', adela: "Adela, the Master's wife", elsie: 'Elsie, his daughter' }, names = l => { const n = l.map(id => NAME[id]); return n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n[0]; };
@@ -208,7 +212,10 @@
   // The host keeps calling him until he comes to the noise.
   function lureSim(dt) {
     const L = S.lure; if (L) L.t += dt; photoSim(dt); if (!S.lure) return; const q = LURES[L.id];
-    if (L.t > 1.5 && !master.away && gap(master.x, master.z, q.sx, q.sz) < 1.9 && !S.cams.some(c => c.room === q.room)) { S.lure = null; cue('lureEnd', { id: L.id, text: S.cams.length < CAMS ? `He came, but there is no camera ${inRoom(q.room)}. Put one there.` : `He came, but there is no camera ${inRoom(q.room)}. Make a noise near a camera.` }); }
+    const want = !full() && !S.shots.includes('master'), cam = S.cams.some(c => c.room === q.room), there = L.t > 1.5 && !master.away && gap(master.x, master.z, q.sx, q.sz) < 1.9; if (there) L.near = (L.near || 0) + dt;
+    // He looks round for a few seconds, then goes on with his night.
+    if (there && !want && L.near > 4) { S.lure = null; cue('lureEnd', { id: L.id }); }
+    else if (there && want && !cam) { S.lure = null; cue('lureEnd', { id: L.id, text: S.cams.length < CAMS ? `He came, but there is no camera ${inRoom(q.room)}. Put one there.` : `He came, but there is no camera ${inRoom(q.room)}. Make a noise near a camera.` }); }
     else if (L.t > 75) { S.lure = null; cue('lureEnd', { id: L.id, text: 'He did not come. Make the noise again.' }); }
     else if (!master.away && !['hunt', 'called'].includes(master.state) && (L.again -= dt) <= 0) { L.again = 1.5; master.call(q.sx, q.sz); }
   }
@@ -231,7 +238,7 @@
   for (const r of ROOMS) { const [cx, cz, rx, rz] = SPOTS[r.id], mx = (r.x0 + r.x1) / 2, mz = (r.z0 + r.z1) / 2;
     // A room gets a camera or a reader, not both. Once one is set, the other spot in that room is gone.
     const taken = () => S.cams.some(q => q.room === r.id) || S.readers.some(q => q.room === r.id);
-    const place = (list, max, x, z, what) => thing({ id: what + '-' + r.id, gold: true, x, y: what === 'camera' ? .9 : .35, z, glint() { return S.phase === 'setup' && !(coop && !mine(what)) && list().length < max && !taken(); }, label() { const l = list(); return l.length < max && !taken() && S.phase !== 'free' && !(coop && S.phase === 'setup' && !mine(what)) ? `Set a ${what} here (${coop && S.phase === 'setup' ? mine(what) : max - l.length} left)` : null; }, use() { act('equip', { what, room: r.id }); } });
+    const place = (list, max, x, z, what) => thing({ id: what + '-' + r.id, gold: true, x, y: what === 'camera' ? .9 : .35, z, glint() { return S.phase === 'setup' && !(coop && !mine(what)) && list().length < max && !taken(); }, label() { const l = list(); if (S.phase === 'setup' && l.some(q => q.room === r.id)) return `Take the ${what} back`; return l.length < max && !taken() && S.phase !== 'free' && !(coop && S.phase === 'setup' && !mine(what)) ? `Set a ${what} here (${coop && S.phase === 'setup' ? mine(what) : max - l.length} left)` : null; }, use() { act(S.phase === 'setup' && list().some(q => q.room === r.id) ? 'unequip' : 'equip', { what, room: r.id }); } });
     if (camRoom(r.id)) place(() => S.cams, CAMS, cx, cz, 'camera'); place(() => S.readers, READERS, rx, rz, 'reader'); }
 
   for (const d of world.doors) thing({ id: 'door-' + d.id, door: d, x: d.x, y: 1.1, z: d.z,
@@ -252,7 +259,7 @@
       act('hide'); S.hid++; const k = f.t === 'barrels' ? -f.d / 2 : big ? 0 : f.d / 2 + .06;
       P.hidden = { x: f.x + s * k, z: f.z + c * k, y: tall ? 1.42 : f.t === 'barrels' ? 1.14 : big ? .42 : .26, yaw: a + Math.PI, tall }; P.yaw = P.hidden.yaw; P.pitch = 0; Sound.door(.08); noise(1.5); veil(); }; }
   function leaveHide() { P.hidden = null; P.known = false; P.crouch = false; veil(); Sound.creak(.08); noise(1.5); }
-  const veil = () => { $('veil').className = !P.hidden ? '' : P.hidden.tall ? 'slats' : 'low'; }, isDark = (p = P) => { const r = roomAt(p.x, p.z); return !!(r && S.dark[r.id] > 0); }, touch = () => document.body.classList.contains('touch');
+  const veil = () => { $('veil').className = !P.hidden ? '' : P.hidden.tall ? 'keyhole' : 'low'; }, isDark = (p = P) => { const r = roomAt(p.x, p.z); return !!(r && S.dark[r.id] > 0); }, touch = () => document.body.classList.contains('touch');
   function noise(r) { if (night() && !P.jailed && state !== 'caught') act('noise', { r }); }
 
   /* ---------- midnight, the finale, and scares ---------- */
@@ -343,8 +350,8 @@
     let html = '';
     if (S.phase === 'setup' || S.phase === 'midnight') html = `<ul class="goals">${row(S.cams.length >= CAMS, `Cameras ${S.cams.length} / ${CAMS}`)}${row(S.readers.length >= READERS, `Readers ${S.readers.length} / ${READERS}`)}${row(S.phase === 'midnight', 'Tall clock: start midnight')}</ul>`;
     else html = `<p><b>Photos ${S.shots.length} / ${need()}</b></p><ul class="goals">${PEOPLE.filter(id => S.shots.includes(id) || !full()).map(id => row(S.shots.includes(id), JOB[id][0].toUpperCase() + JOB[id].slice(1))).join('')}</ul>`
-      + `<p><b>Get out</b></p><ul class="goals">${row(S.gone || free, 'Try the main door')}${row(S.items.key || S.freed.length > 0 || free, 'Get the golden key')}${row(free, 'Put the key in the golden keyhole')}</ul>`
-      + `<p><b>Best ending</b></p><ul class="goals">${['kaveri', 'anthony', 'selvam'].map(id => row(S.freed.includes(id), `Free ${STORY.servants[id].name}`)).join('')}${row(free, "Hit the gong and break the cane")}</ul>`;
+      + (!S.gone && !free ? `<p><b>Get out</b></p><ul class="goals">${row(false, 'Leave by the main door')}</ul>` : `<p><b>Get out</b></p><ul class="goals">${row(true, 'Try the main door')}${row(S.items.key || S.freed.length > 0 || free, 'Get the golden key')}${row(free, 'Put the key in the golden keyhole')}</ul>`
+      + `<p><b>Best ending</b></p><ul class="goals">${['kaveri', 'anthony', 'selvam'].map(id => row(S.freed.includes(id), `Free ${STORY.servants[id].name}`)).join('')}${row(free, "Hit the gong and break the cane")}</ul>`);
     openPanel(`<h3>Objectives</h3><p><b>Next:</b> ${objective().text}</p>${html}${closeBtn('Back to the house')}`);
   }
   // Esc: the pause menu. Only the game options.
@@ -439,7 +446,7 @@
     quick(p, d) { if (QUICK[d.i]) cue('quick', { peer: p.peer, i: d.i | 0 }); },
     midnight(p) { if (S.phase === 'setup') { Net.open = false; cue('midnight', { visitors: crew.length }); } },
     clue(p, { id }) { if (!after() || S.clues.includes(id) || !STORY.clues[id] || id === 'master' || id === 'reading' || id === 'family' || !o_visible(id)) return; if (!p.jailed && !using(p, id)) return; S.clues.push(id); for (const q of crew) if (q !== p) tell(q, `${p.me ? opt.name || 'A friend' : p.name} found something: ${STORY.clues[id].name}.`, 5); hud(); },
-    lure(p, { id }) { const q = Object.prototype.hasOwnProperty.call(LURES, id) && LURES[id]; if (!q || !night() || S.lure || full() || S.shots.includes('master') || !using(p, id)) return; S.lure = { id, t: 0, again: 2.5 }; cue('lure', { id, by: p.peer }); },
+    lure(p, { id }) { const q = Object.prototype.hasOwnProperty.call(LURES, id) && LURES[id]; if (!q || !night() || S.lure || S.hold > 0 || S.cane || !using(p, id)) return; S.lure = { id, t: 0, again: 2.5 }; cue('lure', { id, by: p.peer }); },
     photo(p, { id }) {
       if (!night() || !PEOPLE.includes(id) || full() || S.shots.includes(id) || p.jailed || p.taking || S.hold > 0) return; const q = id === 'master' ? master : spirits.of(id); if (gap(p.x, p.z, q.x, q.z) > 6 || !world.clear(p.x, p.z, q.x, q.z, 1.5, null, true)) return;
       photo(id, (roomAt(q.x, q.z) || {}).id || 'hall', p); S.news = Math.max(S.news, 5); if (id === 'master' && !master.away && master.state !== 'hunt') { master.call(p.x, p.z, 'hear'); tell(p, 'You have his photo, but he heard your camera. Hide!', 5); }
@@ -456,6 +463,8 @@
     dim(p, { room }) { const r = roomAt(p.x, p.z); if (!night() || !S.freed.includes('selvam') || S.dim > 0 || !r || r.id !== room) return; cue('dim', { room }); },
     tattle(p, { id }) { if (!night() || S.freed.includes(id) || !spirits.post[id] || p.jailed || (S.tattle || 0) > 0) return; S.tattle = 12; cue('tattle', { id, by: p.peer }); master.call(p.x, p.z, 'hear'); },
     equip(p, { what, room }) { const l = what === 'camera' ? S.cams : what === 'reader' ? S.readers : null, q = SPOTS[room]; if (!l || !q || l.length >= (what === 'camera' ? CAMS : READERS) || (what === 'camera' && !camRoom(room)) || S.cams.some(c => c.room === room) || S.readers.some(c => c.room === room) || S.phase === 'free' || !using(p, `${what}-${room}`)) return; if (coop && S.phase === 'setup') { const k = S.kit[p.peer], i = what === 'camera' ? 0 : 1; if (!k || k[i] < 1) return; k[i]--; } const r = ROOMS.find(o => o.id === room), x = q[what === 'camera' ? 0 : 2], z = q[what === 'camera' ? 1 : 3]; l.push({ x, z, yaw: +Math.atan2((r.x0 + r.x1) / 2 - x, (r.z0 + r.z1) / 2 - z).toFixed(3), room }); cue('equip', { what, room, n: S.cams.length + S.readers.length, by: p.peer }); },
+    // Before midnight you can change your mind. After midnight the cameras and readers stay where they are.
+    unequip(p, { what, room }) { const l = what === 'camera' ? S.cams : what === 'reader' ? S.readers : null; if (!l || S.phase !== 'setup' || !SPOTS[room] || !using(p, `${what}-${room}`)) return; const i = l.findIndex(c => c.room === room); if (i < 0) return; l.splice(i, 1); if (coop) { const k = S.kit[p.peer]; if (k) k[what === 'camera' ? 0 : 1]++; } cue('unequip', { what, room, by: p.peer }); },
     door(p, { id }) { const d = world.door(id); if (!d || d.lock || gap(p.x, p.z, d.x, d.z) > 3) return; if (d.bolt) { if (p.jailed) return; unbolt(p); d.open = true; return; } d.open = !d.open; },
     // All the photos are taken. The moment someone tries to leave, the door is gone.
     escape(p) { if (!night() || S.gone || !full() || p.jailed || !using(p, 'door-front')) return; S.gone = true; cue('vanish', { by: p.peer }); },
@@ -507,6 +516,7 @@
     dim({ room }) { const r = ROOMS.find(q => q.id === room); if (!r) return; S.dim = 60; S.dark[room] = 40; Sound.sputter(); Sound.air(1800, 1, [[.1, .1], [.7, 0, .5]]); toast(`The lamps in the ${r.name} are off. He cannot see well there.`, 4); hud(); },
     tattle({ id, by: from }) { const q = STORY.servants[id], p = who(from); if (!q) return; spirits.call = 14; spirits.who = id; const at = spirits.post[id]; Sound.scream(Math.max(.06, .24 - gap(at.x, at.z, P.x, P.z) * .012), .9); toast(!p || p.me ? `${q.name} is shouting for the Master. Get away!` : `${q.name} told the Master where ${p.name} is.`, 5); },
     equip({ what, room, n, by: from }) { const p = who(from); Sound.click(); Sound.beep(2); hud(); toast(n === CAMS + READERS ? 'All done. Now go to the tall clock in the hall.' : `${what === 'camera' ? 'Camera' : 'Reader'} is on ${inRoom(room)}${p && !p.me ? ', set by ' + p.name : ''}.`); if (S.phase === 'setup') { const here = (roomAt(P.x, P.z) || {}).id; if (n === 3 && here !== 'drawing') { sheetTo(13.8, 12, 0); Sound.scrape(.3, .5); } if (n === 6 && !['hall', 'landing'].includes(here)) { sheetTo(18.6, 9.3, 0); Sound.tap(.18, -.6, true); } } },
+    unequip({ what, room }) { if (!ROOMS.some(r => r.id === room)) return; Sound.click(); hud(); toast(`${what === 'camera' ? 'Camera' : 'Reader'} taken back.`); },
     midnight(d) { S.visitors = num(d.visitors, 1, 4) | 0; midnight(); },
     vision(d) { S.vision = esc(String(d.text).slice(0, 200)); Sound.whisper(.6, 0); Sound.free(); flash = .5; },
     quick({ peer, i }) { const p = who(peer); if (!p || !QUICK[i]) return; p.word = QUICK[i]; p.wordT = 4; Sound.tone('sine', 660 + i * 40, 640, .12, .06); toast(`${p.me ? 'You' : p.name}: ${QUICK[i]}`, 3); },
@@ -611,7 +621,7 @@
   function unlock() { if (document.pointerLockElement) { ours = true; document.exitPointerLock(); } }
   function turn(dx, dy, k) {
     P.yaw -= dx * k * opt.sens; P.pitch = Math.max(-1.35, Math.min(1.35, P.pitch - dy * k * opt.sens));
-    if (P.hidden) { let a = P.yaw - P.hidden.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); const m = P.hidden.y === .42 ? 3.2 : .8; P.yaw = P.hidden.yaw + Math.max(-m, Math.min(m, a)); P.pitch = Math.max(-.4, Math.min(.5, P.pitch)); }
+    if (P.hidden) { let a = P.yaw - P.hidden.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); const m = P.hidden.tall ? .32 : P.hidden.y === .42 ? 3.2 : .8, lo = P.hidden.tall ? -.2 : -.4, hi = P.hidden.tall ? .2 : .5; P.yaw = P.hidden.yaw + Math.max(-m, Math.min(m, a)); P.pitch = Math.max(lo, Math.min(hi, P.pitch)); }
   }
   function use() { if (state !== 'play') return; if (P.hidden) leaveHide(); else if (focus && focus.label()) { reachT = 1; focus.use(); } prompt(); }
   function crouch() { if (state === 'play' && !P.hidden) { P.crouch = !P.crouch; $('b-crouch').setAttribute('aria-pressed', P.crouch); } }
@@ -728,7 +738,7 @@
     const k = Math.min(1, FX.wave.value.w / 30), dawnK = night() ? Math.max(0, (S.min - 270) / 90) : 0; lamps(dt, vx, vz, id); hemi.intensity = (.24 - k * .1 + dawnK * .2) * opt.bright * (isDark() && !feed ? .45 : 1) + (feed ? .5 : 0) + (film && film.lift || 0) + flash * 1.6; hemi.color.setHex(k > .5 ? 0xb9a98c : 0x7fa0b0); scene.fog.far = 18 + k * 7; refs.glass.color.setRGB(.27 + dawnK * .9, .38 + dawnK * .62, .41 + dawnK * .4);
     const near = night() && live() ? Math.max(0, 1 - dist() / 5) : 0, torchOn = film ? film.torch : haunt.dark > 0 ? 0 : feed || state === 'title' || state === 'ending' ? 0 : h ? .25 : state === 'caught' ? Math.max(.5, 1 - scare * .3) : 1; spot.intensity = (1.9 - k * .5) * torchOn * (opt.calm ? 1 : 1 - near * .4 * (.5 + .5 * Math.sin(t * 27) * Math.sin(t * 6.3))); hands(dt, !h && !feed && (['play', 'panel', 'caught', 'midnight'].includes(state) || !!(film && film.hands)), sway);
     for (const d of world.doors) { d.leaf.rotation.y = d.swing * 1.65; if (d.leaf2) d.leaf2.rotation.y = d.swing * 1.65; } { const fd = world.door('front'); fd.leaf.visible = fd.leaf2.visible = !refs.patch.visible; }
-    for (const o of things) if (o.spark) { const on = (['play', 'panel', 'midnight'].includes(state) || !!film) && isUp(o.z) === isUp(P.z) && o.glint(); o.spark.visible = !!on; if (on) { const s = .15 + Math.sin(t * 2.2 + o.x) * .04; o.spark.scale.set(s, s, 1); } }
+    for (const o of things) if (o.spark) { const on = (['play', 'panel', 'midnight'].includes(state) || !!film) && isUp(o.z) === isUp(P.z) && o.glint(); o.spark.visible = !!on; if (on) { const s = o.gold ? .38 + Math.sin(t * 2.6 + o.x) * .09 : .15 + Math.sin(t * 2.2 + o.x) * .04; o.spark.scale.set(s, s, 1); } }
     const m = Math.floor(S.min); if (state !== 'title') { const c = time(); if (c !== clockText) { clockText = c; $('clock').textContent = c; $('clock').classList.toggle('late', S.min > 270); } } refs.hour.rotation.z = -(((m + 720) % 720) / 60) * Math.PI / 6; refs.minute.rotation.z = -((m + 60) % 60) * Math.PI / 30;
     for (const [b, v, max] of [['b-pans', S.pans, 110], ['b-dark', S.dim, 60]]) { $(b).style.setProperty('--wait', v / max); } $('breath').style.transform = `scaleX(${P.breath})`; $('breath').parentNode.style.opacity = P.breath < .99 && state === 'play' ? 1 : 0; $('flash').style.opacity = opt.calm ? Math.min(.35, flash * .3) : Math.min(.9, flash * .7);
     const party = night() && live() ? 1 : state === 'title' && Sound.ctx ? .4 : 0, hunt = master.state === 'hunt'; Sound.weather(dt, hunt && live() && night() && (!coop || dist() < 14)); Sound.tick(hunt ? 0 : party * Math.max(.05, .34 - gap(P.x, P.z, 7.6, 10.5) * .014), hunt ? 0 : party * Math.max(.015, .13 - gap(P.x, P.z, 15, 3.7) * .007));

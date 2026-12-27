@@ -263,6 +263,7 @@ function furniture({ wood, fab, flat, std, brass, iron, DARK, MID, PALE, R }) {
     wardrobe(p, { w, d, h }) {
       p(bx(w, h - .1, d - .04), DARK, 0, h / 2, -.02); p(bx(w + .1, .1, d + .08), MID, 0, h - .03, 0); p(bx(w + .06, .12, d + .04), MID, 0, .06, 0);
       for (const m of [-1, 1]) { p(bx(w / 2 - .06, h - .34, .04), MID, m * w / 4, h / 2, d / 2 - .02); for (const y of [.3, .7]) p(bx(w / 2 - .22, h * .3, .03), DARK, m * w / 4, h * y, d / 2 + .005); p(new THREE.SphereGeometry(.028, 8, 6), brass, m * .06, h / 2, d / 2 + .03); }
+      p(bx(.05, .12, .012), brass, .07, 1.42, d / 2 + .01); p(cyl(.01, .01, .014, 10).rotateX(Math.PI / 2), flat('#050403'), .07, 1.445, d / 2 + .015); p(bx(.008, .03, .014), flat('#050403'), .07, 1.42, d / 2 + .015);
     },
     table(p, { w, d, h }) { p(bx(w, .05, d), MID, 0, h - .025, 0); p(bx(w - .1, .1, d - .1), DARK, 0, h - .1, 0); for (const x of [-1, 1]) for (const z of [-1, 1]) p(cyl(.032, .022, h - .05, 8), DARK, x * (w / 2 - .06), h / 2 - .03, z * (d / 2 - .06)); },
     chest(p, { w, d, h }) { p(bx(w, h - .1, d), wood('#7a3b30'), 0, h / 2 - .04, 0); p(bx(w + .05, .09, d + .05), PALE, 0, h - .045, 0); for (const m of [-1, 1]) p(bx(.06, h, d + .02), brass, m * w * .32, h / 2, 0); p(bx(.1, .12, .03), brass, 0, h - .14, d / 2 + .01); },
