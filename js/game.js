@@ -348,9 +348,9 @@
   function goals() {
     if (state === 'feed') closeFeed(); const row = (done, text) => `<li class="${done ? 'done' : 'todo'}"><b aria-label="${done ? 'Done' : 'Not yet'}">${done ? '\u2713' : '\u25CB'}</b>${text}</li>`, free = S.phase === 'free';
     let html = '';
-    if (S.phase === 'setup' || S.phase === 'midnight') html = `<ul class="goals">${row(S.cams.length >= CAMS, `Cameras ${S.cams.length} / ${CAMS}`)}${row(S.readers.length >= READERS, `Readers ${S.readers.length} / ${READERS}`)}${row(S.phase === 'midnight', 'Tall clock: start midnight')}</ul>`;
+    if (S.phase === 'setup' || S.phase === 'midnight') html = `<ul class="goals">${row(S.cams.length >= CAMS, `Cameras ${S.cams.length} / ${CAMS}`)}${row(S.readers.length >= READERS, `Readers ${S.readers.length} / ${READERS}`)}${row(S.phase === 'midnight', 'Tall clock: start midnight')}</ul><p><b>After midnight</b></p><ul class="goals">${row(false, `Take photos of the ghosts (0 / ${need()})`)}${row(false, 'Leave by the main door')}</ul>`;
     else html = `<p><b>Photos ${S.shots.length} / ${need()}</b></p><ul class="goals">${PEOPLE.filter(id => S.shots.includes(id) || !full()).map(id => row(S.shots.includes(id), JOB[id][0].toUpperCase() + JOB[id].slice(1))).join('')}</ul>`
-      + (!S.gone && !free ? `<p><b>Get out</b></p><ul class="goals">${row(false, 'Leave by the main door')}</ul>` : `<p><b>Get out</b></p><ul class="goals">${row(true, 'Try the main door')}${row(S.items.key || S.freed.length > 0 || free, 'Get the golden key')}${row(free, 'Put the key in the golden keyhole')}</ul>`
+      + (!S.gone && !free ? `<p><b>Get out</b></p><ul class="goals">${row(full(), `Take all ${need()} photos`)}${row(false, 'Leave by the main door')}</ul>` : `<p><b>Get out</b></p><ul class="goals">${row(true, 'Try the main door')}${row(S.items.key || S.freed.length > 0 || free, 'Get the golden key')}${row(free, 'Put the key in the golden keyhole')}</ul>`
       + `<p><b>Best ending</b></p><ul class="goals">${['kaveri', 'anthony', 'selvam'].map(id => row(S.freed.includes(id), `Free ${STORY.servants[id].name}`)).join('')}${row(free, "Hit the gong and break the cane")}</ul>`);
     openPanel(`<h3>Objectives</h3><p><b>Next:</b> ${objective().text}</p>${html}${closeBtn('Back to the house')}`);
   }
@@ -621,7 +621,7 @@
   function unlock() { if (document.pointerLockElement) { ours = true; document.exitPointerLock(); } }
   function turn(dx, dy, k) {
     P.yaw -= dx * k * opt.sens; P.pitch = Math.max(-1.35, Math.min(1.35, P.pitch - dy * k * opt.sens));
-    if (P.hidden) { let a = P.yaw - P.hidden.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); const m = P.hidden.tall ? .32 : P.hidden.y === .42 ? 3.2 : .8, lo = P.hidden.tall ? -.2 : -.4, hi = P.hidden.tall ? .2 : .5; P.yaw = P.hidden.yaw + Math.max(-m, Math.min(m, a)); P.pitch = Math.max(lo, Math.min(hi, P.pitch)); }
+    if (P.hidden) { let a = P.yaw - P.hidden.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); const m = P.hidden.tall ? .75 : P.hidden.y === .42 ? 3.2 : .8, lo = P.hidden.tall ? -.45 : -.4, hi = P.hidden.tall ? .4 : .5; P.yaw = P.hidden.yaw + Math.max(-m, Math.min(m, a)); P.pitch = Math.max(lo, Math.min(hi, P.pitch)); }
   }
   function use() { if (state !== 'play') return; if (P.hidden) leaveHide(); else if (focus && focus.label()) { reachT = 1; focus.use(); } prompt(); }
   function crouch() { if (state === 'play' && !P.hidden) { P.crouch = !P.crouch; $('b-crouch').setAttribute('aria-pressed', P.crouch); } }
