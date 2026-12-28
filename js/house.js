@@ -30,18 +30,18 @@ const DOORS = [
   { id: 'hall-counting',    axis: 'x', x: 10, z: 8.85 },
   { id: 'hall-drawing',     axis: 'x', x: 10, z: 16 },
   { id: 'hall-dining',      axis: 'z', x: 15, z: 8 },
-  { id: 'hall-chapel',      axis: 'x', x: 20, z: 14, lock: 'kaveri' },
+  { id: 'hall-chapel',      axis: 'x', x: 20, z: 14, lock: 'doctor' },
   { id: 'dining-counting',  axis: 'x', x: 10, z: 5 },
   { id: 'counting-drawing', axis: 'z', x: 5,  z: 10 },
   { id: 'dining-kitchen',   axis: 'x', x: 20, z: 3.5 },
   { id: 'kitchen-pantry',   axis: 'z', x: 24, z: 7 },
-  { id: 'pantry-chapel',    axis: 'z', x: 22, z: 11, lock: 'kaveri' },
+  { id: 'pantry-chapel',    axis: 'z', x: 22, z: 11, lock: 'doctor' },
   { id: 'landing-nursery',  axis: 'x', x: 10, z: 36 },
   { id: 'landing-sewing',   axis: 'x', x: 10, z: 28.85 },
-  { id: 'landing-study',    axis: 'z', x: 15, z: 28, lock: 'kaveri' },
+  { id: 'landing-study',    axis: 'z', x: 15, z: 28, lock: 'doctor' },
   { id: 'landing-bedroom',  axis: 'x', x: 20, z: 34 },
-  { id: 'study-sewing',     axis: 'x', x: 10, z: 25, lock: 'kaveri' },
-  { id: 'study-bedroom',    axis: 'x', x: 20, z: 27, lock: 'kaveri' },
+  { id: 'study-sewing',     axis: 'x', x: 10, z: 25, lock: 'doctor' },
+  { id: 'study-bedroom',    axis: 'x', x: 20, z: 27, lock: 'doctor' },
   { id: 'nursery-sewing',   axis: 'z', x: 5,  z: 30 }
 ];
 // The main door is a wide double door. Every other door is the normal size.

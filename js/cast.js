@@ -12,10 +12,10 @@
   const map = id => { if (!maps[id]) { const m = maps[id] = loader.load(`art/${id}.jpg`); m.encoding = THREE.sRGBEncoding; m.anisotropy = 4; } return maps[id]; };
   // How far out the front of a figure is at a point.
   const front = (id, x, y) => { const a = geo(id).attributes.position; let b = 0, d = 1; for (let i = 0; i < a.count; i++) if (a.getZ(i) > 0) { const e = Math.hypot(a.getX(i) - x, a.getY(i) - y); if (e < d) { d = e; b = a.getZ(i); } } return b; };
-  function figure(id, glow) {
+  function figure(id, glow, tex) {
     const f = FIGURES[id], J = f.joints, root = new THREE.Group(), bone = (x, y, p) => { const b = new THREE.Bone(); b.position.set(x, y, 0); if (p) { const q = p.userData.at || [0, 0]; b.position.set(x - q[0], y - q[1], 0); p.add(b); } b.userData.at = [x, y]; return b; };
     const body = bone(0, 0), head = bone(0, J.neck[1], body), arm = j => { const a = bone(j ? j[0] : 0, j ? j[1] : 1.3, body); a.fore = bone(j ? j[2] : 0, j ? j[3] : 1, a); return a; }, L = arm(J.L), R = arm(J.R), legs = J.legs ? [J.legs[0], J.legs[1]].map(x => { const h = bone(x, J.legs[2], body); h.knee = bone(x, J.legs[3], h); return h; }) : [], hand = id === 'crewe' ? bone(...HAND, body) : null;
-    const m = new THREE.MeshStandardMaterial({ roughness: .9, skinning: true, side: glow || id === 'guest' ? THREE.FrontSide : THREE.DoubleSide, ...(id === 'guest' ? { color: 0 } : { map: map(id) }), ...(glow ? { transparent: true, opacity: .8, emissive: lin(glow), emissiveIntensity: .3, emissiveMap: map(id) } : {}) });
+    const m = new THREE.MeshStandardMaterial({ roughness: .9, skinning: true, side: glow || id === 'guest' ? THREE.FrontSide : THREE.DoubleSide, ...(id === 'guest' ? { color: 0 } : { map: tex || map(id) }), ...(glow ? { transparent: true, opacity: .8, emissive: lin(glow), emissiveIntensity: .3, emissiveMap: tex || map(id) } : {}) });
     root.add(body); const mesh = new THREE.SkinnedMesh(geo(id), m); mesh.castShadow = !glow; root.add(mesh); root.updateMatrixWorld(true); const spare = body; mesh.bind(new THREE.Skeleton([body, head, L, L.fore, R, R.fore, legs[0] || spare, legs[0] ? legs[0].knee : spare, legs[1] || spare, legs[1] ? legs[1].knee : spare, hand || spare]));
     return { root, body, head, face: mesh, L, R, hand, mats: [m], legs, walk: 0, stride: 0, squat: 0, drop: 0, poses: POSES[id] };
   }
@@ -33,6 +33,31 @@
     selvam: { rest: {}, point: { L: [-1.45, 0, 0], lf: [-.1, 0, 0] }, raise: { L: [-1.3, 0, 0], lf: [-.2, 0, 0] } }
   };
   for (const [id, glow] of [['adela', '#5f9fc4'], ['elsie', '#6fb0d0'], ['kaveri', '#7b8a6a'], ['anthony', '#7b8a6a'], ['selvam', '#7b8a6a']]) CAST[id] = () => figure(id, glow);
+  // Dr. Imrie is shaped from the cook's picture, dressed again: a dark frock coat with long sleeves, a white shirt, a black tie,
+  // dark trousers and black shoes. The face, hair and hands stay. x and y are pixels of the 906 x 1229 picture: the front is on the left, the back on the right.
+  const doctorMap = () => {
+    if (maps.imrie) return maps.imrie; const c = document.createElement('canvas'), t = maps.imrie = new THREE.CanvasTexture(c), i = new Image(); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+    i.onload = () => {
+      c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const W = c.width, H = c.height, d = g.getImageData(0, 0, W, H), a = d.data, sx = W / 906, sy = H / 1229;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const n = (y * W + x) * 4, r = a[n], gr = a[n + 1], b = a[n + 2]; if (Math.max(Math.abs(r - 30), Math.abs(gr - 30), Math.abs(b - 30)) < 12) continue;
+        const X = x / sx, Y = y / sy, back = X > 600, lum = .3 * r + .59 * gr + .11 * b, red = r > gr + 45 && r > b + 45, set = (q, w, e) => { a[n] = q; a[n + 1] = w; a[n + 2] = e; };
+        const head = back ? Y < 104 : Y < 186, hand = back ? (X < 660 && Y > 282 && Y < 365) || (X > 832 && Y > 268 && Y < 352) : (X < 125 && Y > 598 && Y < 735) || (X > 468 && X < 612 && Y > 548 && Y < 712);
+        if (head) continue; if (hand && !red) continue;
+        if (back ? Y > 576 : Y > 1132) { const k = 10 + lum * .16; set(k, k * .95, k * .92); continue; } // shoes
+        if (back ? Y > 486 : Y > 978) { const k = 18 + lum * .3; set(k * .92, k * .94, k * 1.04); continue; } // trousers
+        if (!back && X < 100 && Y >= 735) { const k = 8 + lum * .12; set(k, k, k); continue; } // the spoon becomes a black cane
+        const mid = Math.abs(X - 296), v = !back && Y < 400 && mid < Math.max(0, 46 - (Y - 186) * .2);
+        if (v) { if (red || (mid < 11 && Y > 236)) { const k = 6 + lum * .1; set(k, k, k + 2); } else { const k = 168 + lum * .3; set(k, k, k * .96); } continue; } // shirt and tie
+        if (red) { const k = 10 + lum * .2; set(k, k * .96, k); continue; } // the red scarf at the back becomes the coat collar
+        const k = .32 + lum / 255 * .78; set(46 * k, 40 * k, 37 * k); // the coat
+      }
+      g.putImageData(d, 0, 0); t.needsUpdate = true;
+    };
+    i.src = 'art/anthony.jpg'; return t;
+  };
+  CAST.imrie = () => figure('anthony', '#7b8a6a', doctorMap());
+  POSES.imrie = POSES.anthony;
   CAST.crewe = () => { const m = figure('crewe'), n = m.head.userData.at; for (const [x, y] of [[494, 126], [548, 137]]) { const k = 1.84 / 1486, X = (x - 480) * k, Y = (1508 - y) * k, e = new THREE.Mesh(new THREE.CircleGeometry(.0165, 18), new THREE.MeshBasicMaterial({ color: 0xa9d8bd, transparent: true, opacity: .4, toneMapped: false, depthWrite: false })); e.position.set(X - n[0], Y - n[1], front('crewe', X, Y) + .006); m.head.add(e); } return m; };
   CAST.guest = () => { const m = figure('guest'); m.L.rotation.x = m.R.rotation.x = -.12; m.L.fore.rotation.x = m.R.fore.rotation.x = -.22; m.eyes = [-1, 1].map(s => { const x = s * .031, y = 1.655; return [x, y - m.head.userData.at[1], front('guest', x, y) + .012]; }); return m; };
   CAST.visitor = (colour = '#8fdcf0', n = 0) => {
