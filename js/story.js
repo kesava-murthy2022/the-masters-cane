@@ -2,24 +2,37 @@
 const STORY = {
   title: "Monte Mansion",
   intro: `<h3>Monte Mansion, 11:40 at night</h3>
-    <p>In 1874, Mr. Monte lived here with his wife Adela and their daughter Elsie. People called him the Master.</p>
-    <p>Elsie got sick and died. The doctor, Dr. Imrie, could not save her.</p>
-    <p>Mr. Monte tried an old ritual to bring her back. At midnight, a fire started. Nobody got out.</p>
-    <p>Now, every night at 12, he walks the halls. You can hear his cane. Tap. Tap. Tap.</p>
-    <p><b>Your job:</b> four ghosts are in this house. Take a photo of each one, then get out.</p>
+    <p>In 1874, this house burned down one night. Six people died: Mr. Monte, his wife Adela, their daughter Elsie, Dr. Imrie, Kaveri the housekeeper and Anthony the cook.</p>
+    <p>In the village below, the stories never died. Grandparents told them to their children, and now they have come to you.</p>
+    <p><b>Your job:</b> find out if the stories are true. Take photos of 5 of the 6 ghosts as proof, then get out.</p>
     <p>Before midnight, put 5 cameras and 3 readers in the rooms. A camera takes a photo of any ghost in its room, by itself. A reader tells you if a ghost is in its room.</p>
     <p>No camera in that room? Find the ghost, go close, and use the camera you carry. The ghosts change rooms every game.</p>
     <p>For the Master, make a noise near a camera. Then hide! He comes to the noise, and the camera takes his photo.</p>
     <p><b>You have 5 lives.</b> With friends, you all share the same 5. Each time he catches someone, you lose one.</p>`,
 
   // The arrival in the mountains, before you go in.
-  arrive: { high: 'High in the mountains, there is an old house.', gone: 'People went in. They never came back.', you: 'Tonight, you go in.' },
+  arrive: { high: 'High in the mountains, there is an old house.', gone: 'In 1874, it burned. Six people died. The village still tells their story.', you: 'Tonight, you go in to find the truth.', youCoop: 'Your friends laugh. So tonight, you all go in.' },
 
   // The opening: what is written under each part.
-  opening: { house: 'Monte Mansion, 1874', man: 'A rich man lived here: Mr. Monte, the Master.', cane: 'Everyone was afraid of his cane.', died: 'One night, there was a fire. Nobody got out.', now: 'Now the house is empty and broken.', but: 'But every night, at midnight...', home: '...he comes home.' },
+  opening: { house: 'Monte Mansion, 1874', man: 'Mr. Monte lived here with his family, a doctor, a housekeeper and a cook.', sick: 'His little Elsie got sick. Nobody could save her.', cane: 'He found a black magic book, and a black cane with it.', died: 'At midnight, there was a fire. Nobody got out.', now: 'Now the house is empty and broken.', but: 'But every night, at midnight...', home: '...he comes home.' },
+  // Scene 3: the door is gone.
+  vanish: { try: 'The door will not open.', voice: 'You can enter... but you cannot exit.', twelve: 'Midnight.' },
+  // The Journal. Each piece opens when something happens in the game.
+  journal: {
+    start: { title: 'The stories', text: 'In 1874, this house burned. Six people died. The village still tells their story.' },
+    gone: { title: 'No way out', text: 'The main door is gone. Only a golden keyhole is left.' },
+    night: { title: 'Tap. Tap. Tap.', text: 'Someone is walking with a cane. The master of the house is awake.' },
+    elsie: { title: 'Elsie', text: 'Elsie got sick. Her father brought Dr. Imrie to live in the house. Nothing worked. Elsie died.' },
+    anthony: { title: 'Anthony, the cook', text: 'After Elsie died, Mr. Monte gave Anthony a strange order: forty bags of salt. What did he want to keep?' },
+    adela: { title: 'Adela', text: 'Mr. Monte found a black magic book, and an old black cane with it. Adela begged him to stop.' },
+    kaveri: { title: 'Kaveri, the housekeeper', text: 'Kaveri kept every key in the house. One night, Mr. Monte took them all from her.' },
+    imrie: { title: 'Dr. Imrie', text: 'The doctor took the book and the golden key, and hid. He waited for the right moment to run.' },
+    master: { title: 'Mr. Monte', text: 'The book said: the dead can come back, if the living give their breath.' },
+    full: { title: 'Locked in', text: 'Mr. Monte locked every door. Nobody could leave. Not then. Not now.' }
+  },
 
   // How to use the cameras and readers: what is written under each part.
-  howto: { light: 'A gold light shows where you can put a camera or a reader.', camera: 'Go close and press the button. Your camera is on.', reader: 'Do the same with a reader.', rooms: 'You have 5 cameras and 3 readers. One in each room.', clock: 'Then go to the tall clock. At midnight, he comes.', look: 'At night, open your cameras.', see: 'Now you can see where he is.', noise: 'Make a noise near a camera. Then hide!', photo: 'He comes to the noise. The camera takes his photo.', beep: 'A reader turns red when he is in that room. Yellow means another ghost is there.', hand: 'You also hold a reader. More lights mean a ghost is near. Go close and use your camera.', red: 'Red light? He may be very close. Stand still!' },
+  howto: { light: 'A gold light shows where you can put a camera or a reader.', camera: 'Go close and press the button. Your camera is on.', reader: 'Do the same with a reader.', rooms: 'You have 5 cameras and 3 readers. One in each room.', clock: 'Then try to go home by the main door. At midnight, he comes.', look: 'At night, open your cameras.', see: 'Now you can see where he is.', noise: 'Make a noise near a camera. Then hide!', photo: 'He comes to the noise. The camera takes his photo.', beep: 'A reader turns red when he is in that room. Yellow means another ghost is there.', hand: 'You also hold a reader. More lights mean a ghost is near. Go close and use your camera.', red: 'Red light? He may be very close. Stand still!' },
 
   clues: {
     reading: { name: 'Reader log', lead: 'The reader jumps each time his cane hits the floor.', html: `<h3>Reader log</h3><p>For hours, nothing.</p><p>Then a jump. Then another. Then another.</p><p>One jump for each tap of his cane.</p>` },
@@ -43,7 +56,7 @@ const STORY = {
   },
 
   // Where the main door was: the wall, before and after you have the key.
-  keyhole: `<h3>A golden keyhole</h3><p>The main door is gone. There is only a wall, and one old golden keyhole.</p><p>You need the key. Ask Dr. Imrie for help.</p>`,
+  keyhole: `<h3>A golden keyhole</h3><p>The main door is gone. There is only a wall, and one old golden keyhole.</p><p>You need the golden key. First take photos of 5 ghosts. Then ask Dr. Imrie for help.</p>`,
   gotKey: `<p><b>You got the golden key!</b> Go down to the great hall. Put it in the golden keyhole.</p>`,
 
   // Dr. Imrie: before the door is gone, and when you ask him for help.
@@ -60,6 +73,11 @@ const STORY = {
     dolls: `<p class="hand">Did you think I would not find it, Doctor? Elsie keeps my key now, in her little house.</p>`
   },
   servants: {},
+  // Kaveri and Anthony, before they ask for your help.
+  helpers: {
+    kaveri: { bound: `<h3>Kaveri, the housekeeper</h3><p>She holds an empty key ring. She looks at you, but she does not seem to know you are there.</p>` },
+    anthony: { bound: `<h3>Anthony, the cook</h3><p>He stirs an empty pot, again and again. When the cane taps, he stops and shakes.</p>` }
+  },
 
   looks: {
     mirror: `<h3>The mirror</h3><p>The mirror shows the old, broken room.</p><p>It does not show you.</p>`,
@@ -68,7 +86,7 @@ const STORY = {
 
   endings: {
     broken: { title: 'You broke the cane', html: `<p>The cane is broken. The Master has lost his power.</p><p>Everyone is free. Kaveri has her bangle. Anthony has his book. Selvam blows his whistle very loudly. Adela and Elsie go last. Nobody looks back.</p><p>The house is empty now. You have proof of everything.</p>` },
-    escaped: { title: 'You escaped', html: `<p>You turn the golden key. The door comes back, and you run down the mountain. You are safe.</p><p>You have photos of all four ghosts. Now people will believe you.</p>` },
+    escaped: { title: 'You escaped', html: `<p>You turn the golden key. The door comes back, and you run down the mountain. You are safe.</p><p>You have the photos. Now everyone will know the stories were true.</p>` },
     counted: { title: 'He counted you', lives: team => `<p><b>No lives left.</b></p>`, html: `<p>The empty place in his old photo is not empty now. You are in it.</p>` }
   }
 };

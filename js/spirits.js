@@ -1,15 +1,17 @@
-// The people he keeps. His wife and daughter show you the way. Dr. Imrie stays in his place, and helps once the door is gone.
+// The people he keeps. His wife and daughter show you the way. Dr. Imrie, Kaveri the housekeeper and Anthony the cook are stuck where they died.
 // Everyone has a few rooms that suit them, and a few places in each room. Each night picks one place, so no two nights are the same.
 const HAUNTS = {
+  kaveri: { arms: 'hold', sewing: [[5.6, 24.7], [4.4, 28.2], [8.4, 25]], landing: [[12.2, 35.4], [17.2, 35.2]], pantry: [[26.2, 8.3], [23.6, 9.4]], bedroom: [[22.4, 32], [25, 35.4]] },
+  anthony: { arms: 'hold', kitchen: [[26.2, 2.3], [22.6, 5.4], [25.8, 5.6]], pantry: [[23.8, 8.4], [25.4, 8.2]], dining: [[12.6, 1.8], [18.4, 5.6], [13.4, 6.4]] },
   imrie: { sewing: [[5.6, 24.7], [4.4, 26.9], [8.4, 25]], kitchen: [[26.2, 2.3], [22.6, 5.4]], dining: [[12.6, 1.8], [18.4, 5.6]], study: [[13, 25.4], [17, 25.6]] },
   adela: { bedroom: [[23.4, 29.4], [22, 34.6]], drawing: [[4.8, 12.4], [6.4, 16.2]], sewing: [[6, 28.4], [2.6, 24.8]], hall: [[18, 13], [12, 12.6]] },
   elsie: { nursery: [[5.4, 32.2], [8.2, 35]], sewing: [[8.4, 28.4], [5.2, 24.8]], landing: [[18, 34.4], [12.4, 30.4]], hall: [[16.2, 9.8], [12, 16.4]], counting: [[6.8, 5], [2.4, 8]] }
-}, BOUND = ['imrie'], KIN = ['adela', 'elsie'], POSTS = {};
+}, BOUND = ['imrie', 'kaveri', 'anthony'], KIN = ['adela', 'elsie'], POSTS = {};
 for (const id in HAUNTS) { POSTS[id] = []; for (const room in HAUNTS[id]) { if (room === 'arms') continue; const r = ROOMS.find(o => o.id === room); for (const [x, z] of HAUNTS[id][room]) POSTS[id].push({ x, z, room, arms: HAUNTS[id].arms, yaw: Math.atan2((r.x0 + r.x1) / 2 - x, (r.z0 + r.z1) / 2 - z) }); } }
 
 class Spirits {
   constructor(g) {
-    this.g = g; this.m = {}; for (const id of ['imrie', 'adela', 'elsie']) { const m = this.m[id] = CAST[id](); g.scene.add(m.root); m.root.visible = false; }
+    this.g = g; this.m = {}; for (const id of ['imrie', 'kaveri', 'anthony', 'adela', 'elsie']) { const m = this.m[id] = CAST[id](); g.scene.add(m.root); m.root.visible = false; }
     this.light = new THREE.PointLight(0x8fd0ff, 0, 5, 1.6); g.scene.add(this.light); this.reset();
   }
   reset() {
@@ -24,7 +26,7 @@ class Spirits {
   of(id) { return this.post[id] || this.kin[id]; }
   // Where each of them stands tonight, as numbers, so that every player's house agrees.
   place(pick) { const p = {}, key = JSON.stringify(pick); if (key === this.key && !this.moved) return; this.key = key; this.moved = false; for (const id in POSTS) p[id] = Math.max(0, Math.min(POSTS[id].length - 1, pick[id] | 0)); this.pick = p; this.post = {}; this.kin = {}; for (const id in p) (BOUND.includes(id) ? this.post : this.kin)[id] = POSTS[id][p[id]]; }
-  tint(id, free) { if (id !== 'imrie') return; for (const k of this.m[id].mats) { k.emissive.copy(lin(free ? '#c98a3a' : '#7b8a6a')); k.emissiveIntensity = free ? .4 : .26; } }
+  tint(id, free) { if (!BOUND.includes(id)) return; for (const k of this.m[id].mats) { k.emissive.copy(lin(free ? '#c98a3a' : '#7b8a6a')); k.emissiveIntensity = free ? .4 : .26; } }
   at(id, x, z, yaw) { const r = this.m[id].root, w = toWorld(x, z); r.position.set(w.x, w.y, w.z); r.rotation.y = yaw; r.visible = true; }
   begin() { for (const id in this.post) { const p = this.post[id]; this.at(id, p.x, p.z, p.yaw); } for (const id of KIN) { const p = this.kin[id]; this.at(id, p.x, p.z, p.yaw); this.seen[id] = 1; this.fade(id, 1); } }
   fade(id, a) { for (const k of this.m[id].mats) k.opacity = .8 * a; }
@@ -60,5 +62,5 @@ class Spirits {
   // The doctor closes in on him.
   gather(x, z) { this.moved = true; ['imrie'].forEach((id, i) => { const a = i * 2.09 + 1, px = x + Math.sin(a) * .95, pz = z + Math.cos(a) * .95; this.at(id, px, pz, Math.atan2(x - px, z - pz)); this.post[id] = { x: px, z: pz, yaw: Math.atan2(x - px, z - pz), arms: 'raise' }; }); }
   // Everyone in a line, for the photograph.
-  lineup(master, visitor) { const row = [['imrie', 13.4], ['adela', 16], ['elsie', 16.65]]; for (const [id, x] of row) { this.at(id, x, 12.2, 0); this.fade(id, 1.2); posePerson(this.m[id], 1, 'rest'); } visitor.root.visible = true; visitor.beam.visible = visitor.bulb.visible = false; visitor.root.position.set(17.5, 0, 12.3); visitor.root.rotation.y = 0; posePerson(visitor, 1, 'rest'); this.light.intensity = 0; }
+  lineup(master, visitor) { const row = [['anthony', 12.6], ['kaveri', 13.4], ['imrie', 14.2], ['adela', 16], ['elsie', 16.65]]; for (const [id, x] of row) { this.at(id, x, 12.2, 0); this.fade(id, 1.2); posePerson(this.m[id], 1, 'rest'); } visitor.root.visible = true; visitor.beam.visible = visitor.bulb.visible = false; visitor.root.position.set(17.5, 0, 12.3); visitor.root.rotation.y = 0; posePerson(visitor, 1, 'rest'); this.light.intensity = 0; }
 }
