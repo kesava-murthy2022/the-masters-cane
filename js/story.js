@@ -15,6 +15,8 @@ const STORY = {
 
   // The opening: what is written under each part.
   opening: { house: 'Monte Mansion, 1874', man: 'Mr. Monte lived here with his family, a doctor, a housekeeper and a cook.', sick: 'His little Elsie got sick. Nobody could save her.', cane: 'He found a black magic book, and a black cane with it.', died: 'At midnight, there was a fire. Nobody got out.', now: 'Now the house is empty and broken.', but: 'But every night, at midnight...', home: '...he comes home.' },
+  // Scene 10: the cane is broken.
+  sunrise: { 0: 'The cane breaks. The tapping stops.', 1: 'One by one, they are free.', 2: 'The sun comes up.' },
   // Scene 3: the door is gone.
   vanish: { try: 'The door will not open.', voice: 'You can enter... but you cannot exit.', twelve: 'Midnight.' },
   // The Journal. Each piece opens when something happens in the game.
@@ -31,6 +33,7 @@ const STORY = {
     kaveriHelped: { title: 'Kaveri remembers', text: 'Mr. Monte took her keys, but she kept one spare key. It opens the pantry.' },
     anthonyHelped: { title: 'Anthony speaks', text: 'The doctor hid the book in the pantry. The master never comes into the kitchen.' },
     imrieHelped: { title: 'The last page', text: 'The cane breaks only when the ones he trapped hold him.' },
+    free: { title: 'The tapping stops', text: 'The ones he trapped held him, and the cane broke. The house is quiet at last.' },
     full: { title: 'Locked in', text: 'Mr. Monte locked every door. Nobody could leave. Not then. Not now.' }
   },
 
@@ -99,8 +102,8 @@ const STORY = {
   },
 
   endings: {
-    broken: { title: 'You broke the cane', html: `<p>The cane is broken. The Master has lost his power.</p><p>Everyone is free. Kaveri has her bangle. Anthony has his book. Selvam blows his whistle very loudly. Adela and Elsie go last. Nobody looks back.</p><p>The house is empty now. You have proof of everything.</p>` },
-    escaped: { title: 'You escaped', html: `<p>You turn the golden key. The door comes back, and you run down the mountain. You are safe.</p><p>You have the photos. Now everyone will know the stories were true.</p>` },
-    counted: { title: 'He counted you', lives: team => `<p><b>No lives left.</b></p>`, html: `<p>The empty place in his old photo is not empty now. You are in it.</p>` }
+    broken: { title: 'You broke the cane', html: `<p>The cane is broken. The tapping stops forever.</p><p>Kaveri, Anthony, Dr. Imrie, Adela and little Elsie are free at last. One by one, they go into the morning light.</p><p>You have the photos. The stories were true, and now they are over.</p>`, friends: '<p>Nobody is laughing now.</p>' },
+    escaped: { title: 'You escaped', html: `<p>You turn the golden key. The door comes back, and you run down the mountain. You are safe.</p><p>You have the photos. Now everyone will know the stories were true.</p><p>But behind you, in the dark house, the tapping goes on.</p>`, friends: '<p>Your friends are not laughing now.</p>' },
+    counted: { title: 'Now you are one of the stories', lives: team => `<p><b>No lives left.</b></p>`, html: `<p>The empty place in his old photo is not empty now. You are in it.</p>` }
   }
 };
