@@ -1,8 +1,8 @@
 // The people he keeps. His wife and daughter show you the way. Dr. Imrie, Kaveri the housekeeper and Anthony the cook are stuck where they died.
 // Everyone has a few rooms that suit them, and a few places in each room. Each night picks one place, so no two nights are the same.
 const HAUNTS = {
-  kaveri: { arms: 'hold', sewing: [[5.6, 24.7], [4.4, 28.2], [8.4, 25]], landing: [[12.2, 35.4], [17.2, 35.2]], pantry: [[26.2, 8.3], [23.6, 9.4]], bedroom: [[22.4, 32], [25, 35.4]] },
-  anthony: { arms: 'hold', kitchen: [[26.2, 2.3], [22.6, 5.4], [25.8, 5.6]], pantry: [[23.8, 8.4], [25.4, 8.2]], dining: [[12.6, 1.8], [18.4, 5.6], [13.4, 6.4]] },
+  kaveri: { arms: 'hold', sewing: [[5.6, 24.7], [4.4, 28.2], [8.4, 25]], landing: [[12.2, 35.4], [17.2, 35.2]], bedroom: [[22.4, 32], [25, 35.4]] },
+  anthony: { arms: 'hold', kitchen: [[26.2, 2.3], [22.6, 5.4], [25.8, 5.6]], dining: [[12.6, 1.8], [18.4, 5.6], [13.4, 6.4]] },
   imrie: { sewing: [[5.6, 24.7], [4.4, 26.9], [8.4, 25]], kitchen: [[26.2, 2.3], [22.6, 5.4]], dining: [[12.6, 1.8], [18.4, 5.6]], study: [[13, 25.4], [17, 25.6]] },
   adela: { bedroom: [[23.4, 29.4], [22, 34.6]], drawing: [[4.8, 12.4], [6.4, 16.2]], sewing: [[6, 28.4], [2.6, 24.8]], hall: [[18, 13], [12, 12.6]] },
   elsie: { nursery: [[5.4, 32.2], [8.2, 35]], sewing: [[8.4, 28.4], [5.2, 24.8]], landing: [[18, 34.4], [12.4, 30.4]], hall: [[16.2, 9.8], [12, 16.4]], counting: [[6.8, 5], [2.4, 8]] }

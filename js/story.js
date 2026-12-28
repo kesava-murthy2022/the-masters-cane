@@ -28,6 +28,9 @@ const STORY = {
     kaveri: { title: 'Kaveri, the housekeeper', text: 'Kaveri kept every key in the house. One night, Mr. Monte took them all from her.' },
     imrie: { title: 'Dr. Imrie', text: 'The doctor took the book and the golden key, and hid. He waited for the right moment to run.' },
     master: { title: 'Mr. Monte', text: 'The book said: the dead can come back, if the living give their breath.' },
+    kaveriHelped: { title: 'Kaveri remembers', text: 'Mr. Monte took her keys, but she kept one spare key. It opens the pantry.' },
+    anthonyHelped: { title: 'Anthony speaks', text: 'The doctor hid the book in the pantry. The master never comes into the kitchen.' },
+    imrieHelped: { title: 'The last page', text: 'The cane breaks only when the ones he trapped hold him.' },
     full: { title: 'Locked in', text: 'Mr. Monte locked every door. Nobody could leave. Not then. Not now.' }
   },
 
@@ -38,7 +41,7 @@ const STORY = {
     reading: { name: 'Reader log', lead: 'The reader jumps each time his cane hits the floor.', html: `<h3>Reader log</h3><p>For hours, nothing.</p><p>Then a jump. Then another. Then another.</p><p>One jump for each tap of his cane.</p>` },
     master: { name: 'Photo of the Master', lead: 'He died in 1874. He is in your photo tonight.', html: `<h3>Photo of the Master</h3><p>A tall man in a long coat. His face is grey. His eyes are all white.</p><p>You can see the door through his body.</p>` },
     family: { name: 'Photo of the family', lead: 'His wife and daughter are ghosts too. They want to help you.', html: `<h3>Photo of the family</h3><p>She looks right at you. She is not angry. She is tired.</p><p>She wants to show you something.</p>` },
-    ledger: { name: 'The house book', lead: 'Every night he counts all the people in his house. He counts you too.', html: S => `<h3>The house book</h3><p class="hand">I count everyone at midnight.</p><p class="hand">Family: me, Adela and Elsie.<br>Our doctor: Dr. Imrie.<br>Guests at my table: ${S.visitors > 2 ? '<b>(you cannot read this part)</b>' : `<b>${['none', 'one', 'two', 'three'][S.guests]}</b>`}.<br>New visitors: <b>${['none', 'one', 'two', 'three', 'four'][S.visitors]}</b>.</p><p>The ink on the last line is still wet.</p><p class="hand">Add up all the people. That number opens my strongbox.</p>` },
+    ledger: { name: 'The house book', lead: 'Every night he counts all the people in his house. He counts you too.', html: S => `<h3>The house book</h3><p class="hand">I count everyone at midnight.</p><p class="hand">Family: me, Adela and Elsie.<br>Our doctor, our housekeeper and our cook: Dr. Imrie, Kaveri and Anthony.<br>Guests at my table: ${S.visitors > 2 ? '<b>(you cannot read this part)</b>' : `<b>${['none', 'one', 'two', 'three'][S.guests]}</b>`}.<br>New visitors: <b>${['none', 'one', 'two', 'three', 'four'][S.visitors]}</b>.</p><p>The ink on the last line is still wet.</p><p class="hand">Add up all the people. That number opens my strongbox.</p>` },
     household: { name: 'Old photo, 1874', lead: 'There are four people in the photo, and one empty place.', html: `<h3>Old photo, 1874</h3><p>Mr. Monte sits with his cane. Adela and Elsie stand behind him. Dr. Imrie stands at the side with his black bag.</p><p>There is an empty place at the end of the row. Who is it for?</p>` },
     letter: { name: "Elsie's letter", lead: 'Papa found something in Grandpa\'s old book.', html: `<h3>Elsie's letter</h3><p class="hand">Dr. Imrie gives me bitter medicine. Papa says I will not need it.</p><p class="hand">Papa reads Grandpa's old book every night. He says midnight will make me well again.</p><p class="hand">Mama cries when he says it.</p>` },
     bond: { name: 'A page from an old book', lead: 'At midnight, the dead can come back, if the living give their breath.', html: `<h3>A page from an old book</h3><p class="hand">At midnight, the dead can come back, if the living give their breath.</p><p>Someone has written below, in a shaking hand:</p><p class="hand">Please let her rest. Adela</p>` },
@@ -50,33 +53,44 @@ const STORY = {
   // Small pictures of the things you carry.
   items: {
     key: { name: 'The golden key', pic: '<g fill="none" stroke="#8a5f1c" stroke-width="8"><circle cx="18" cy="32" r="10"/><path d="M28 32h29M48 32v11M56 32v9"/></g><g fill="none" stroke="#ecc05c" stroke-width="5"><circle cx="18" cy="32" r="10"/><path d="M28 32h29M48 32v11M56 32v9"/></g>' },
-    bangle: { name: "Kaveri's bangle", pic: '<ellipse cx="32" cy="34" rx="22" ry="19" fill="none" stroke="#8a5f1c" stroke-width="10"/><ellipse cx="32" cy="33" rx="22" ry="19" fill="none" stroke="#e0ae4c" stroke-width="7"/><ellipse cx="32" cy="31.500" rx="22" ry="19" fill="none" stroke="#ffe3a0" stroke-width="1.500"/><g fill="#b3262e" stroke="#8a5f1c"><circle cx="32" cy="52" r="4"/><circle cx="17" cy="47" r="3"/><circle cx="47" cy="47" r="3"/></g>' },
-    whistle: { name: "Selvam's whistle", pic: '<path d="M6 25h32a15 15 0 1 1-14 20l-3-7H6z" fill="#b9874a" stroke="#5e3d1a" stroke-width="2.500" stroke-linejoin="round"/><path d="M22 25h9l-4 9h-5z" fill="#2b1a0b"/><circle cx="38" cy="40" r="6" fill="#7a5226" stroke="#5e3d1a" stroke-width="2"/><path d="M52 34q8-4 7-16" fill="none" stroke="#d8cba8" stroke-width="2.500" stroke-linecap="round"/><path d="M9 28.500h11" stroke="#e2b87c" stroke-width="2" stroke-linecap="round"/>' },
-    book: { name: "Anthony's cook book", pic: '<path d="M12 10h36a4 4 0 0 1 4 4v40H16a5 5 0 0 1-5-5V11z" fill="#7d2b2b" stroke="#3f1212" stroke-width="2.500" stroke-linejoin="round"/><path d="M16 47h35v7H16a3.500 3.500 0 0 1 0-7z" fill="#e8dcba" stroke="#3f1212" stroke-width="1.500"/><path d="M18 11v35" stroke="#5a1b1b" stroke-width="2"/><path d="M26 32a7 7 0 1 1 4-12 7 7 0 0 1 11 5 5 5 0 0 1-2 7v6H27z" fill="#e8dcba"/><path d="M27 35h12" stroke="#7d2b2b" stroke-width="1.500"/>' }
+    bangle: { name: "Kaveri's bangle", short: 'bangle', found: "Kaveri's gold bangle! Take it back to her.", pic: '<ellipse cx="32" cy="34" rx="22" ry="19" fill="none" stroke="#8a5f1c" stroke-width="10"/><ellipse cx="32" cy="34" rx="22" ry="19" fill="none" stroke="#e2b04a" stroke-width="5"/>' },
+    locket: { name: "Kaveri's locket", short: 'locket', found: "Kaveri's silver locket! Inside is a tiny picture of a boy. Take it back to her.", pic: '<path d="M22 6q10 14 20 0" fill="none" stroke="#8d8d8d" stroke-width="3"/><circle cx="32" cy="38" r="17" fill="#c9c9c9" stroke="#6d6d6d" stroke-width="4"/><circle cx="32" cy="38" r="7" fill="none" stroke="#8d8d8d" stroke-width="2.5"/>' },
+    beads: { name: "Kaveri's prayer beads", short: 'prayer beads', found: "Kaveri's prayer beads! Take them back to her.", pic: '<g fill="#7a4a24" stroke="#3e2410" stroke-width="1.5"><circle cx="32" cy="10" r="5"/><circle cx="46" cy="16" r="5"/><circle cx="53" cy="30" r="5"/><circle cx="48" cy="44" r="5"/><circle cx="16" cy="44" r="5"/><circle cx="11" cy="30" r="5"/><circle cx="18" cy="16" r="5"/></g><path d="M32 49v10" stroke="#b02a2a" stroke-width="4"/>' },
+    book: { name: 'The black magic book', short: 'book', found: '<h3>The black magic book</h3><p>The cover says <i>Cook Book</i>. But inside, the pages are black, and the writing is red.</p><p>Take it to Dr. Imrie.</p>', pic: '<path d="M12 10h36a4 4 0 0 1 4 4v40H16a5 5 0 0 1-5-5V11z" fill="#7d2b2b" stroke="#3f1212" stroke-width="2.500" stroke-linejoin="round"/><path d="M16 47h35v7H16a3.500 3.500 0 0 1 0-7z" fill="#e8dcba" stroke="#3f1212" stroke-width="1.500"/><path d="M18 11v35" stroke="#5a1b1b" stroke-width="2"/><path d="M26 32a7 7 0 1 1 4-12 7 7 0 0 1 11 5 5 5 0 0 1-2 7v6H27z" fill="#e8dcba"/><path d="M27 35h12" stroke="#7d2b2b" stroke-width="1.500"/>' }
   },
 
   // Where the main door was: the wall, before and after you have the key.
-  keyhole: `<h3>A golden keyhole</h3><p>The main door is gone. There is only a wall, and one old golden keyhole.</p><p>You need the golden key. First take photos of 5 ghosts. Then ask Dr. Imrie for help.</p>`,
+  keyhole: `<h3>A golden keyhole</h3><p>The main door is gone. There is only a wall, and one old golden keyhole.</p><p>You need the golden key, and your proof: 5 photos. Dr. Imrie has the key. He wants something in return.</p>`,
   gotKey: `<p><b>You got the golden key!</b> Go down to the great hall. Put it in the golden keyhole.</p>`,
 
-  // Dr. Imrie: before the door is gone, and when you ask him for help.
+  // Dr. Imrie: before and after the trade.
   doctor: {
     name: 'Dr. Imrie',
-    bound: `<h3>Dr. Imrie</h3><p>He holds his black bag. He looks at you, but he does not move.</p><p class="hand">I could not save her. I am so sorry.</p>`,
-    ask: `<h3>Dr. Imrie can help</h3><p class="hand">The door is gone? Then he has locked you in, like he locked me.</p><p class="hand">I took his golden key and hid it under the altar in the chapel. I have opened the chapel and the study for you.</p><p class="hand">Go now. Be quick. Be quiet.</p>`
-  },
-  // Under the altar: the key is gone, and Mr. Monte has left a note. It says where the key is now.
-  moved: `<h3>The key is gone</h3><p>There is nothing under the altar. Only a note, in Mr. Monte's hand:</p>`,
-  notes: {
-    box: `<p class="hand">Did you think I would not find it, Doctor? My key is with my money now. Only I know the number.</p>`,
-    drawer: `<p class="hand">Did you think I would not find it, Doctor? My key sleeps under my dinner bells now.</p>`,
-    dolls: `<p class="hand">Did you think I would not find it, Doctor? Elsie keeps my key now, in her little house.</p>`
+    bound: `<h3>Dr. Imrie</h3><p>He holds his black bag. He looks toward the kitchen, again and again.</p><p class="hand">The book... bring me the book...</p>`,
+    after: `<h3>Dr. Imrie</h3><p>He holds the book close. For the first time, he looks calm.</p>`
   },
   servants: {},
   // Kaveri and Anthony, before they ask for your help.
   helpers: {
-    kaveri: { bound: `<h3>Kaveri, the housekeeper</h3><p>She holds an empty key ring. She looks at you, but she does not seem to know you are there.</p>` },
-    anthony: { bound: `<h3>Anthony, the cook</h3><p>He stirs an empty pot, again and again. When the cane taps, he stops and shakes.</p>` }
+    kaveri: {
+      bound: lost => `<h3>Kaveri, the housekeeper</h3><p>She holds an empty key ring. She does not seem to know you are there.</p><p>${{ bangle: 'She keeps touching her empty wrist.', locket: 'She keeps touching her neck, where something used to hang.', beads: 'Her fingers move, as if counting beads that are not there.' }[lost]}</p>`,
+      after: `<h3>Kaveri, the housekeeper</h3><p>She smiles at you, and points to the pantry.</p>`,
+      told: name => `${name} helped Kaveri. She gave her spare key. The pantry is open.`
+    },
+    anthony: {
+      bound: `<h3>Anthony, the cook</h3><p>He stirs an empty pot, again and again.</p>`,
+      afraid: `<h3>Anthony, the cook</h3><p>He shakes his head, and points up. Tap... tap...</p><p>He is too afraid while Mr. Monte is near. Make a noise far away, so Mr. Monte goes there. Then come back.</p>`,
+      after: place => `<h3>Anthony, the cook</h3><p class="hand">The book is in my pantry, in ${place}. Go, before he comes back.</p>`,
+      told: name => `${name} helped Anthony. The book is in the pantry.`
+    },
+    imrie: { told: name => `${name} gave the book to Dr. Imrie, and got the golden key!` }
+  },
+  // The words of scenes 5 to 8, one line for each shot.
+  scenes: {
+    kaveri: S => [`My ${{ bangle: 'bangle', locket: 'locket', beads: 'prayer beads' }[S.lost]}... Now I remember.`, 'I am Kaveri. I kept the keys of this house.', 'Take my spare key. It opens the pantry.'],
+    anthony: S => ['He is far away. Now I can talk.', 'The doctor hid the master\'s book in my pantry. The master never comes into the kitchen.', `Look in ${{ spice: 'the spice shelf', jars: 'the jam jars', sacks: 'the flour sacks' }[S.bookAt]}.`],
+    book: () => ['The cookbook is not a cookbook.', 'It is the black magic book.'],
+    imrie: () => ['At last. Now he can never finish the ritual.', 'Here. Take my golden key.', 'The last page says: the cane breaks only when the ones he trapped hold him.']
   },
 
   looks: {

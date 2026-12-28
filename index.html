@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Monte Mansion</title>
-<meta name="version" content="3.4">
+<meta name="version" content="3.5">
 <meta name="claude:search" content="A first-person 3D horror game for one player, or two to four friends with voice chat. Paranormal investigators set cameras and EMF readers in a ruined salt merchant's mansion, and at midnight the house turns back to 1874. The Master hunts by his cane: every tap sends a glowing ripple across the floor. Photograph the four ghosts of the Monte family and their doctor, find the hidden golden key and escape before sunrise. Co-op haunted house, ghost, stealth, escape and mystery game for desktop and phone, in sea green, brass and pale blue.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap">
@@ -18,7 +18,7 @@ button:hover{background:#e6bb67}button:focus-visible,input:focus-visible{outline
 h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 #shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(2,6,6,.66))}
 #black,#flash,#veil{position:fixed;inset:0;pointer-events:none}#black{background:#020404;opacity:0;transition:opacity .15s}#flash{background:#eef8f6;opacity:0}
-#view.feed~#veil{display:none}#veil.slats{background:repeating-linear-gradient(#07100e 0 5vh,#12211d 5vh 5.6vh,transparent 5.6vh 9vh)}#veil.keyhole{display:block}body:has(#veil.keyhole) #prompt{top:auto;bottom:3%}#veil svg{display:none;width:100%;height:100%}#veil.keyhole svg{display:block}#veil.low{background:linear-gradient(#060b0a 0 24%,rgba(6,11,10,.3) 32%,transparent 40%)}
+#view.feed~#veil{display:none}#veil.slats{background:repeating-linear-gradient(#07100e 0 5vh,#12211d 5vh 5.6vh,transparent 5.6vh 9vh)}#veil.keyhole,#veil.slats{display:block}body:has(#veil.keyhole) #prompt{top:auto;bottom:3%}#veil svg{display:none;width:100%;height:100%}#veil.keyhole svg{display:block}#veil.low{background:linear-gradient(#060b0a 0 24%,rgba(6,11,10,.3) 32%,transparent 40%)}
 
 #title{position:fixed;inset:0;display:flex;flex-direction:column;overflow-y:auto;padding:24px max(7vw,20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(7vw,20px,env(safe-area-inset-left));background:linear-gradient(90deg,rgba(4,12,11,.9),rgba(4,12,11,.45) 48%,transparent 70%)}
 #title>*{max-width:430px;flex:none}#title>:first-child{margin-top:auto}#title>:last-child{margin-bottom:auto}#title h1{font-size:clamp(44px,7.4vw,84px);margin-bottom:16px;max-width:560px}#title label{max-width:430px}#title p{margin:0 0 18px;color:#d3dcd4}
@@ -148,26 +148,26 @@ body.arriving>:not(#view):not(#black):not(#film):not(#turn){visibility:hidden}#f
 <noscript>This game needs JavaScript.</noscript>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/update.js?v=3.4"></script>
-<script src="js/config.js?v=3.4"></script>
-<script src="js/story.js?v=3.4"></script>
-<script src="js/kit.js?v=3.4"></script>
-<script src="js/house.js?v=3.4"></script>
-<script src="js/audio.js?v=3.4"></script>
-<script src="js/people.js?v=3.4"></script>
-<script src="js/harcastle.js?v=3.4"></script>
-<script src="js/figures.js?v=3.4"></script>
-<script src="js/cast.js?v=3.4"></script>
-<script src="js/salted.js?v=3.4"></script>
-<script src="js/master.js?v=3.4"></script>
-<script src="js/clerk.js?v=3.4"></script>
-<script src="js/arrive.js?v=3.4"></script>
-<script src="js/spirits.js?v=3.4"></script>
-<script src="js/net.js?v=3.4"></script>
-<script src="js/voice.js?v=3.4"></script>
+<script src="js/update.js?v=3.5"></script>
+<script src="js/config.js?v=3.5"></script>
+<script src="js/story.js?v=3.5"></script>
+<script src="js/kit.js?v=3.5"></script>
+<script src="js/house.js?v=3.5"></script>
+<script src="js/audio.js?v=3.5"></script>
+<script src="js/people.js?v=3.5"></script>
+<script src="js/harcastle.js?v=3.5"></script>
+<script src="js/figures.js?v=3.5"></script>
+<script src="js/cast.js?v=3.5"></script>
+<script src="js/salted.js?v=3.5"></script>
+<script src="js/master.js?v=3.5"></script>
+<script src="js/clerk.js?v=3.5"></script>
+<script src="js/arrive.js?v=3.5"></script>
+<script src="js/spirits.js?v=3.5"></script>
+<script src="js/net.js?v=3.5"></script>
+<script src="js/voice.js?v=3.5"></script>
 <script>
 addEventListener('error', () => { const l = document.getElementById('loading'); if (!l.hidden) l.textContent = 'The game cannot start. Please try a different browser.'; });
 </script>
-<script src="js/game.js?v=3.4"></script>
+<script src="js/game.js?v=3.5"></script>
 </body>
 </html>
