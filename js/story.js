@@ -7,7 +7,7 @@ const STORY = {
     <ol class="task">
       <li><b>Before midnight:</b> Put your 5 cameras and 3 readers in the rooms, one in each room. Then try to go home by the main door.</li>
       <li><b>At midnight:</b> The house wakes up. Take photos of 5 of the 6 ghosts as proof.
-        <ul><li>A camera takes a photo of any ghost in its room, by itself.</li><li>A reader shows when a ghost is in its room.</li><li>No camera in that room? Go close to the ghost and use the camera you carry.</li><li>For Mr. Monte: make a noise near a camera, then hide. He comes to the noise, and the camera takes his photo.</li></ul></li>
+        <ul><li>A camera takes a photo of any ghost in its room, by itself.</li><li>A reader shows when a ghost is in its room.</li><li>No camera in that room? Go close to the ghost and use the camera you carry.</li><li>For the Master: make a noise near a camera, then hide. He comes to the noise, and the camera takes his photo.</li></ul></li>
       <li><b>Then:</b> Find the golden key, and get out before sunrise.</li>
     </ol>
     <p><b>Stay safe</b></p>
@@ -17,7 +17,7 @@ const STORY = {
   arrive: { high: 'High in the mountains, there is an old house.', gone: 'In 1874, it burned. Six people died. The village still tells their story.', you: 'Tonight, you go in to find the truth.', youCoop: 'Your friends laugh. So tonight, you all go in.' },
 
   // The opening: what is written under each part.
-  opening: { house: 'Monte Mansion, 1874', man: 'Mr. Monte lived here with his family, a doctor, a housekeeper and a cook.', sick: 'His little Elsie got sick. Nobody could save her.', cane: 'He found a black magic book, and a black cane with it.', died: 'At midnight, there was a fire. Nobody got out.', now: 'Now the house is empty and broken.', but: 'But every night, at midnight...', home: '...he comes home.' },
+  opening: { house: 'Monte Mansion, 1874', man: 'Mr. Monte lived here with his wife Adela, their daughter Elsie, a doctor, a housekeeper and a cook.', sick: 'His little Elsie got sick. Nobody could save her.', cane: 'Mr. Monte found a black magic book, and a black cane with it.', died: 'At midnight, there was a fire. Nobody got out.', now: 'Now the house is empty and broken.', but: 'But every night, at midnight...', home: '...he comes home.' },
   // Scene 10: the cane is broken.
   sunrise: { 0: 'The cane breaks. The tapping stops.', 1: 'One by one, they are free.', 2: 'The sun comes up.' },
   // Scene 3: the door is gone.
@@ -85,7 +85,7 @@ const STORY = {
     },
     anthony: {
       bound: `<h3>Walter, the cook</h3><p>He stirs an empty pot, again and again.</p>`,
-      afraid: `<h3>Walter, the cook</h3><p>He shakes his head, and points up. Tap... tap...</p><p>He is too afraid while Mr. Monte is near. Make a noise far away, so Mr. Monte goes there. Then come back.</p>`,
+      afraid: `<h3>Walter, the cook</h3><p>He shakes his head, and points up. Tap... tap...</p><p>He is too afraid while the Master is near. Make a noise far away, so the Master goes there. Then come back.</p>`,
       after: place => `<h3>Walter, the cook</h3><p class="hand">The book is in my pantry, in ${place}. Go, before he comes back.</p>`,
       told: name => `${name} helped Walter. The book is in the pantry.`
     },
