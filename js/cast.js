@@ -32,7 +32,9 @@
     anthony: { rest: {}, hold: { L: [-.2, 0, 0], lf: [-.75, 0, 0], R: [-.15, 0, 0], rf: [-.5, 0, 0], stir: .09 }, point: { L: [-1.35, 0, 0], lf: [-.1, 0, 0] }, raise: { L: [-1.2, 0, 0], lf: [-.3, 0, 0], R: [-.9, 0, 0], rf: [-.4, 0, 0] } },
     selvam: { rest: {}, point: { L: [-1.45, 0, 0], lf: [-.1, 0, 0] }, raise: { L: [-1.3, 0, 0], lf: [-.2, 0, 0] } }
   };
-  for (const [id, glow] of [['adela', '#5f9fc4'], ['elsie', '#6fb0d0'], ['kaveri', '#7b8a6a'], ['anthony', '#7b8a6a'], ['selvam', '#7b8a6a']]) CAST[id] = () => figure(id, glow);
+  for (const [id, glow] of [['adela', '#5f9fc4'], ['elsie', '#6fb0d0'], ['anthony', '#7b8a6a'], ['selvam', '#7b8a6a']]) CAST[id] = () => figure(id, glow);
+  // Martha, the housekeeper: the same body shape as Adela, in a dark dress and a white apron. tools/martha.py paints her picture.
+  CAST.kaveri = () => ({ ...figure('adela', '#7b8a6a', map('martha')), poses: { rest: { R: [0, .1, 0], rf: [0, .3, 0] }, point: { R: [-.35, .1, 0], rf: [-.1, 1.45, 0], lean: .05 }, raise: { R: [-.5, .2, 0], rf: [-.2, 1, 0], lean: .12 } } });
   // Dr. Imrie is shaped from the cook's picture, dressed again: a dark frock coat with long sleeves, a white shirt, a black tie,
   // dark trousers and black shoes. The face, hair and hands stay. x and y are pixels of the 906 x 1229 picture: the front is on the left, the back on the right.
   const doctorMap = () => {
