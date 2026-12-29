@@ -1,4 +1,4 @@
-// The people he keeps. His wife and daughter show you the way. Dr. Imrie, Kaveri the housekeeper and Anthony the cook are stuck where they died.
+// The people he keeps. His wife and daughter show you the way. Dr. Imrie, Martha the housekeeper and Walter the cook are stuck where they died.
 // Everyone has a few rooms that suit them, and a few places in each room. Each night picks one place, so no two nights are the same.
 const HAUNTS = {
   kaveri: { arms: 'hold', sewing: [[5.6, 24.7], [4.4, 28.2], [8.4, 25]], landing: [[12.2, 35.4], [17.2, 35.2]], bedroom: [[22.4, 32], [25, 35.4]] },
@@ -59,7 +59,7 @@ class Spirits {
     let i = Math.min(path.length - 1, 8), q = path[i]; while (i > 3 && (isUp(q.z) !== isUp(P.z) || heightAt(q.x, q.z) % FLOOR_Y > .01 || !world.clear(P.x, P.z, q.x, q.z, 1.5, null, true))) q = path[--i]; if (Math.hypot(q.x - P.x, q.z - P.z) < 1.4 && path.length > 6) { this.next = 3; return; }
     const n = path[Math.min(path.length - 1, i + 4)], to = i >= path.length - 2 ? o : isUp(n.z) === isUp(q.z) ? n : { x: q.x, z: q.z - 1 }, id = free.includes(o.who) ? o.who : free[Math.random() * free.length | 0]; this.show = { id, x: q.x, z: q.z, t: 0, a: 0 }; this.at(id, q.x, q.z, Math.atan2(to.x - q.x, to.z - q.z)); this.fade(id, 0); sound.free(); this.g.guided();
   }
-  // Kaveri, Anthony and the doctor close in on him.
+  // Martha, Walter and the doctor close in on him.
   gather(x, z) { this.moved = true; ['kaveri', 'anthony', 'imrie'].forEach((id, i) => { const a = i * 2.09 + 1, px = x + Math.sin(a) * .95, pz = z + Math.cos(a) * .95; this.at(id, px, pz, Math.atan2(x - px, z - pz)); this.post[id] = { x: px, z: pz, yaw: Math.atan2(x - px, z - pz), arms: 'raise' }; }); }
   // Everyone in a line, for the photograph.
   lineup(master, visitor) { const row = [['anthony', 12.6], ['kaveri', 13.4], ['imrie', 14.2], ['adela', 16], ['elsie', 16.65]]; for (const [id, x] of row) { this.at(id, x, 12.2, 0); this.fade(id, 1.2); posePerson(this.m[id], 1, 'rest'); } visitor.root.visible = true; visitor.beam.visible = visitor.bulb.visible = false; visitor.root.position.set(17.5, 0, 12.3); visitor.root.rotation.y = 0; posePerson(visitor, 1, 'rest'); this.light.intensity = 0; }
