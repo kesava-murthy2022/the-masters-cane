@@ -24,32 +24,26 @@
   const shade = CAST.guest(), gloom = new THREE.MeshBasicMaterial({ skinning: true, color: 0x020303, transparent: true, opacity: 0, fog: false }), glare = new THREE.MeshBasicMaterial({ color: lin('#c9d2c4'), transparent: true, opacity: 0, toneMapped: false }); shade.root.traverse(q => { if (q.isMesh) { q.material = gloom; q.castShadow = q.receiveShadow = false; } }); for (const at of shade.eyes) { const e = new THREE.Mesh(new THREE.SphereGeometry(.0065, 8, 6), glare); e.position.set(...at); shade.head.add(e); } shade.root.visible = false; scene.add(shade.root);
   // The salted guest, for the sudden scares. It is shown one frame at a time, so it can never be left standing about.
   const ghoul = CAST.salted(); ghoul.root.visible = false; scene.add(ghoul.root); const loom = (x, y, z, yaw, k = 1) => { ghoul.root.visible = true; ghoul.root.rotation.y = yaw; ghoul.pose(t, k, opt.calm); levelFace(ghoul, x, y, z); };
-  // Portraits of the family. Adela and Elsie come from their own pictures; the Master is photographed from his figure.
+  // Photos of the family, from art/photo-*.jpg. The wedding photo hangs in the bedroom and Elsie's photo in the nursery.
+  // The single photos of the Master, Adela and Elsie are cut from the family photo.
   // Before midnight only the family portrait in the hall hangs on the walls. The rest are there when the night starts.
   // [who, x, z of the wall, the way it faces, width, height, height of its middle, there before midnight]
-  const PORTRAITS = [['family', 20, 16.5, 'w', 1.5, 1.15, 1.85, 1], ['master', 5.4, 18, 'n', .72, .92, 2.32], ['adela', 12.2, 0, 's', .66, .84, 1.95], ['elsie', 17.8, 0, 's', .6, .76, 1.95], ['family', 13.45, 28, 's', .92, .7, 1.85], ['adela', 20, 29.4, 'e', .66, .84, 1.8], ['elsie', 7.6, 30, 's', .56, .72, 2.18], ['master', 15.3, 20, 's', .72, .92, 1.9]];
+  const PORTRAITS = [['family', 20, 16.5, 'w', .96, 1.28, 1.95, 1], ['master', 5.4, 18, 'n', .72, .92, 2.32], ['adela', 12.2, 0, 's', .66, .84, 1.95], ['elsie', 17.8, 0, 's', .6, .76, 1.95], ['family', 13.45, 28, 's', .63, .84, 1.85], ['wedding', 20, 29.4, 'e', .66, .88, 1.8], ['kid', 7.6, 30, 's', .57, .76, 2.16], ['master', 15.3, 20, 's', .72, .92, 1.9]];
   let pop = null; const portraits = (() => {
-    const W = 320, Hh = 400, can = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), sitter = can(W, Hh);
-    { // The Master stands for his photograph once, at the start.
-      const rt = new THREE.WebGLRenderTarget(W * 2, Hh * 2), sc = new THREE.Scene(), c = new THREE.PerspectiveCamera(22, W / Hh, .1, 20), key = new THREE.DirectionalLight(0xffe0b0, 2.4); rt.texture.encoding = THREE.sRGBEncoding; key.position.set(-1.4, 2.6, 2.2); sc.add(key, new THREE.HemisphereLight(0x8e98a8, 0x1c150f, .7));
-      const was = him.root.parent, vis = him.root.visible, pos = him.root.position.clone(), ry = him.root.rotation.y, cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha();
-      sc.add(him.root); him.root.visible = true; him.root.position.set(0, 0, 0); him.root.rotation.y = .18; c.position.set(0, 1.6, 3); c.lookAt(0, 1.48, 0);
-      renderer.setRenderTarget(rt); renderer.setClearColor(0, 0); renderer.clear(); renderer.render(sc, c); const px = new Uint8Array(W * Hh * 16); renderer.readRenderTargetPixels(rt, 0, 0, W * 2, Hh * 2, px); renderer.setRenderTarget(null); renderer.setClearColor(cc, ca); rt.dispose();
-      if (was) was.add(him.root); him.root.visible = vis; him.root.position.copy(pos); him.root.rotation.y = ry;
-      const big = can(W * 2, Hh * 2), bg = big.getContext('2d'), id = bg.createImageData(W * 2, Hh * 2); for (let y = 0; y < Hh * 2; y++) id.data.set(px.subarray((Hh * 2 - 1 - y) * W * 8, (Hh * 2 - y) * W * 8), y * W * 8); bg.putImageData(id, 0, 0); sitter.getContext('2d').drawImage(big, 0, 0, W, Hh);
-    }
-    // The pictures of Adela and Elsie stand on plain grey. Take the grey away so the painted room shows behind them.
-    const cut = {}, CROP = { adela: [90, 0, 500, 625], elsie: [0, 6, 430, 538] }, waiting = [];
-    for (const k of ['adela', 'elsie']) { const i = new Image(); i.onload = () => { const [sx, sy, sw, sh] = CROP[k], c = cut[k] = can(sw, sh), g = c.getContext('2d'); g.drawImage(i, sx, sy, sw, sh, 0, 0, sw, sh); const d = g.getImageData(0, 0, sw, sh); for (let n = 0; n < d.data.length; n += 4) { const a = Math.max(Math.abs(d.data[n] - 30), Math.abs(d.data[n + 1] - 30), Math.abs(d.data[n + 2] - 30)); d.data[n + 3] = 255 * Math.min(1, Math.max(0, (a - 5) / 28)); } g.putImageData(d, 0, 0); waiting.forEach(f => f()); }; i.src = `art/${k}.jpg`; }
+    const can = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), pics = {}, waiting = [];
+    // Where each photo comes from: the picture, and the part of it [x, y, width, height] in the 864 x 1152 picture.
+    const FROM = { family: ['family', 0, 0, 864, 1152], wedding: ['wedding', 0, 0, 864, 1152], kid: ['elsie', 0, 0, 864, 1152], master: ['family', 88, 64, 330, 423], adela: ['family', 318, 296, 300, 382], elsie: ['family', 552, 352, 236, 302] };
+    for (const k of ['family', 'wedding', 'elsie']) { const i = new Image(); i.onload = () => { pics[k] = i; waiting.forEach(f => f()); }; i.src = `art/photo-${k}.jpg`; }
     const paint = (kind, empty) => {
-      const fam = kind === 'family', w = fam ? 512 : W, h = fam ? 390 : Hh, cv = can(w, h), g = cv.getContext('2d'), tex = new THREE.CanvasTexture(cv), r = rng(kind.length * 7 + (empty ? 3 : 1)); tex.encoding = THREE.sRGBEncoding;
+      const [pic, sx, sy, sw, sh] = FROM[kind], h = 512, w = Math.round(h * sw / sh), cv = can(w, h), g = cv.getContext('2d'), tex = new THREE.CanvasTexture(cv), r = rng(kind.length * 7 + (empty ? 3 : 1)); tex.encoding = THREE.sRGBEncoding;
       const draw = () => {
         g.globalCompositeOperation = 'source-over'; const q = g.createRadialGradient(w * .5, h * .38, 10, w * .5, h * .5, w * .8); q.addColorStop(0, '#4c3a27'); q.addColorStop(1, '#0d0907'); g.fillStyle = q; g.fillRect(0, 0, w, h);
-        const put = (k, x, y, dw, dh) => { const s = k === 'master' ? sitter : cut[k]; if (s) g.drawImage(s, x, y, dw, dh); };
-        if (!empty) { if (fam) { put('adela', -6, 66, 260, 325); put('master', 104, 14, 304, 380); put('elsie', 324, 168, 178, 222); } else put(kind, 0, 0, w, h); }
-        g.globalCompositeOperation = 'multiply'; g.fillStyle = '#d6b37f'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over';
-        const v = g.createRadialGradient(w * .5, h * .45, Math.min(w, h) * .3, w * .5, h * .5, Math.max(w, h) * .72); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.75)'); g.fillStyle = v; g.fillRect(0, 0, w, h);
-        g.strokeStyle = 'rgba(20,14,8,.35)'; g.lineWidth = 1; for (let i = 0; i < 60; i++) { let x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); for (let n = 0; n < 5; n++) { x += (r() - .5) * 30; y += (r() - .5) * 30; g.lineTo(x, y); } g.stroke(); }
+        // When someone has climbed out, the photo is only an empty dark card.
+        // Photos in 1874 were brown and white (sepia), so the colour pictures are toned the same way.
+        if (!empty && pics[pic]) { g.drawImage(pics[pic], sx, sy, sw, sh, 0, 0, w, h); const d = g.getImageData(0, 0, w, h), p = d.data; for (let n = 0; n < p.length; n += 4) { const l = p[n] * .3 + p[n + 1] * .59 + p[n + 2] * .11; p[n] = Math.min(255, l * 1.07 + 20); p[n + 1] = Math.min(255, l * .93 + 10); p[n + 2] = l * .7 + 4; } g.putImageData(d, 0, 0); }
+        if (empty) { g.globalCompositeOperation = 'multiply'; g.fillStyle = '#d6b37f'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; }
+        const v = g.createRadialGradient(w * .5, h * .45, Math.min(w, h) * .3, w * .5, h * .5, Math.max(w, h) * .72); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${empty ? .75 : .5})`); g.fillStyle = v; g.fillRect(0, 0, w, h);
+        g.strokeStyle = 'rgba(20,14,8,.35)'; g.lineWidth = 1; for (let i = 0; i < (empty ? 60 : 24); i++) { let x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); for (let n = 0; n < 5; n++) { x += (r() - .5) * 30; y += (r() - .5) * 30; g.lineTo(x, y); } g.stroke(); }
         tex.needsUpdate = true;
       };
       draw(); waiting.push(draw); return tex;
