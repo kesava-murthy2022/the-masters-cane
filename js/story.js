@@ -1,15 +1,17 @@
 // All the words, in short and simple English. Every name, place and event here is invented.
 const STORY = {
   title: "Monte Mansion",
-  intro: `<h3>Monte Mansion, 11:40 at night</h3>
-    <p>In 1874, this house burned down one night. Six people died: Mr. Monte, his wife Adela, their daughter Elsie, Dr. Imrie, Martha the housekeeper and Walter the cook.</p>
-    <p>In the village below, the stories never died. Grandparents told them to their children, and now they have come to you.</p>
-    <p><b>Your job:</b> find out if the stories are true. Take photos of 5 of the 6 ghosts as proof, then get out.</p>
-    <p>Before midnight, put 5 cameras and 3 readers in the rooms. A camera takes a photo of any ghost in its room, by itself. A reader tells you if a ghost is in its room.</p>
-    <p>No camera in that room? Find the ghost, go close, and use the camera you carry. The ghosts change rooms every game.</p>
-    <p>For the Master, make a noise near a camera. Then hide! He comes to the noise, and the camera takes his photo.</p>
-    <p><b>Staying safe:</b> When a gold ring from his cane touches you, stand still. But if he can see you, standing still will not save you. Hide.</p>
-    <p><b>You have 5 lives.</b> With friends, you all share the same 5. Each time he catches someone, you lose one.</p>`,
+  intro: `<h3>Inside <b>Monte Mansion</b>, <b>11:40</b> at night</h3>
+    <p>The village below still tells the stories of this house. Tonight, you go in with your cameras to find out if they are true.</p>
+    <p><b>Your task</b></p>
+    <ol class="task">
+      <li><b>Before midnight:</b> Put your 5 cameras and 3 readers in the rooms, one in each room. Then try to go home by the main door.</li>
+      <li><b>At midnight:</b> The house wakes up. Take photos of 5 of the 6 ghosts as proof.
+        <ul><li>A camera takes a photo of any ghost in its room, by itself.</li><li>A reader shows when a ghost is in its room.</li><li>No camera in that room? Go close to the ghost and use the camera you carry.</li><li>For Mr. Monte: make a noise near a camera, then hide. He comes to the noise, and the camera takes his photo.</li></ul></li>
+      <li><b>Then:</b> Find the golden key, and get out before sunrise.</li>
+    </ol>
+    <p><b>Stay safe</b></p>
+    <ul class="task"><li>When a gold ring from his cane touches you, stand still.</li><li>If he can see you, hide.</li><li>You have 5 lives. With friends, you share them.</li></ul>`,
 
   // The arrival in the mountains, before you go in.
   arrive: { high: 'High in the mountains, there is an old house.', gone: 'In 1874, it burned. Six people died. The village still tells their story.', you: 'Tonight, you go in to find the truth.', youCoop: 'Your friends laugh. So tonight, you all go in.' },
