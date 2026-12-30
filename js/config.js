@@ -1,9 +1,9 @@
 // The relay: a middle server that passes the game and the voice between players whose networks block each other.
 // Copy these three from your relay account. Everyone who opens the page can read this file, so use a free plan that stops at its limit.
 const RELAY = {
-  address: '',
-  username: '',
-  password: ''
+  address: 'free.expressturn.com:3478',
+  username: '000000002114117959',
+  password: 'sf0ZJ5LtNlR7w3pHGzewDkB4jQA='
 };
 const RELAYS = RELAY.address && RELAY.username && RELAY.password ? ['udp', 'tcp'].map(way => ({ urls: `turn:${RELAY.address.trim().replace(/^turns?:/, '').replace(/\?.*$/, '')}?transport=${way}`, username: RELAY.username.trim(), credential: RELAY.password.trim() })) : [];
 
