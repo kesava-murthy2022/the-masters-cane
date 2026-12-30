@@ -77,13 +77,39 @@ function posePerson(m, dt, arms = 'rest', turn = 0, t = 0) {
   mix(m.L.rotation, 'x', P[0]); mix(m.L.fore.rotation, 'x', P[1]); mix(m.R.rotation, 'x', P[2]); mix(m.R.fore.rotation, 'x', P[3]); m.L.rotation.z = .1; m.R.rotation.z = -.1; mix(m.head.rotation, 'y', Math.max(-1.1, Math.min(1.1, turn))); m.body.position.y = Math.sin(t * 1.4) * .012;
 }
 
-// Legs. speed is in metres a second; low is how far down they are crouching, 0 to 1.
+// Legs. The angles of one full stride, in degrees, from the moment a heel lands: 16 points, smoothed between.
+// hip: forward of the body is positive. knee: bent is positive.
+const STRIDE = {
+  walk: { hip: [30, 28, 22, 16, 9, 3, -2, -7, -10, -8, 0, 11, 21, 28, 31, 31], knee: [4, 14, 19, 16, 11, 7, 6, 9, 16, 30, 47, 60, 58, 42, 19, 5] },
+  run: { hip: [32, 27, 18, 8, -2, -11, -16, -13, -4, 10, 25, 38, 47, 50, 45, 37], knee: [22, 35, 44, 40, 30, 22, 26, 45, 70, 92, 105, 100, 80, 55, 30, 20] }
+};
+// A point u (0 to 1) of the way through the stride.
+function inStride(a, u) {
+  const x = u * 16, i = x | 0, f = x - i, p = a[(i + 15) % 16], q = a[i % 16], r = a[(i + 1) % 16], s = a[(i + 2) % 16];
+  return q + .5 * f * (r - p + f * (2 * p - 5 * q + 4 * r - s + f * (3 * (q - r) + s - p)));
+}
+// speed is in metres a second; reach shortens the stride; low is how far down they are crouching, 0 to 1.
 function gait(m, dt, speed, t, reach = 1, low = 0) {
   if (!m.legs.length) return; m.walk += speed * dt * 3.3 / (.75 + speed * .16); m.stride += (Math.min(.62, speed * .3) * reach - m.stride) * Math.min(1, dt * 8); m.squat += (low - m.squat) * Math.min(1, dt * 9);
-  m.legs.forEach((hip, i) => { const p = m.walk + i * Math.PI, s = Math.sin(p); hip.rotation.x = -s * m.stride - m.squat * 1.15; hip.knee.rotation.x = Math.max(0, Math.cos(p)) * m.stride * 1.5 + m.squat * 1.85; }); m.drop = Math.abs(Math.sin(m.walk)) * m.stride * .05 + m.squat * .36;
+  // Above a brisk walk they break into a run. The old Master only half does.
+  m.run = (m.run || 0) + (Math.max(0, Math.min(1, (speed - 2.6) / .8)) * (reach < 1 ? .35 : 1) - (m.run || 0)) * Math.min(1, dt * 6);
+  const run = m.run, size = Math.min(1.3, m.stride / .27) * (1 - run) + Math.min(1.1, m.stride / .55) * run, bend = Math.min(1.1, size), deg = Math.PI / 180;
+  const lean = m.body.rotation.x; let stands = 0, tall = 0, first = 0;
+  for (let i = 0; i < m.legs.length; i++) {
+    const hip = m.legs[i], knee = hip.knee, turn = (m.walk + i * Math.PI) / (2 * Math.PI) - .25, u = turn - Math.floor(turn), W = STRIDE.walk, R = STRIDE.run;
+    if (!i) first = u;
+    hip.rotation.x = -(inStride(W.hip, u) * (1 - run) + inStride(R.hip, u) * run) * deg * size * (1 - m.squat * .35) - m.squat * 1.15;
+    knee.rotation.x = Math.max(0, inStride(W.knee, u) * (1 - run) + inStride(R.knee, u) * run) * deg * bend + m.squat * 1.85;
+    // How high the hips must be for this foot to touch the floor.
+    const thigh = -knee.position.y, shin = hip.position.y - thigh;
+    stands = Math.max(stands, thigh * Math.cos(lean + hip.rotation.x) + shin * Math.cos(lean + hip.rotation.x + knee.rotation.x)); tall = hip.position.y * Math.cos(lean);
+  }
+  // The body sits on whichever foot reaches lowest. Running, both feet leave the floor for a moment.
+  const half = (first * 2) % 1, air = half > .55 ? Math.sin((half - .55) / .45 * Math.PI) * .06 * run * Math.min(1, size) : 0;
+  m.drop = tall - stands - air;
 }
 // Another player, from what they last told us.
 function poseCrew(m, dt, p, t) {
-  const v = p.pace || 0, k = Math.min(1, dt * 9), mix = (o, a, x) => { o[a] += (x - o[a]) * k; }; gait(m, dt, v, t, 1, p.crouch ? 1 : 0); m.body.position.y = -m.drop + Math.sin(t * 1.5) * .004; m.body.rotation.z = Math.sin(m.walk) * m.stride * .05; mix(m.body.rotation, 'x', p.crouch ? .38 : v > 2.8 ? .16 : .03);
-  const lift = -p.pitch, s = Math.sin(m.walk) * m.stride; mix(m.R.rotation, 'x', -.55 + lift * .6 + (p.crouch ? -.3 : 0)); mix(m.R.fore.rotation, 'x', -.9 + lift * .35); m.R.rotation.z = -.08; mix(m.L.rotation, 'x', p.reach ? -1.4 : .06 - s * .7); mix(m.L.fore.rotation, 'x', p.reach ? -.1 : v > 2.8 ? -.9 : -.25); m.torch.rotation.x = Math.PI / 2 + lift - m.R.rotation.x - m.R.fore.rotation.x - m.body.rotation.x; m.L.rotation.z = .1; mix(m.head.rotation, 'x', lift * .7 - m.body.rotation.x * .7); m.head.rotation.y = 0;
+  const v = p.pace || 0, k = Math.min(1, dt * 9), mix = (o, a, x) => { o[a] += (x - o[a]) * k; }; gait(m, dt, v, t, 1, p.crouch ? 1 : 0); m.body.position.y = -m.drop + Math.sin(t * 1.5) * .004; m.body.rotation.z = Math.sin(m.walk) * m.stride * .05; m.body.rotation.y = -Math.sin(m.walk) * m.stride * .1; mix(m.body.rotation, 'x', p.crouch ? .38 : .03 + (m.run || 0) * .15);
+  const lift = -p.pitch, s = m.legs[1].rotation.x - m.legs[0].rotation.x; m.hold = (m.hold || 0) + ((p.reach ? 1 : 0) - (m.hold || 0)) * k; mix(m.R.rotation, 'x', -.55 + lift * .6 + (p.crouch ? -.3 : 0)); mix(m.R.fore.rotation, 'x', -.9 + lift * .35); m.R.rotation.z = -.08; m.L.rotation.x = (.04 + s * (.36 + (m.run || 0) * .2) * (1 - (p.crouch ? .5 : 0))) * (1 - m.hold) - 1.4 * m.hold; mix(m.L.fore.rotation, 'x', p.reach ? -.1 : -.2 - (m.run || 0) * .9 - Math.max(0, s) * .25); m.torch.rotation.x = Math.PI / 2 + lift - m.R.rotation.x - m.R.fore.rotation.x - m.body.rotation.x; m.L.rotation.z = .1; mix(m.head.rotation, 'x', lift * .7 - m.body.rotation.x * .7); m.head.rotation.y = -m.body.rotation.y;
 }
