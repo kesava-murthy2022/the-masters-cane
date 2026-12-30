@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.modestminds.montemansion",
+      "sha256_cert_fingerprints": [
+        "AD:33:3D:C5:3F:21:04:C0:4B:BE:52:EA:BB:A8:96:50:A2:D5:54:FB:91:35:69:E7:F4:80:25:11:CA:C2:A0:D3"
+      ]
+    }
+  }
+]
