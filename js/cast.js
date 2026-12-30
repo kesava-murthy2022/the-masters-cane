@@ -35,31 +35,15 @@
   for (const [id, glow] of [['adela', '#5f9fc4'], ['elsie', '#6fb0d0'], ['anthony', '#7b8a6a'], ['selvam', '#7b8a6a']]) CAST[id] = () => figure(id, glow);
   // Martha, the housekeeper: the same body shape as Adela, in a dark dress and a white apron. tools/martha.py paints her picture.
   CAST.kaveri = () => ({ ...figure('adela', '#7b8a6a', map('martha')), poses: { rest: { R: [0, .1, 0], rf: [0, .3, 0] }, point: { R: [-.35, .1, 0], rf: [-.1, 1.45, 0], lean: .05 }, raise: { R: [-.5, .2, 0], rf: [-.2, 1, 0], lean: .12 } } });
-  // Dr. Imrie is shaped from the cook's picture, dressed again: a dark frock coat with long sleeves, a white shirt, a black tie,
-  // dark trousers and black shoes. The face, hair and hands stay. x and y are pixels of the 906 x 1229 picture: the front is on the left, the back on the right.
-  const doctorMap = () => {
-    if (maps.imrie) return maps.imrie; const c = document.createElement('canvas'), t = maps.imrie = new THREE.CanvasTexture(c), i = new Image(); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
-    i.onload = () => {
-      c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const W = c.width, H = c.height, d = g.getImageData(0, 0, W, H), a = d.data, sx = W / 906, sy = H / 1229;
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-        const n = (y * W + x) * 4, r = a[n], gr = a[n + 1], b = a[n + 2]; if (Math.max(Math.abs(r - 30), Math.abs(gr - 30), Math.abs(b - 30)) < 12) continue;
-        const X = x / sx, Y = y / sy, back = X > 600, lum = .3 * r + .59 * gr + .11 * b, red = r > gr + 45 && r > b + 45, set = (q, w, e) => { a[n] = q; a[n + 1] = w; a[n + 2] = e; };
-        const head = back ? Y < 104 : Y < 186, hand = back ? (X < 660 && Y > 282 && Y < 365) || (X > 832 && Y > 268 && Y < 352) : (X < 125 && Y > 598 && Y < 735) || (X > 468 && X < 612 && Y > 548 && Y < 712);
-        if (head) continue; if (hand && !red) continue;
-        if (back ? Y > 576 : Y > 1132) { const k = 10 + lum * .16; set(k, k * .95, k * .92); continue; } // shoes
-        if (back ? Y > 486 : Y > 978) { const k = 18 + lum * .3; set(k * .92, k * .94, k * 1.04); continue; } // trousers
-        if (!back && X < 100 && Y >= 735) { const k = 8 + lum * .12; set(k, k, k); continue; } // the spoon becomes a black cane
-        const mid = Math.abs(X - 296), v = !back && Y < 400 && mid < Math.max(0, 46 - (Y - 186) * .2);
-        if (v) { if (red || (mid < 11 && Y > 236)) { const k = 6 + lum * .1; set(k, k, k + 2); } else { const k = 168 + lum * .3; set(k, k, k * .96); } continue; } // shirt and tie
-        if (red) { const k = 10 + lum * .2; set(k, k * .96, k); continue; } // the red scarf at the back becomes the coat collar
-        const k = .32 + lum / 255 * .78; set(46 * k, 40 * k, 37 * k); // the coat
-      }
-      g.putImageData(d, 0, 0); t.needsUpdate = true;
-    };
-    i.src = 'art/anthony.jpg'; return t;
-  };
-  CAST.imrie = () => figure('anthony', '#7b8a6a', doctorMap());
-  POSES.imrie = POSES.anthony;
+  // Dr. Imrie has the cook's body shape in a doctor's clothes: tools/imrie.py paints his picture. He holds a black bag, not a spoon.
+  const noSpoon = () => { if (geos.imrie) return geos.imrie; const g = geos.imrie = geo('anthony').clone(), a = g.attributes, i = g.index.array, spoon = v => a.skinIndex.getX(v) === 4 && a.position.getY(v) < .748, keep = []; for (let k = 0; k < i.length; k += 3) if (!(spoon(i[k]) && spoon(i[k + 1]) && spoon(i[k + 2]))) keep.push(i[k], i[k + 1], i[k + 2]); g.setIndex(keep); return g; };
+  function doctorBag(m) {
+    const g = new THREE.Group(), at = m.R.fore.userData.at, mat = (c, r, k = 0) => new THREE.MeshStandardMaterial({ color: lin(c), roughness: r, metalness: k, transparent: true }), hide = mat('#1d1917', .5), brass = mat('#9a7c42', .4, .6), put = (q, k, x, y, z, turn = 0) => { const o = new THREE.Mesh(q, k); o.position.set(x, y, z); o.rotation.y = turn; o.onBeforeRender = () => { k.opacity = Math.min(1, m.mats[0].opacity * 1.15); }; g.add(o); };
+    const side = new THREE.Shape(); side.moveTo(-.17, 0); side.lineTo(.17, 0); side.quadraticCurveTo(.185, .1, .135, .19); side.lineTo(-.135, .19); side.quadraticCurveTo(-.185, .1, -.17, 0);
+    put(new THREE.ExtrudeGeometry(side, { depth: .09, bevelEnabled: true, bevelThickness: .02, bevelSize: .012, bevelSegments: 3, curveSegments: 8 }).translate(0, 0, -.045), hide, 0, -.235, 0, Math.PI / 2); put(new THREE.BoxGeometry(.035, .016, .28), brass, 0, -.03, 0); put(new THREE.BoxGeometry(.03, .035, .035), brass, .055, -.06, 0); put(new THREE.TorusGeometry(.055, .008, 8, 20, Math.PI), hide, 0, -.028, 0, Math.PI / 2);
+    g.position.set(-.366 - at[0], .762 - at[1], .01); m.R.fore.add(g); return m;
+  }
+  CAST.imrie = () => { const m = figure('anthony', '#7b8a6a', map('imrie')); m.face.geometry = noSpoon(); m.poses = { rest: {}, point: { L: [-1.35, 0, 0], lf: [-.1, 0, 0] }, raise: { L: [-1.2, 0, 0], lf: [-.3, 0, 0] } }; return doctorBag(m); };
   CAST.crewe = () => { const m = figure('crewe'), n = m.head.userData.at; for (const [x, y] of [[494, 126], [548, 137]]) { const k = 1.84 / 1486, X = (x - 480) * k, Y = (1508 - y) * k, e = new THREE.Mesh(new THREE.CircleGeometry(.0165, 18), new THREE.MeshBasicMaterial({ color: 0xa9d8bd, transparent: true, opacity: .4, toneMapped: false, depthWrite: false })); e.position.set(X - n[0], Y - n[1], front('crewe', X, Y) + .006); m.head.add(e); } return m; };
   CAST.guest = () => { const m = figure('guest'); m.L.rotation.x = m.R.rotation.x = -.12; m.L.fore.rotation.x = m.R.fore.rotation.x = -.22; m.eyes = [-1, 1].map(s => { const x = s * .031, y = 1.655; return [x, y - m.head.userData.at[1], front('guest', x, y) + .012]; }); return m; };
   CAST.visitor = (colour = '#8fdcf0', n = 0) => {
