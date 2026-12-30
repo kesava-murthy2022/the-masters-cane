@@ -53,7 +53,7 @@ const STORY = {
     bond: { name: 'A page from an old book', lead: 'At midnight, the dead can come back, if the living give their breath.', html: `<h3>A page from an old book</h3><p class="hand">At midnight, the dead can come back, if the living give their breath.</p><p>Someone has written below, in a shaking hand:</p><p class="hand">Please let her rest. Adela</p>` },
     doctor: { name: "Dr. Imrie's diary", lead: 'Mr. Monte locked every door. The doctor hid the key.', html: `<h3>Dr. Imrie's diary</h3><p class="hand">Elsie died this morning. I could not save her.</p><p class="hand">Now Mr. Monte keeps her in the chapel, in salt. He talks about a ritual. He has locked every door.</p><p class="hand">Tonight I took his golden key. I hid it under the altar. He must never find it.</p>` },
     invoice: { name: 'A bill for salt', lead: 'He bought forty bags of salt. Salt stops dead things from rotting.', html: `<h3>A bill for salt</h3><p class="hand">Forty bags of salt. Take them to the back door. 7 December 1874.</p><p>Dr. Imrie has written on it:</p><p class="hand">Forty bags? Salt keeps things from rotting. What does he want to keep?</p>` },
-    register: { name: 'The chapel book', lead: 'Four people died in a fire at midnight. One of them was already dead.', html: `<h3>The chapel book</h3><p>It says four people died in a fire at midnight on <b>9 December 1874</b>: Mr. Monte, Adela, Elsie and Dr. Imrie.</p><p>But Elsie's name is here twice. She died one week before.</p><p class="hand">She will come back. I will not let her go.</p>` }
+    register: { name: 'The chapel book', lead: 'Six people died in a fire at midnight. One of them was already dead.', html: `<h3>The chapel book</h3><p>It says six people died in a fire at midnight on <b>9 December 1874</b>: Mr. Monte, Adela, Elsie, Dr. Imrie, Martha and Walter.</p><p>But Elsie's name is here twice. She died one week before.</p><p class="hand">She will come back. I will not let her go.</p>` }
   },
 
   // Small pictures of the things you carry.
@@ -101,7 +101,7 @@ const STORY = {
 
   looks: {
     mirror: `<h3>The mirror</h3><p>The mirror shows the old, broken room.</p><p>It does not show you.</p>`,
-    altar: `<h3>The altar</h3><p>There are four old candles, one for each person who died.</p><p>There is also one new candle. Is it for you?</p>`
+    altar: `<h3>The altar</h3><p>There are six old candles, one for each person who died.</p><p>There is also one new candle. Is it for you?</p>`
   },
 
   endings: {
