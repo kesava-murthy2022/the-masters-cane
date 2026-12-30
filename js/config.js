@@ -7,6 +7,21 @@ const RELAY = {
 };
 const RELAYS = RELAY.address && RELAY.username && RELAY.password ? ['udp', 'tcp'].map(way => ({ urls: `turn:${RELAY.address.trim().replace(/^turns?:/, '').replace(/\?.*$/, '')}?transport=${way}`, username: RELAY.username.trim(), credential: RELAY.password.trim() })) : [];
 
+// The visitor counter: GoatCounter. Put your code here, such as 'montemansion' for montemansion.goatcounter.com. It is not a secret.
+// Empty means no counting. It never counts on your own computer. It uses no cookies, and names and room codes are not sent.
+const COUNTER = 'montemansion';
+const Count = {
+  on: !!COUNTER && /(^|\.)modestminds\.in$/.test(location.hostname) && !navigator.webdriver, playing: false,
+  send(o) { if (this.on) new Image().src = `https://${COUNTER.trim()}.goatcounter.com/count?${new URLSearchParams({ ...o, rnd: Date.now() })}`; },
+  visit() { this.send({ p: '/', t: 'Monte Mansion', r: document.referrer.split(/[?#]/)[0], s: [screen.width, screen.height, devicePixelRatio || 1].join() }); },
+  event(name, title) { this.send({ p: name, t: title, e: 'true' }); },
+  // Each player counts one game once, even if "Show me how" starts it again.
+  play(friends) { if (this.playing) return; this.playing = true; this.event(friends ? 'play-friends' : 'play-alone', friends ? 'Started a game with friends' : 'Started a game alone'); },
+  midnight() { this.event('midnight', 'Reached midnight'); },
+  end(kind) { this.playing = false; this.event('end-' + kind, { broken: 'Won: set the ghosts free', escaped: 'Got out', counted: 'Lost' }[kind] || kind); }
+};
+Count.visit();
+
 // Recordings to use in place of the generated sounds, as { name: ['sounds/file.m4a', ...] }.
 // Names: scream, whisper, breath, growl, creak, door, shut, step, heart, knock, slam, and two that play in the background:
 // wind (gusts, now and then) and chase (loops while he hunts). Anything missing stays generated.
